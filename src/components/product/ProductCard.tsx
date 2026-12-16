@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Heart, Eye, ShoppingBag, Star } from "lucide-react";
+import { Heart, Eye, ShoppingBag } from "lucide-react";
 import type { ProductDTO } from "@/types/store";
 import { useStore } from "@/components/providers/StoreProvider";
 import { formatINR, getDiscountPercent, parseProductImages } from "@/lib/pricing";
@@ -25,6 +25,12 @@ export function ProductCard({
   const secondaryImg = images[1] || images[0];
   const discount = getDiscountPercent(product.price, product.salePrice);
   const wishlisted = isWishlisted(product.id);
+  const filledHearts = Math.min(5, Math.max(1, Math.round(product.rating)));
+  const noteTags = product.topNotes
+    .split(",")
+    .map((n) => n.trim().toUpperCase())
+    .slice(0, 3)
+    .join(" | ");
 
   const handleAdd = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -48,10 +54,10 @@ export function ProductCard({
       transition={{ duration: 0.35, delay: Math.min(index * 0.03, 0.15) }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group flex flex-col bg-white transition-shadow duration-300 hover:shadow-[0_12px_36px_-14px_rgba(36,35,33,0.12)]"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-plum-royal/15 bg-white transition-all duration-300 hover:border-plum-royal/35 hover:shadow-[0_14px_34px_-12px_rgba(33,13,29,0.16)]"
     >
       {/* Image Frame */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-beige/40">
+      <div className="relative aspect-[4/4.5] w-full overflow-hidden bg-beige/45">
         <Link href={`/product/${product.slug}`} className="block h-full w-full">
           <Image
             src={hovered ? secondaryImg : primaryImg}
@@ -62,21 +68,16 @@ export function ProductCard({
           />
         </Link>
 
-        {/* Badges */}
+        {/* Top Badges */}
         <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1.5">
           {product.isNewArrival && (
-            <span className="bg-charcoal px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.2em] text-ivory">
-              New
+            <span className="rounded-full bg-plum-deep px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-champagne">
+              NEW
             </span>
           )}
           {!product.isNewArrival && product.isBestSeller && (
-            <span className="bg-champagne px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.2em] text-charcoal">
-              Best Seller
-            </span>
-          )}
-          {discount > 0 && (
-            <span className="bg-white/90 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.16em] text-charcoal">
-              -{discount}%
+            <span className="rounded-full bg-champagne px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-plum-deep">
+              BEST SELLER
             </span>
           )}
         </div>
@@ -90,13 +91,13 @@ export function ProductCard({
               toggleWishlist(product.id);
             }}
             aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
-            className={`flex h-9 w-9 items-center justify-center rounded-full bg-white/95 backdrop-blur-xs transition-all hover:scale-105 ${
+            className={`flex h-8 w-8 items-center justify-center rounded-full bg-white/95 shadow-xs backdrop-blur-xs transition-all hover:scale-105 ${
               wishlisted ? "text-plum-royal" : "text-charcoal"
             }`}
           >
             <Heart
-              className="h-4 w-4"
-              strokeWidth={1.6}
+              className="h-3.5 w-3.5"
+              strokeWidth={1.7}
               fill={wishlisted ? "#EDE1C9" : "none"}
             />
           </button>
@@ -108,76 +109,81 @@ export function ProductCard({
               openQuickView(product);
             }}
             aria-label={`Quick view ${product.name}`}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-charcoal backdrop-blur-xs transition-all hover:scale-105 hover:text-champagne"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-charcoal shadow-xs backdrop-blur-xs transition-all hover:scale-105 hover:text-plum-royal"
           >
-            <Eye className="h-4 w-4" strokeWidth={1.6} />
-          </button>
-        </div>
-
-        {/* Slide-up Add to Bag on Desktop Hover */}
-        <div className="hidden lg:block">
-          <button
-            type="button"
-            onClick={handleAdd}
-            disabled={adding || product.stockQuantity <= 0}
-            className="absolute inset-x-3 bottom-3 translate-y-2 bg-charcoal/95 py-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-ivory opacity-0 backdrop-blur-xs transition-all duration-300 hover:bg-champagne hover:text-charcoal group-hover:translate-y-0 group-hover:opacity-100 disabled:opacity-50"
-          >
-            {product.stockQuantity <= 0
-              ? "Sold Out"
-              : adding
-              ? "Adding..."
-              : "Add to Bag — 50ml"}
+            <Eye className="h-3.5 w-3.5" strokeWidth={1.7} />
           </button>
         </div>
       </div>
 
-      {/* Product Metadata */}
-      <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
-        <div>
-          <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.18em] text-plum-mauve">
-            <span>{product.fragranceFamily}</span>
-            <span className="flex items-center gap-1 text-charcoal/75">
-              <Star className="h-3 w-3 fill-champagne text-plum-mauve" />
-              {product.rating.toFixed(1)} ({product.reviewCount})
-            </span>
-          </div>
-
-          <Link href={`/product/${product.slug}`} className="mt-1.5 block">
-            <h3 className="font-serif-display text-base text-charcoal transition-colors group-hover:text-champagne sm:text-lg">
+      {/* Product Metadata (Ezeperfume-inspired structured luxury card) */}
+      <div className="flex flex-1 flex-col justify-between p-4 text-center sm:p-5">
+        <div className="flex flex-col items-center">
+          {/* Pill Badge Product Name */}
+          <Link href={`/product/${product.slug}`} className="inline-block max-w-full">
+            <h3 className="bg-luxe-gradient truncate rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-transform duration-300 group-hover:scale-[1.03]">
               {product.name}
             </h3>
           </Link>
 
-          {product.subtitle && (
-            <p className="mt-0.5 line-clamp-1 text-xs text-charcoal/60">
-              {product.subtitle}
-            </p>
-          )}
-        </div>
+          <p className="mt-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-plum-royal">
+            {product.gender === "GIFT_SET" ? "COFFRET SET" : `EXTRAIT · ${product.gender}`} · 50ML
+          </p>
 
-        <div className="mt-3.5 flex items-center justify-between gap-2">
-          <div className="flex items-baseline gap-2">
-            <span className="text-sm font-semibold text-charcoal">
+          <p className="mt-1 line-clamp-1 text-[10px] font-medium uppercase tracking-[0.12em] text-plum-mauve">
+            {noteTags || product.fragranceFamily}
+          </p>
+
+          {/* Price + % OFF Pill */}
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            <span className="text-sm font-bold text-charcoal">
               {formatINR(product.salePrice)}
             </span>
             {product.price > product.salePrice && (
-              <span className="text-xs text-charcoal/40 line-through">
+              <span className="text-xs text-charcoal/45 line-through">
                 {formatINR(product.price)}
+              </span>
+            )}
+            {discount > 0 && (
+              <span className="rounded-full bg-plum-deep px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-champagne">
+                {discount}% OFF
               </span>
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={handleAdd}
-            disabled={adding || product.stockQuantity <= 0}
-            aria-label={`Add ${product.name} to bag`}
-            className="inline-flex items-center gap-1.5 border border-charcoal/20 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-charcoal transition-colors hover:border-charcoal hover:bg-charcoal hover:text-ivory lg:hidden"
-          >
-            <ShoppingBag className="h-3 w-3" />
-            {adding ? "..." : "Add"}
-          </button>
+          {/* 5 Heart Rating Icons + Review Count (Ezeperfume-style signature rating row) */}
+          <div className="mt-2.5 flex items-center justify-center gap-1">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Heart
+                key={i}
+                className={`h-3.5 w-3.5 ${
+                  i < filledHearts
+                    ? "fill-champagne text-plum-royal"
+                    : "fill-transparent text-charcoal/25"
+                }`}
+                strokeWidth={1.6}
+              />
+            ))}
+            <span className="ml-1 text-[11px] font-medium text-charcoal/70">
+              ({product.reviewCount})
+            </span>
+          </div>
         </div>
+
+        {/* Full-Width Outlined Add to Cart CTA */}
+        <button
+          type="button"
+          onClick={handleAdd}
+          disabled={adding || product.stockQuantity <= 0}
+          className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-plum-deep bg-transparent py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-plum-deep transition-all duration-300 hover:bg-plum-deep hover:text-white disabled:opacity-45"
+        >
+          <ShoppingBag className="h-3.5 w-3.5" />
+          {product.stockQuantity <= 0
+            ? "Sold Out"
+            : adding
+            ? "Adding..."
+            : "Add to Cart"}
+        </button>
       </div>
     </motion.article>
   );

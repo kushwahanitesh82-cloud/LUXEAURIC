@@ -11,6 +11,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { QuickViewModal } from "@/components/product/QuickViewModal";
+import { BackToTop } from "@/components/layout/BackToTop";
 import { getSiteUrl } from "@/lib/site-url";
 
 const playfair = Playfair_Display({
@@ -108,6 +109,7 @@ export default function RootLayout({
           <Footer />
           <CartDrawer />
           <QuickViewModal />
+          <BackToTop />
         </StoreProvider>
       </body>
     </html>

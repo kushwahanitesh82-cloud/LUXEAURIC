@@ -18,13 +18,7 @@ import {
 } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
 import { LuxeauricLogo } from "@/components/brand/LuxeauricLogo";
-
-const ANNOUNCEMENTS = [
-  "Complimentary Pan-India Shipping on Orders Above ₹1,999",
-  "Cash on Delivery Available Nationwide",
-  "Exclusive Atelier Coffret Offers — Use Code LUXE10",
-  "Special UPI Privilege — Extra 5% Instant Discount",
-];
+import { AnnouncementMarquee } from "@/components/layout/AnnouncementMarquee";
 
 const MEGA_MENU_CATEGORIES = [
   { name: "Perfumes for Him", href: "/shop?gender=MEN", image: "/images/cat-him.jpg", desc: "Smoked woods & noble spice" },
@@ -44,19 +38,11 @@ const MEGA_MENU_COLLECTIONS = [
 export function Header() {
   const router = useRouter();
   const { user, cartCount, wishlistIds, setCartOpen } = useStore();
-  const [announcementIdx, setAnnouncementIdx] = useState(0);
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setAnnouncementIdx((prev) => (prev + 1) % ANNOUNCEMENTS.length);
-    }, 4200);
-    return () => clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -74,153 +60,124 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full">
-      {/* Top Announcement Bar */}
-      <div className="bg-luxe-gradient text-ivory">
-        <div className="luxury-container flex h-9 items-center justify-between text-[11px] tracking-[0.16em]">
-          <div className="hidden items-center gap-4 uppercase text-champagne lg:flex">
-            <span>Free Shipping</span>
-            <span className="text-ivory/30">•</span>
-            <span>Cash on Delivery Available</span>
-          </div>
-
-          <div className="flex flex-1 items-center justify-center overflow-hidden text-center uppercase">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={announcementIdx}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.3 }}
-                className="truncate px-2"
-              >
-                {ANNOUNCEMENTS[announcementIdx]}
-              </motion.span>
-            </AnimatePresence>
-          </div>
-
-          <div className="hidden items-center gap-4 uppercase text-champagne lg:flex">
-            <Link href="/track-order" className="hover:text-white transition-colors">
-              Track Order
-            </Link>
-            <span className="text-ivory/30">•</span>
-            <span>Special UPI Discounts</span>
-          </div>
-        </div>
-      </div>
+      {/* Top Continuous Marquee Announcement Bar */}
+      <AnnouncementMarquee />
 
       {/* Main Navigation */}
       <div
         className={`border-b transition-all duration-300 ${
           scrolled
-            ? "border-charcoal/10 bg-ivory/95 backdrop-blur-md shadow-sm"
-            : "border-charcoal/10 bg-ivory"
+            ? "border-plum-royal/15 bg-ivory/95 shadow-sm backdrop-blur-md"
+            : "border-plum-royal/10 bg-ivory"
         }`}
         onMouseLeave={() => setMegaMenuOpen(false)}
       >
-        <div className="luxury-container flex h-18 items-center justify-between py-3.5">
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(true)}
-            className="flex items-center gap-1.5 text-charcoal lg:hidden"
-            aria-label="Open navigation menu"
-          >
-            <Menu className="h-5 w-5" strokeWidth={1.5} />
-          </button>
-
-          {/* Brand Logo */}
-          <Link href="/" className="group flex items-center">
-            <LuxeauricLogo variant="dark" size="md" />
-          </Link>
-
-          {/* Desktop Navigation Links */}
-          <nav className="hidden items-center gap-6 text-[11px] font-medium uppercase tracking-[0.16em] text-charcoal lg:flex xl:gap-7">
-            <Link href="/" className="transition-colors hover:text-champagne">
-              Home
-            </Link>
-            <Link href="/shop" className="transition-colors hover:text-champagne">
-              Shop All
-            </Link>
-            <Link href="/shop?gender=MEN" className="transition-colors hover:text-champagne">
-              Men
-            </Link>
-            <Link href="/shop?gender=WOMEN" className="transition-colors hover:text-champagne">
-              Women
-            </Link>
-            <Link href="/shop?gender=UNISEX" className="transition-colors hover:text-champagne">
-              Unisex
-            </Link>
+        <div className="luxury-container grid h-20 grid-cols-3 items-center py-3 lg:h-22">
+          {/* LEFT: Mobile Menu Button + Desktop Shop & What's New */}
+          <div className="flex items-center gap-3 xl:gap-5">
             <button
               type="button"
-              onMouseEnter={() => setMegaMenuOpen(true)}
-              onClick={() => setMegaMenuOpen((prev) => !prev)}
-              className="flex items-center gap-1 uppercase transition-colors hover:text-champagne"
+              onClick={() => setMobileMenuOpen(true)}
+              className="flex items-center gap-1.5 text-charcoal lg:hidden"
+              aria-label="Open navigation menu"
             >
-              <span>Collections</span>
-              <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                  megaMenuOpen ? "rotate-180" : ""
-                }`}
-              />
+              <Menu className="h-5 w-5" strokeWidth={1.6} />
             </button>
-            <Link href="/shop?gender=GIFT_SET" className="transition-colors hover:text-champagne">
-              Gift Sets
-            </Link>
-            <Link href="/about" className="transition-colors hover:text-champagne">
-              About Us
-            </Link>
-          </nav>
 
-          {/* Right Action Icons */}
-          <div className="flex items-center gap-4 sm:gap-5">
+            <nav className="hidden items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-charcoal lg:flex xl:gap-5">
+              <button
+                type="button"
+                onMouseEnter={() => setMegaMenuOpen(true)}
+                onClick={() => setMegaMenuOpen((prev) => !prev)}
+                className="flex items-center gap-1 uppercase transition-colors hover:text-plum-mauve"
+              >
+                <span>Shop</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    megaMenuOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              <Link
+                href="/shop?sort=newest"
+                className="relative inline-flex items-center rounded-full bg-champagne px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-plum-deep transition-transform hover:scale-105"
+              >
+                <span>What&apos;s New</span>
+                <span className="absolute -right-2 -top-2 rounded-full bg-plum-deep px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-champagne">
+                  NEW
+                </span>
+              </Link>
+
+              <Link href="/about" className="hidden transition-colors hover:text-plum-mauve xl:inline">
+                Story
+              </Link>
+            </nav>
+          </div>
+
+          {/* CENTER: Brand Logo */}
+          <div className="flex justify-center">
+            <Link href="/" className="group inline-flex items-center">
+              <LuxeauricLogo variant="dark" size="md" />
+            </Link>
+          </div>
+
+          {/* RIGHT: Promo Pills + Utility Icons */}
+          <div className="flex items-center justify-end gap-3.5 sm:gap-4">
+            <div className="hidden items-center gap-3 lg:flex">
+              <Link
+                href="/collections/oud-collection"
+                className="rounded-full bg-luxe-gradient px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-champagne transition-transform hover:scale-105"
+              >
+                Oud Reserve
+              </Link>
+              <Link
+                href="/shop?gender=GIFT_SET"
+                className="hidden text-[11px] font-semibold uppercase tracking-[0.14em] text-charcoal transition-colors hover:text-plum-mauve xl:inline"
+              >
+                Gift Set for Occasion
+              </Link>
+            </div>
+
             <button
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}
-              className="text-charcoal transition-colors hover:text-champagne"
+              className="text-charcoal transition-colors hover:text-plum-mauve"
               aria-label="Search fragrances"
             >
-              <Search className="h-4.5 w-4.5" strokeWidth={1.5} />
+              <Search className="h-4.5 w-4.5" strokeWidth={1.6} />
             </button>
 
             <Link
               href={user?.role === "ADMIN" ? "/admin" : "/account"}
-              className="relative flex items-center gap-1.5 text-charcoal transition-colors hover:text-champagne"
+              className="relative flex items-center gap-1.5 text-charcoal transition-colors hover:text-plum-mauve"
               aria-label="Customer account"
               title={user ? `${user.name} (${user.role})` : "Sign In / Register"}
             >
-              <User className="h-4.5 w-4.5" strokeWidth={1.5} />
-              {user && (
-                <span className="hidden text-[10px] uppercase tracking-[0.14em] xl:inline">
-                  {user.role === "ADMIN" ? "Admin" : user.name.split(" ")[0]}
-                </span>
-              )}
+              <User className="h-4.5 w-4.5" strokeWidth={1.6} />
             </Link>
 
             <Link
               href="/wishlist"
-              className="relative text-charcoal transition-colors hover:text-champagne"
+              className="relative hidden text-charcoal transition-colors hover:text-plum-mauve sm:inline-flex"
               aria-label="Wishlist"
             >
-              <Heart className="h-4.5 w-4.5" strokeWidth={1.5} />
-              {wishlistIds.length > 0 && (
-                <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne px-1 text-[9px] font-semibold text-charcoal">
-                  {wishlistIds.length}
-                </span>
-              )}
+              <Heart className="h-4.5 w-4.5" strokeWidth={1.6} />
+              <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne px-1 text-[9px] font-bold text-plum-deep">
+                {wishlistIds.length}
+              </span>
             </Link>
 
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="relative text-charcoal transition-colors hover:text-champagne"
+              className="relative text-charcoal transition-colors hover:text-plum-mauve"
               aria-label="Open shopping bag"
             >
-              <ShoppingBag className="h-4.5 w-4.5" strokeWidth={1.5} />
-              {cartCount > 0 && (
-                <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-charcoal px-1 text-[9px] font-semibold text-ivory">
-                  {cartCount}
-                </span>
-              )}
+              <ShoppingBag className="h-4.5 w-4.5" strokeWidth={1.6} />
+              <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-plum-deep px-1 text-[9px] font-bold text-ivory">
+                {cartCount}
+              </span>
             </button>
           </div>
         </div>
@@ -247,9 +204,9 @@ export function Header() {
                         key={cat.name}
                         href={cat.href}
                         onClick={() => setMegaMenuOpen(false)}
-                        className="group flex items-center gap-3 rounded-sm p-1.5 transition-colors hover:bg-beige/60"
+                        className="group flex items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-beige/70"
                       >
-                        <div className="relative h-14 w-12 shrink-0 overflow-hidden bg-beige">
+                        <div className="relative h-14 w-12 shrink-0 overflow-hidden rounded-lg bg-beige">
                           <Image
                             src={cat.image}
                             alt={cat.name}
@@ -259,7 +216,7 @@ export function Header() {
                           />
                         </div>
                         <div>
-                          <p className="text-xs font-medium text-charcoal group-hover:text-champagne">
+                          <p className="text-xs font-semibold text-charcoal group-hover:text-plum-royal">
                             {cat.name}
                           </p>
                           <p className="text-[11px] text-charcoal/60">{cat.desc}</p>
@@ -280,9 +237,9 @@ export function Header() {
                         key={col.name}
                         href={col.href}
                         onClick={() => setMegaMenuOpen(false)}
-                        className="group flex items-center gap-3 p-1.5 transition-colors hover:bg-beige/60"
+                        className="group flex items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-beige/70"
                       >
-                        <div className="relative h-12 w-10 shrink-0 overflow-hidden bg-beige">
+                        <div className="relative h-12 w-10 shrink-0 overflow-hidden rounded-lg bg-beige">
                           <Image
                             src={col.image}
                             alt={col.name}
@@ -291,7 +248,7 @@ export function Header() {
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                         </div>
-                        <span className="text-xs font-medium text-charcoal group-hover:text-champagne">
+                        <span className="text-xs font-semibold text-charcoal group-hover:text-plum-royal">
                           {col.name}
                         </span>
                       </Link>
@@ -312,7 +269,7 @@ export function Header() {
                             <Link
                               href={`/shop?family=${fam}`}
                               onClick={() => setMegaMenuOpen(false)}
-                              className="transition-colors hover:text-champagne"
+                              className="transition-colors hover:text-plum-royal"
                             >
                               {fam.charAt(0) + fam.slice(1).toLowerCase()}
                             </Link>
@@ -324,7 +281,7 @@ export function Header() {
                   <Link
                     href="/shop?bestSeller=true"
                     onClick={() => setMegaMenuOpen(false)}
-                    className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-plum-royal hover:underline"
+                    className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-plum-royal hover:underline"
                   >
                     <Sparkles className="h-3.5 w-3.5" /> Best Sellers
                   </Link>
@@ -358,7 +315,7 @@ export function Header() {
                 />
                 <button
                   type="submit"
-                  className="bg-charcoal px-5 py-2 text-[10px] uppercase tracking-[0.18em] text-ivory hover:bg-champagne hover:text-charcoal transition-colors"
+                  className="rounded-lg bg-plum-deep px-5 py-2 text-[10px] uppercase tracking-[0.18em] text-ivory transition-colors hover:bg-plum-royal"
                 >
                   Search
                 </button>
@@ -408,23 +365,24 @@ export function Header() {
               <nav className="mt-6 flex-1 space-y-4 overflow-y-auto text-xs uppercase tracking-[0.18em]">
                 {[
                   { label: "Home", href: "/" },
+                  { label: "What's New", href: "/shop?sort=newest" },
                   { label: "Shop All Fragrances", href: "/shop" },
                   { label: "Perfumes for Him", href: "/shop?gender=MEN" },
                   { label: "Perfumes for Her", href: "/shop?gender=WOMEN" },
                   { label: "Unisex Fragrances", href: "/shop?gender=UNISEX" },
-                  { label: "Luxury Gift Sets", href: "/shop?gender=GIFT_SET" },
-                  { label: "Signature Collection", href: "/collections/signature-collection" },
-                  { label: "Oud Collection", href: "/collections/oud-collection" },
+                  { label: "Gift Set for Occasion", href: "/shop?gender=GIFT_SET" },
+                  { label: "Oud Reserve Collection", href: "/collections/oud-collection" },
+                  { label: "Wishlist", href: "/wishlist" },
                   { label: "About Luxeauric Atelier", href: "/about" },
                   { label: "Journal & Stories", href: "/blog" },
                   { label: "Track Your Order", href: "/track-order" },
                   { label: "Contact Concierge", href: "/contact" },
                 ].map((item) => (
                   <Link
-                    key={item.href}
+                    key={item.href + item.label}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block border-b border-charcoal/5 pb-3 text-charcoal hover:text-champagne"
+                    className="block border-b border-charcoal/5 pb-3 text-charcoal hover:text-plum-royal"
                   >
                     {item.label}
                   </Link>
@@ -433,7 +391,7 @@ export function Header() {
 
               <div className="border-t border-charcoal/10 pt-4 text-xs">
                 <div className="flex items-center gap-2 text-charcoal/70">
-                  <ShieldCheck className="h-4 w-4 text-champagne" />
+                  <ShieldCheck className="h-4 w-4 text-plum-royal" />
                   <span>{user ? `Signed in as ${user.name}` : "Complimentary Gift Wrapping"}</span>
                 </div>
                 <div className="mt-3 flex gap-2">

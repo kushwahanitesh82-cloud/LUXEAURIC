@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   Star,
   Sparkles,
   Instagram,
@@ -13,9 +15,14 @@ import {
   Droplets,
   ShieldCheck,
   Award,
+  Heart,
+  Clock,
+  Leaf,
 } from "lucide-react";
 import type { ProductDTO } from "@/types/store";
 import { ProductCard } from "@/components/product/ProductCard";
+import { FounderStorySlider } from "@/components/home/FounderStorySlider";
+import { ShoppableVideoBento } from "@/components/home/ShoppableVideoBento";
 
 interface CategoryItem {
   id: string;
@@ -55,6 +62,91 @@ interface HomeClientProps {
   storyHeadline: string;
   storyBody: string;
 }
+
+const HERO_SLIDES = [
+  {
+    eyebrow: "HAUTE PARFUMERIE · GRASSE & INDIA",
+    headline: "YOUR SCENT. YOUR SIGNATURE.",
+    subheadline: "Discover fragrances that define your personality and leave a lasting impression.",
+    image: "/images/hero-luxury.jpg",
+    cta1Text: "SHOP COLLECTION",
+    cta1Href: "/shop",
+    cta2Text: "EXPLORE FRAGRANCES",
+    cta2Href: "#fragrance-discovery",
+  },
+  {
+    eyebrow: "THE IMPERIAL OUD ARCHIVE",
+    headline: "LIQUID GOLD. AGED 90 DAYS.",
+    subheadline: "Rare Assam & Cambodian agarwood macerated in small batches for a 16-hour signature trail.",
+    image: "/images/bottle-oud.jpg",
+    cta1Text: "EXPLORE OUD",
+    cta1Href: "/collections/oud-collection",
+    cta2Text: "VIEW BEST SELLERS",
+    cta2Href: "/shop?bestSeller=true",
+  },
+  {
+    eyebrow: "BESPOKE GIFTING",
+    headline: "THE ATELIER COFFRET.",
+    subheadline: "Hand-wrapped linen presentation boxes crafted for weddings, milestones, and private gifting.",
+    image: "/images/cat-gift.jpg",
+    cta1Text: "SHOP GIFT SETS",
+    cta1Href: "/shop?gender=GIFT_SET",
+    cta2Text: "DISCOVER ALL",
+    cta2Href: "/shop",
+  },
+  {
+    eyebrow: "DAWN HARVEST BOTANICALS",
+    headline: "VELOURS & FLORAL LIGHT.",
+    subheadline: "Centifolia rose, Madurai jasmine, and Florentine orris suspended in cashmere musk.",
+    image: "/images/cat-her.jpg",
+    cta1Text: "SHOP FOR HER",
+    cta1Href: "/shop?gender=WOMEN",
+    cta2Text: "FLORAL COLLECTION",
+    cta2Href: "/collections/floral-collection",
+  },
+];
+
+const DISCOVERY_FIVE_CARDS = [
+  {
+    eyebrow: "WHAT'S NEW",
+    pill: "OUD RESERVE",
+    image: "/images/bottle-oud.jpg",
+    href: "/collections/oud-collection",
+  },
+  {
+    eyebrow: "SHOP BY",
+    pill: "NOTES",
+    image: "/images/bottle-floral.jpg",
+    href: "#fragrance-discovery",
+  },
+  {
+    eyebrow: "SHOP BY",
+    pill: "GENDER",
+    image: "/images/cat-him.jpg",
+    href: "/shop?gender=MEN",
+  },
+  {
+    eyebrow: "SHOP BY",
+    pill: "OCCASIONS",
+    image: "/images/cat-unisex.jpg",
+    href: "/shop?occasion=Evening",
+  },
+  {
+    eyebrow: "SHOP BY",
+    pill: "GIFT SETS",
+    image: "/images/cat-gift.jpg",
+    href: "/shop?gender=GIFT_SET",
+  },
+];
+
+const STANDS_FOR_BADGES = [
+  { label: "LONG LASTING", sub: "12–16 Hrs", icon: Clock },
+  { label: "25–35% EXTRAIT", sub: "High Oil %", icon: Droplets },
+  { label: "CRUELTY FREE", sub: "Ethical Craft", icon: Heart },
+  { label: "IFRA COMPLIANT", sub: "Certified Pure", icon: ShieldCheck },
+  { label: "SKIN SAFE", sub: "Zero Phthalates", icon: Award },
+  { label: "90-DAY AGED", sub: "Slow Maceration", icon: Leaf },
+];
 
 const NOTE_FAMILIES = [
   {
@@ -101,15 +193,6 @@ const NOTE_FAMILIES = [
   },
 ];
 
-const IG_GALLERY = [
-  { src: "/images/hero-luxury.jpg", label: "Morning Light at the Atelier", href: "/shop" },
-  { src: "/images/bottle-oud.jpg", label: "Oud Impérial — 30% Extrait", href: "/product/oud-imperial" },
-  { src: "/images/cat-her.jpg", label: "Vélours de Rose on Silk", href: "/product/velours-de-rose" },
-  { src: "/images/story-atelier.jpg", label: "90-Day Slow Maceration", href: "/about" },
-  { src: "/images/cat-him.jpg", label: "Noir Santal 24", href: "/product/noir-santal-24" },
-  { src: "/images/cat-gift.jpg", label: "The Discovery Coffret", href: "/shop?gender=GIFT_SET" },
-];
-
 export function HomeClient({
   categories,
   collections,
@@ -122,6 +205,8 @@ export function HomeClient({
   storyHeadline,
   storyBody,
 }: HomeClientProps) {
+  const [heroIdx, setHeroIdx] = useState(0);
+  const [bestSellerPage, setBestSellerPage] = useState(0);
   const [activeFamily, setActiveFamily] = useState("OUD");
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState<{
@@ -129,8 +214,22 @@ export function HomeClient({
     message?: string;
   }>({ type: "idle" });
 
-  const { scrollY } = useScroll();
-  const heroParallax = useTransform(scrollY, [0, 700], [0, 90]);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, []);
+
+  const currentHero = HERO_SLIDES[heroIdx];
+  const heroTitle = heroIdx === 0 ? heroHeadline : currentHero.headline;
+  const heroSubtitle = heroIdx === 0 ? heroSubheadline : currentHero.subheadline;
+
+  // Paginate bestSellers 4 cards per slide (2 pages of 4 cards)
+  const bestSellerSlides = [
+    bestSellers.slice(0, 4),
+    bestSellers.slice(4, 8).length > 0 ? bestSellers.slice(4, 8) : bestSellers.slice(0, 4),
+  ];
 
   const activeNoteMeta =
     NOTE_FAMILIES.find((f) => f.key === activeFamily) || NOTE_FAMILIES[0];
@@ -168,273 +267,240 @@ export function HomeClient({
 
   return (
     <div className="bg-ivory text-charcoal">
-      {/* SECTION 1: HERO BANNER */}
-      <section className="relative flex min-h-[84vh] items-center overflow-hidden bg-luxe-gradient">
-        <motion.div style={{ y: heroParallax }} className="absolute inset-0">
-          <Image
-            src="/images/hero-luxury.jpg"
-            alt="Luxeauric Atelier luxury fragrance bottles on warm travertine"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-75"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(135deg, rgba(33,13,29,0.92) 0%, rgba(72,27,53,0.64) 45%, rgba(137,84,111,0.32) 78%, rgba(168,120,145,0.22) 100%)",
-            }}
-          />
-        </motion.div>
-
-        <div className="luxury-container relative z-10 py-20 lg:py-28">
+      {/* 1. FULL-BLEED 4-SLIDE HERO CAROUSEL */}
+      <section className="relative flex min-h-[540px] items-center overflow-hidden bg-luxe-gradient lg:min-h-[600px]">
+        <AnimatePresence mode="wait">
           <motion.div
-            initial={{ opacity: 0, y: 26 }}
+            key={heroIdx}
+            initial={{ opacity: 0.35, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0.35 }}
+            transition={{ duration: 0.7 }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={currentHero.image}
+              alt={heroTitle}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center opacity-75"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(135deg, rgba(33,13,29,0.92) 0%, rgba(72,27,53,0.62) 48%, rgba(137,84,111,0.30) 80%, rgba(168,120,145,0.22) 100%)",
+              }}
+            />
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Left / Right Circular Arrow Controls */}
+        <button
+          type="button"
+          onClick={() => setHeroIdx((i) => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
+          aria-label="Previous hero slide"
+          className="absolute left-4 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-plum-deep shadow-lg transition-transform hover:scale-105 md:flex"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setHeroIdx((i) => (i + 1) % HERO_SLIDES.length)}
+          aria-label="Next hero slide"
+          className="absolute right-4 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-plum-deep shadow-lg transition-transform hover:scale-105 md:flex"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+
+        <div className="luxury-container relative z-10 py-16 lg:py-24">
+          <motion.div
+            key={`copy-${heroIdx}`}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, ease: "easeOut" }}
+            transition={{ duration: 0.5 }}
             className="max-w-2xl"
           >
-            <p className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.34em] text-champagne">
-              <Sparkles className="h-3.5 w-3.5" /> Haute Parfumerie · Grasse &amp; India
+            <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.32em] text-champagne">
+              <Sparkles className="h-3.5 w-3.5" /> {currentHero.eyebrow}
             </p>
-            <h1 className="mt-5 font-serif-display text-4xl leading-[1.1] tracking-[0.04em] text-ivory sm:text-5xl lg:text-6xl">
-              {heroHeadline}
+            <h1 className="mt-4 font-serif-display text-4xl leading-[1.08] tracking-[0.04em] text-ivory sm:text-5xl lg:text-6xl">
+              {heroTitle}
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/85 sm:text-lg">
-              {heroSubheadline}
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-ivory/85 sm:text-base lg:text-lg">
+              {heroSubtitle}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link href="/shop" className="btn-luxury-gold">
-                SHOP COLLECTION <ArrowRight className="h-3.5 w-3.5" />
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link href={currentHero.cta1Href} className="btn-luxury-gold">
+                {currentHero.cta1Text} <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
-                href="#fragrance-discovery"
-                className="inline-flex items-center justify-center gap-2 border border-ivory/45 bg-charcoal/30 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-ivory backdrop-blur-xs transition-all duration-300 hover:border-champagne hover:bg-ivory hover:text-charcoal"
+                href={currentHero.cta2Href}
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-ivory/45 bg-plum-deep/35 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-ivory backdrop-blur-xs transition-all duration-300 hover:border-champagne hover:bg-ivory hover:text-plum-deep"
               >
-                EXPLORE FRAGRANCES
+                {currentHero.cta2Text}
               </Link>
-            </div>
-
-            <div className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-ivory/20 pt-6 text-ivory/80">
-              <div>
-                <p className="font-serif-display text-xl text-champagne">25–35%</p>
-                <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em]">Extrait Oil</p>
-              </div>
-              <div>
-                <p className="font-serif-display text-xl text-champagne">90 Days</p>
-                <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em]">Maceration</p>
-              </div>
-              <div>
-                <p className="font-serif-display text-xl text-champagne">12–16 Hrs</p>
-                <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em]">Skin Longevity</p>
-              </div>
             </div>
           </motion.div>
         </div>
-      </section>
 
-      {/* TRUST STRIP */}
-      <section className="border-b border-charcoal/10 bg-white">
-        <div className="luxury-container grid grid-cols-1 gap-6 py-7 sm:grid-cols-3">
-          <div className="flex items-center gap-4">
-            <Droplets className="h-5 w-5 shrink-0 text-plum-royal" strokeWidth={1.4} />
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em]">IFRA Certified Absolutes</p>
-              <p className="mt-0.5 text-xs text-charcoal/60">Cruelty-free, phthalate-free &amp; skin-safe formulations</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <Award className="h-5 w-5 shrink-0 text-plum-royal" strokeWidth={1.4} />
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em]">Complimentary Gift Wrapping</p>
-              <p className="mt-0.5 text-xs text-charcoal/60">Ivory linen coffret &amp; handwritten message card</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <ShieldCheck className="h-5 w-5 shrink-0 text-plum-royal" strokeWidth={1.4} />
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em]">COD &amp; Extra 5% UPI Off</p>
-              <p className="mt-0.5 text-xs text-charcoal/60">Express insured delivery across 26,000+ pin codes</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: SHOP BY CATEGORY */}
-      <section className="luxury-container py-20 lg:py-24">
-        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.26em] text-plum-mauve">Curated Wardrobes</p>
-            <h2 className="mt-2 font-serif-display text-3xl tracking-[0.03em] sm:text-4xl">
-              Shop by Category
-            </h2>
-          </div>
-          <Link
-            href="/shop"
-            className="text-xs uppercase tracking-[0.18em] text-charcoal underline underline-offset-4 hover:text-champagne"
-          >
-            View All 54 Creations →
-          </Link>
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((cat, idx) => (
-            <motion.div
-              key={cat.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-            >
-              <Link
-                href={`/shop?category=${cat.slug}`}
-                className="group relative block aspect-[4/5] overflow-hidden bg-beige"
-              >
-                <Image
-                  src={cat.image}
-                  alt={cat.name}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-6 text-ivory">
-                  <h3 className="font-serif-display text-2xl">{cat.name}</h3>
-                  {cat.description && (
-                    <p className="mt-1 text-xs text-ivory/80 line-clamp-2">{cat.description}</p>
-                  )}
-                  <span className="mt-4 inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.22em] text-champagne transition-transform duration-300 group-hover:translate-x-1">
-                    Explore <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </Link>
-            </motion.div>
+        {/* Bottom Pagination Dots */}
+        <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 gap-2">
+          {HERO_SLIDES.map((s, idx) => (
+            <button
+              key={s.headline}
+              type="button"
+              onClick={() => setHeroIdx(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
+              className={`h-2 rounded-full transition-all ${
+                heroIdx === idx ? "w-7 bg-champagne" : "w-2 bg-ivory/45"
+              }`}
+            />
           ))}
         </div>
       </section>
 
-      {/* SECTION 3: BEST SELLERS */}
-      <section className="border-y border-charcoal/10 bg-beige/35 py-20 lg:py-24">
-        <div className="luxury-container">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.26em] text-plum-mauve">Most Coveted</p>
-              <h2 className="mt-2 font-serif-display text-3xl tracking-[0.03em] sm:text-4xl">
-                Signature Best Sellers
-              </h2>
-            </div>
-            <Link
-              href="/shop?bestSeller=true"
-              className="btn-luxury-outline py-2.5"
-            >
-              Shop Best Sellers
-            </Link>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {bestSellers.slice(0, 8).map((product, idx) => (
-              <ProductCard key={product.id} product={product} index={idx} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: EXPLORE COLLECTIONS */}
-      <section className="luxury-container py-20 lg:py-24">
+      {/* 2. "CRAFTED TO LAST FOREVER" — 5-CARD ROUNDED DISCOVERY GRID */}
+      <section className="luxury-container py-14 lg:py-20">
         <div className="text-center">
-          <p className="text-[11px] uppercase tracking-[0.26em] text-plum-mauve">Olfactory Chapters</p>
-          <h2 className="mt-2 font-serif-display text-3xl tracking-[0.03em] sm:text-4xl">
-            Explore Our Collections
+          <h2 className="font-serif-display text-2xl font-bold uppercase tracking-[0.08em] text-charcoal sm:text-4xl">
+            CRAFTED TO LAST FOREVER
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-charcoal/65">
-            Five distinct fragrance houses united by botanical purity, slow maturation, and architectural bottle craft.
+          <p className="mx-auto mt-2 max-w-lg text-xs uppercase tracking-[0.2em] text-plum-mauve">
+            Explore by Accord, Mood, Gender &amp; Coffret
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-6">
-          {collections.map((col, idx) => {
-            const spanClass =
-              idx < 2 ? "md:col-span-3 aspect-[16/10]" : "md:col-span-2 aspect-[4/4]";
-            return (
-              <Link
-                key={col.id}
-                href={`/collections/${col.slug}`}
-                className={`group relative block overflow-hidden bg-charcoal ${spanClass}`}
-              >
-                <Image
-                  src={col.bannerImage}
-                  alt={col.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/30 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-ivory">
-                  <p className="text-[10px] uppercase tracking-[0.24em] text-champagne">
-                    {col.subtitle || "Collection"}
-                  </p>
-                  <h3 className="mt-1 font-serif-display text-2xl sm:text-3xl">{col.name}</h3>
-                  {col.description && (
-                    <p className="mt-2 max-w-md text-xs text-ivory/75 line-clamp-2">
-                      {col.description}
-                    </p>
-                  )}
-                  <span className="mt-4 inline-flex items-center gap-2 border-b border-champagne/60 pb-1 text-[10px] uppercase tracking-[0.22em] text-champagne">
-                    Discover Collection <ArrowRight className="h-3 w-3" />
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
+        <div className="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {DISCOVERY_FIVE_CARDS.map((card, idx) => (
+            <Link
+              key={card.pill}
+              href={card.href}
+              className={`group relative block aspect-[3/4] overflow-hidden rounded-2xl border border-plum-royal/15 bg-plum-deep shadow-sm ${
+                idx === 4 ? "col-span-2 sm:col-span-1" : ""
+              }`}
+            >
+              <Image
+                src={card.image}
+                alt={card.pill}
+                fill
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-plum-deep/90 via-plum-deep/20 to-transparent" />
+              <div className="absolute inset-x-3 bottom-4 flex flex-col items-center text-center">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne">
+                  {card.eyebrow}
+                </span>
+                <span className="mt-1.5 inline-block rounded-full bg-white px-5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-plum-deep shadow-md transition-transform duration-300 group-hover:scale-105">
+                  {card.pill}
+                </span>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* SECTION 5: NEW ARRIVALS */}
-      <section className="border-t border-charcoal/10 bg-white py-20 lg:py-24">
-        <div className="luxury-container">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.26em] text-plum-mauve">Fresh from the Atelier</p>
-              <h2 className="mt-2 font-serif-display text-3xl tracking-[0.03em] sm:text-4xl">
-                New Arrivals
+      {/* 3. BEST SELLERS CAROUSEL (Ezeperfume-Style Rounded Cards + Controls) */}
+      <section className="border-y border-plum-royal/10 bg-beige/40 py-14 lg:py-20">
+        <div className="luxury-container relative">
+          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+            <div className="text-center sm:text-left">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-plum-mauve">
+                Most Coveted Creations
+              </p>
+              <h2 className="mt-1 font-serif-display text-3xl font-bold uppercase tracking-[0.06em] text-charcoal sm:text-4xl">
+                BEST SELLERS
               </h2>
             </div>
-            <Link
-              href="/shop?sort=newest"
-              className="text-xs uppercase tracking-[0.18em] text-charcoal underline underline-offset-4 hover:text-champagne"
-            >
-              Explore New Launches →
-            </Link>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setBestSellerPage((p) => (p === 0 ? 1 : 0))}
+                aria-label="Previous best sellers"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-plum-royal/25 bg-white text-plum-deep transition-colors hover:bg-plum-deep hover:text-white"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setBestSellerPage((p) => (p === 1 ? 0 : 1))}
+                aria-label="Next best sellers"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-plum-royal/25 bg-white text-plum-deep transition-colors hover:bg-plum-deep hover:text-white"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+              <Link href="/shop?bestSeller=true" className="btn-luxury-outline py-2 px-5">
+                View All
+              </Link>
+            </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {newArrivals.slice(0, 4).map((product, idx) => (
+          <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {bestSellerSlides[bestSellerPage].map((product, idx) => (
               <ProductCard key={product.id} product={product} index={idx} />
+            ))}
+          </div>
+
+          {/* Carousel Pagination Dots */}
+          <div className="mt-7 flex items-center justify-center gap-2">
+            {[0, 1].map((dot) => (
+              <button
+                key={dot}
+                type="button"
+                onClick={() => setBestSellerPage(dot)}
+                aria-label={`Best sellers page ${dot + 1}`}
+                className={`h-2 rounded-full transition-all ${
+                  bestSellerPage === dot ? "w-8 bg-plum-deep" : "w-2.5 bg-plum-mauve/40"
+                }`}
+              />
             ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 6: BRAND STORY */}
-      <section className="bg-luxe-gradient text-ivory">
-        <div className="luxury-container grid grid-cols-1 items-center gap-12 py-20 lg:grid-cols-12 lg:py-28">
-          <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.65 }}
-            className="relative aspect-[16/11] overflow-hidden border border-champagne/30 lg:col-span-6"
-          >
+      {/* 4. REEL INCENTIVE CAMPAIGN BANNER */}
+      <section className="luxury-container py-10 lg:py-12">
+        <Link
+          href="/shop"
+          className="bg-luxe-gradient group relative flex flex-col items-center justify-between gap-6 overflow-hidden rounded-3xl px-8 py-9 text-ivory shadow-lg sm:flex-row sm:px-14"
+        >
+          <div>
+            <span className="inline-block rounded-full bg-champagne px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-plum-deep">
+              @LUXEAURIC.ATELIER PRIVILEGE
+            </span>
+            <h3 className="mt-3 font-serif-display text-2xl uppercase tracking-[0.04em] sm:text-3xl">
+              SHARE YOUR SIGNATURE REEL · UNLOCK 15% OFF
+            </h3>
+            <p className="mt-1.5 text-xs uppercase tracking-[0.16em] text-ivory/80 sm:text-sm">
+              Film your unboxing or scent ritual, tag @luxeauric.atelier, or use code SIGNATURE15 on coffrets ₹4,999+
+            </p>
+          </div>
+          <span className="btn-luxury-gold shrink-0 group-hover:scale-105">
+            SHOP COFFRETS <ArrowRight className="h-3.5 w-3.5" />
+          </span>
+        </Link>
+      </section>
+
+      {/* 5. FOUNDER & MASTER PERFUMER VIDEO STORY SLIDER */}
+      <FounderStorySlider />
+
+      {/* 6. BRAND EDITORIAL STORY SPLIT */}
+      <section className="luxury-container py-10 lg:py-16">
+        <div className="grid grid-cols-1 items-center gap-10 rounded-3xl border border-plum-royal/15 bg-white p-6 sm:p-10 lg:grid-cols-12 lg:p-14">
+          <div className="relative aspect-[4/4.6] overflow-hidden rounded-2xl bg-plum-deep lg:col-span-5">
             <Image
               src="/images/story-atelier.jpg"
               alt="Luxeauric Atelier French perfumery atelier table"
               fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-cover"
             />
-            <div className="absolute bottom-4 right-4 h-24 w-36 overflow-hidden border border-champagne/60 bg-plum-deep shadow-xl">
+            <div className="absolute bottom-4 right-4 h-24 w-36 overflow-hidden rounded-xl border border-champagne/60 bg-plum-deep shadow-xl">
               <Image
                 src="/images/luxeauric-logo.png"
                 alt="Luxeauric Atelier Silk Crest"
@@ -443,218 +509,287 @@ export function HomeClient({
                 className="object-cover"
               />
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.65 }}
-            className="lg:col-span-6 lg:pl-8"
-          >
-            <p className="text-[11px] uppercase tracking-[0.28em] text-champagne">
+          <div className="lg:col-span-7 lg:pl-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-plum-mauve">
               The House Philosophy
             </p>
-            <h2 className="mt-4 font-serif-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
+            <h2 className="mt-3 font-serif-display text-3xl uppercase leading-tight text-charcoal sm:text-4xl lg:text-5xl">
               {storyHeadline}
             </h2>
-            <p className="mt-6 text-sm leading-relaxed text-ivory/80 sm:text-base">
+            <p className="mt-5 text-sm leading-relaxed text-charcoal/80 sm:text-base">
               {storyBody}
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-ivory/65">
+            <p className="mt-4 text-sm leading-relaxed text-charcoal/70">
               Each numbered flacon is cold-filtered and hand-sealed without synthetic dyes, honoring both centuries-old Kannauj distillation and Grasse formulation mastery.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Link href="/about" className="btn-luxury-gold">
+              <Link href="/about" className="btn-luxury-primary">
                 READ OUR STORY
               </Link>
-              <Link
-                href="/blog"
-                className="inline-flex items-center justify-center border border-ivory/30 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-ivory transition-colors hover:border-champagne hover:text-champagne"
-              >
+              <Link href="/blog" className="btn-luxury-outline">
                 Olfactory Journal
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* SECTION 7: INTERACTIVE FRAGRANCE DISCOVERY */}
-      <section id="fragrance-discovery" className="luxury-container py-20 lg:py-24">
+      {/* 7. "LUXEAURIC STANDS FOR" — 6 CIRCULAR BADGES */}
+      <section className="luxury-container py-10 lg:py-14">
         <div className="text-center">
-          <p className="text-[11px] uppercase tracking-[0.26em] text-plum-mauve">
-            Interactive Scent Finder
-          </p>
-          <h2 className="mt-2 font-serif-display text-3xl tracking-[0.03em] sm:text-4xl">
-            Discover by Fragrance Notes
+          <h2 className="font-serif-display text-2xl font-bold uppercase tracking-[0.1em] text-charcoal sm:text-3xl">
+            LUXEAURIC STANDS FOR
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-charcoal/65">
-            Select an olfactory family below to preview compositions tailored to your personal aura.
-          </p>
         </div>
 
-        {/* Interactive Note Filter Pills */}
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-2.5">
-          {NOTE_FAMILIES.map((fam) => {
-            const active = activeFamily === fam.key;
+        <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">
+          {STANDS_FOR_BADGES.map((b) => {
+            const Icon = b.icon;
             return (
-              <button
-                key={fam.key}
-                type="button"
-                onClick={() => setActiveFamily(fam.key)}
-                className={`px-5 py-2.5 text-xs uppercase tracking-[0.18em] transition-all ${
-                  active
-                    ? "bg-charcoal text-ivory shadow-sm"
-                    : "border border-charcoal/20 bg-white text-charcoal hover:border-champagne"
-                }`}
-              >
-                {fam.label}
-              </button>
+              <div key={b.label} className="flex flex-col items-center text-center">
+                <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full border-2 border-plum-royal/30 bg-white p-3 shadow-xs transition-transform duration-300 hover:scale-105 hover:border-plum-deep">
+                  <Icon className="h-7 w-7 text-plum-royal" strokeWidth={1.5} />
+                  <span className="mt-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-plum-deep">
+                    {b.sub}
+                  </span>
+                </div>
+                <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-charcoal">
+                  {b.label}
+                </p>
+              </div>
             );
           })}
         </div>
+      </section>
 
-        {/* Selected Family Summary Bar */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border border-charcoal/10 bg-beige/40 px-6 py-5 sm:flex-row">
+      {/* 8. SHOPPABLE VIDEO REELS BENTO CAROUSEL (Alternating 1 Tall + 2 Stacked MP4 Reels) */}
+      <ShoppableVideoBento products={allProductsForDiscovery} />
+
+      {/* 9. SHOP BY CATEGORY & COLLECTIONS */}
+      <section className="luxury-container py-12 lg:py-16">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-plum-royal">
-              {activeNoteMeta.label} Accord Profile
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-plum-mauve">
+              Curated Wardrobes &amp; Houses
             </p>
-            <p className="mt-1 font-serif-display text-xl text-charcoal">
-              {activeNoteMeta.notes}
-            </p>
-            <p className="mt-0.5 text-xs text-charcoal/65">{activeNoteMeta.mood}</p>
+            <h2 className="mt-1.5 font-serif-display text-3xl font-bold uppercase tracking-[0.04em] sm:text-4xl">
+              Explore Collections
+            </h2>
           </div>
           <Link
-            href={`/shop?family=${activeFamily}`}
-            className="btn-luxury-outline shrink-0 py-2.5"
+            href="/shop"
+            className="text-xs font-semibold uppercase tracking-[0.18em] text-plum-royal underline underline-offset-4 hover:text-plum-deep"
           >
-            View All {activeNoteMeta.label} Scents
+            View All 54 Creations →
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {discoveryMatches.map((product, idx) => (
-            <ProductCard key={product.id} product={product} index={idx} />
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION 8: CUSTOMER REVIEWS */}
-      <section className="border-y border-charcoal/10 bg-beige/40 py-20 lg:py-24">
-        <div className="luxury-container">
-          <div className="text-center">
-            <p className="text-[11px] uppercase tracking-[0.26em] text-plum-mauve">
-              Connoisseur Voices
-            </p>
-            <h2 className="mt-2 font-serif-display text-3xl tracking-[0.03em] sm:text-4xl">
-              Worn &amp; Remembered
-            </h2>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {reviews.slice(0, 6).map((rev) => (
-              <div
-                key={rev.id}
-                className="flex flex-col justify-between border border-charcoal/10 bg-white p-7"
-              >
-                <div>
-                  <div className="flex items-center gap-1 text-plum-mauve">
-                    {Array.from({ length: rev.rating }).map((_, i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-champagne text-plum-mauve" />
-                    ))}
-                  </div>
-                  <h3 className="mt-4 font-serif-display text-lg text-charcoal">
-                    &ldquo;{rev.title}&rdquo;
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-charcoal/75">
-                    {rev.comment}
-                  </p>
-                </div>
-
-                <div className="mt-6 flex items-center justify-between border-t border-charcoal/10 pt-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-charcoal font-serif-display text-xs text-ivory">
-                      {rev.customerName
-                        .split(" ")
-                        .map((n) => n[0])
-                        .join("")
-                        .slice(0, 2)}
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-charcoal">
-                        {rev.customerName}
-                      </p>
-                      <p className="text-[10px] uppercase tracking-[0.14em] text-plum-mauve">
-                        Verified Collector
-                      </p>
-                    </div>
-                  </div>
-                  <Link
-                    href={`/product/${rev.product.slug}`}
-                    className="text-[11px] text-charcoal/60 underline underline-offset-4 hover:text-champagne"
-                  >
-                    {rev.product.name}
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 9: INSTAGRAM GALLERY */}
-      <section className="luxury-container py-20 lg:py-24">
-        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-plum-mauve">
-              <Instagram className="h-3.5 w-3.5" /> @luxeauricatelier
-            </p>
-            <h2 className="mt-2 font-serif-display text-3xl tracking-[0.03em] sm:text-4xl">
-              The Visual Diary
-            </h2>
-          </div>
-          <a
-            href="https://instagram.com"
-            target="_blank"
-            rel="noreferrer"
-            className="text-xs uppercase tracking-[0.18em] text-charcoal underline underline-offset-4 hover:text-champagne"
-          >
-            Follow Our Atelier →
-          </a>
-        </div>
-
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {IG_GALLERY.map((item, idx) => (
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {categories.map((cat) => (
             <Link
-              key={idx}
-              href={item.href}
-              className="group relative aspect-[4/5] overflow-hidden bg-beige"
+              key={cat.id}
+              href={`/shop?category=${cat.slug}`}
+              className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-plum-deep"
             >
               <Image
-                src={item.src}
-                alt={item.label}
+                src={cat.image}
+                alt={cat.name}
                 fill
-                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 flex items-end bg-charcoal/60 p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                <span className="text-[10px] uppercase tracking-[0.15em] text-ivory">
-                  {item.label}
+              <div className="absolute inset-0 bg-gradient-to-t from-plum-deep/90 via-plum-deep/20 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-6 text-ivory">
+                <h3 className="font-serif-display text-2xl">{cat.name}</h3>
+                {cat.description && (
+                  <p className="mt-1 text-xs text-ivory/80 line-clamp-2">{cat.description}</p>
+                )}
+                <span className="mt-4 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne">
+                  Explore <ArrowRight className="h-3.5 w-3.5" />
                 </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-5">
+          {collections.map((col) => (
+            <Link
+              key={col.id}
+              href={`/collections/${col.slug}`}
+              className="group relative block aspect-[4/4.4] overflow-hidden rounded-2xl bg-plum-deep"
+            >
+              <Image
+                src={col.bannerImage}
+                alt={col.name}
+                fill
+                sizes="(max-width: 768px) 100vw, 20vw"
+                className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-plum-deep/90 via-plum-deep/30 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5 text-ivory">
+                <p className="text-[9px] uppercase tracking-[0.22em] text-champagne">
+                  {col.subtitle || "Collection"}
+                </p>
+                <h3 className="mt-1 font-serif-display text-xl">{col.name}</h3>
               </div>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* SECTION 10: NEWSLETTER */}
-      <section className="border-t border-charcoal/10 bg-beige/60 py-20 lg:py-24">
-        <div className="luxury-container max-w-2xl text-center">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-plum-mauve">
-            Private Invitations
+      {/* 10. INTERACTIVE FRAGRANCE DISCOVERY + NEW ARRIVALS */}
+      <section id="fragrance-discovery" className="border-y border-plum-royal/10 bg-beige/40 py-14 lg:py-20">
+        <div className="luxury-container">
+          <div className="text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-plum-mauve">
+              Interactive Scent Finder
+            </p>
+            <h2 className="mt-2 font-serif-display text-3xl font-bold uppercase tracking-[0.04em] sm:text-4xl">
+              Discover by Fragrance Notes
+            </h2>
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+            {NOTE_FAMILIES.map((fam) => {
+              const active = activeFamily === fam.key;
+              return (
+                <button
+                  key={fam.key}
+                  type="button"
+                  onClick={() => setActiveFamily(fam.key)}
+                  className={`rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-[0.16em] transition-all ${
+                    active
+                      ? "bg-luxe-gradient text-ivory shadow-sm"
+                      : "border border-plum-royal/25 bg-white text-charcoal hover:border-plum-deep"
+                  }`}
+                >
+                  {fam.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-7 flex flex-col items-center justify-between gap-4 rounded-2xl border border-plum-royal/15 bg-white px-6 py-5 sm:flex-row">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-plum-royal">
+                {activeNoteMeta.label} Accord Profile
+              </p>
+              <p className="mt-1 font-serif-display text-xl text-charcoal">
+                {activeNoteMeta.notes}
+              </p>
+              <p className="mt-0.5 text-xs text-charcoal/70">{activeNoteMeta.mood}</p>
+            </div>
+            <Link
+              href={`/shop?family=${activeFamily}`}
+              className="btn-luxury-outline shrink-0 py-2.5"
+            >
+              View All {activeNoteMeta.label} Scents
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {discoveryMatches.map((product, idx) => (
+              <ProductCard key={product.id} product={product} index={idx} />
+            ))}
+          </div>
+
+          {/* New Arrivals Row */}
+          <div className="mt-16 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-plum-mauve">
+                Fresh from the Atelier
+              </p>
+              <h2 className="mt-1 font-serif-display text-3xl font-bold uppercase tracking-[0.04em]">
+                New Arrivals
+              </h2>
+            </div>
+            <Link
+              href="/shop?sort=newest"
+              className="text-xs font-semibold uppercase tracking-[0.18em] text-plum-royal underline underline-offset-4"
+            >
+              Explore New Launches →
+            </Link>
+          </div>
+
+          <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {newArrivals.slice(0, 4).map((product, idx) => (
+              <ProductCard key={product.id} product={product} index={idx} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 11. CUSTOMER REVIEWS */}
+      <section className="luxury-container py-14 lg:py-20">
+        <div className="text-center">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-plum-mauve">
+            Connoisseur Voices
           </p>
-          <h2 className="mt-3 font-serif-display text-3xl tracking-[0.04em] sm:text-4xl">
+          <h2 className="mt-2 font-serif-display text-3xl font-bold uppercase tracking-[0.04em] sm:text-4xl">
+            Worn &amp; Remembered
+          </h2>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {reviews.slice(0, 6).map((rev) => (
+            <div
+              key={rev.id}
+              className="flex flex-col justify-between rounded-2xl border border-plum-royal/15 bg-white p-6"
+            >
+              <div>
+                <div className="flex items-center gap-1">
+                  {Array.from({ length: rev.rating }).map((_, i) => (
+                    <Star key={i} className="h-3.5 w-3.5 fill-champagne text-plum-mauve" />
+                  ))}
+                </div>
+                <h3 className="mt-3 font-serif-display text-lg text-charcoal">
+                  &ldquo;{rev.title}&rdquo;
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-charcoal/75">
+                  {rev.comment}
+                </p>
+              </div>
+
+              <div className="mt-5 flex items-center justify-between border-t border-charcoal/10 pt-4">
+                <div className="flex items-center gap-3">
+                  <div className="bg-luxe-gradient flex h-9 w-9 items-center justify-center rounded-full font-serif-display text-xs text-ivory">
+                    {rev.customerName
+                      .split(" ")
+                      .map((n) => n[0])
+                      .join("")
+                      .slice(0, 2)}
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-charcoal">
+                      {rev.customerName}
+                    </p>
+                    <p className="text-[10px] uppercase tracking-[0.14em] text-plum-mauve">
+                      Verified Collector
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href={`/product/${rev.product.slug}`}
+                  className="text-[11px] font-medium text-plum-royal underline underline-offset-4"
+                >
+                  {rev.product.name}
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 12. NEWSLETTER */}
+      <section className="border-t border-plum-royal/10 bg-beige/55 py-14 lg:py-20">
+        <div className="luxury-container max-w-2xl text-center">
+          <p className="flex items-center justify-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.28em] text-plum-mauve">
+            <Instagram className="h-3.5 w-3.5" /> Private Invitations
+          </p>
+          <h2 className="mt-2 font-serif-display text-3xl font-bold uppercase tracking-[0.04em] sm:text-4xl">
             DISCOVER YOUR SIGNATURE SCENT.
           </h2>
           <p className="mt-3 text-sm text-charcoal/70">
@@ -663,7 +798,7 @@ export function HomeClient({
 
           <form
             onSubmit={handleNewsletter}
-            className="mx-auto mt-8 flex max-w-lg flex-col gap-3 sm:flex-row"
+            className="mx-auto mt-7 flex max-w-lg flex-col gap-3 sm:flex-row"
           >
             <input
               type="email"
@@ -671,7 +806,7 @@ export function HomeClient({
               value={newsletterEmail}
               onChange={(e) => setNewsletterEmail(e.target.value)}
               placeholder="Enter your email address"
-              className="flex-1 border border-charcoal/25 bg-white px-5 py-3.5 text-sm text-charcoal placeholder:text-charcoal/40 focus:border-charcoal focus:outline-none"
+              className="flex-1 rounded-lg border border-plum-royal/25 bg-white px-5 py-3.5 text-sm text-charcoal placeholder:text-charcoal/40 focus:border-plum-deep focus:outline-none"
             />
             <button
               type="submit"
@@ -684,7 +819,7 @@ export function HomeClient({
 
           {newsletterStatus.type === "success" && (
             <p className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-charcoal">
-              <CheckCircle2 className="h-4 w-4 text-champagne" />
+              <CheckCircle2 className="h-4 w-4 text-plum-royal" />
               {newsletterStatus.message}
             </p>
           )}

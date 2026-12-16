@@ -59,15 +59,34 @@
 
 .btn-luxury-primary {
   background: linear-gradient(135deg, #210D1D 0%, #481B35 55%, #89546F 100%);
-  @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#F7F2E5] transition-all duration-300 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#F7F2E5] transition-all duration-300 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .btn-luxury-outline {
-  @apply inline-flex items-center justify-center gap-2 border border-plum-royal/35 bg-transparent px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-charcoal transition-all duration-300 hover:border-plum-deep hover:bg-plum-deep hover:text-[#F7F2E5];
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-plum-royal/35 bg-transparent px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-charcoal transition-all duration-300 hover:border-plum-deep hover:bg-plum-deep hover:text-[#F7F2E5];
 }
 
 .btn-luxury-gold {
-  @apply inline-flex items-center justify-center gap-2 bg-[#EDE1C9] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-plum-deep transition-all duration-300 hover:bg-[#F7F2E5] hover:text-plum-deep;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#EDE1C9] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-plum-deep transition-all duration-300 hover:bg-[#F7F2E5] hover:text-plum-deep;
+}
+
+@keyframes luxe-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-luxe-marquee {
+  display: flex;
+  width: max-content;
+  animation: luxe-marquee 34s linear infinite;
+}
+
+.animate-luxe-marquee:hover {
+  animation-play-state: paused;
 }
 
 /* Custom subtle scrollbars */
