@@ -269,14 +269,14 @@ export function HomeClient({
     <div className="bg-ivory text-charcoal">
       {/* 1. FULL-BLEED 4-SLIDE HERO CAROUSEL */}
       <section className="relative flex min-h-[540px] items-center overflow-hidden bg-luxe-gradient lg:min-h-[600px]">
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false}>
           <motion.div
             key={heroIdx}
-            initial={{ opacity: 0.35, scale: 1.04 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0.35 }}
-            transition={{ duration: 0.7 }}
-            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45 }}
+            className="absolute inset-0 h-full w-full"
           >
             <Image
               src={currentHero.image}
@@ -284,7 +284,7 @@ export function HomeClient({
               fill
               priority
               sizes="100vw"
-              className="object-cover object-center opacity-75"
+              className="h-full w-full object-cover object-center opacity-75"
             />
             <div
               className="absolute inset-0"

@@ -158,7 +158,7 @@ export function ProductCard({
                 key={i}
                 className={`h-3.5 w-3.5 ${
                   i < filledHearts
-                    ? "fill-champagne text-plum-royal"
+                    ? "fill-plum-royal text-plum-royal"
                     : "fill-transparent text-charcoal/25"
                 }`}
                 strokeWidth={1.6}

@@ -72,7 +72,7 @@ export function Header() {
         }`}
         onMouseLeave={() => setMegaMenuOpen(false)}
       >
-        <div className="luxury-container grid h-20 grid-cols-3 items-center py-3 lg:h-22">
+        <div className="luxury-container flex h-20 items-center justify-between py-3 lg:h-22">
           {/* LEFT: Mobile Menu Button + Desktop Shop & What's New */}
           <div className="flex items-center gap-3 xl:gap-5">
             <button
@@ -101,7 +101,7 @@ export function Header() {
 
               <Link
                 href="/shop?sort=newest"
-                className="relative inline-flex items-center rounded-full bg-champagne px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-plum-deep transition-transform hover:scale-105"
+                className="relative inline-flex shrink-0 whitespace-nowrap items-center rounded-full bg-champagne px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-plum-deep transition-transform hover:scale-105"
               >
                 <span>What&apos;s New</span>
                 <span className="absolute -right-2 -top-2 rounded-full bg-plum-deep px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-champagne">
@@ -116,26 +116,26 @@ export function Header() {
           </div>
 
           {/* CENTER: Brand Logo */}
-          <div className="flex justify-center">
+          <div className="flex shrink-0 justify-center">
             <Link href="/" className="group inline-flex items-center">
               <LuxeauricLogo variant="dark" size="md" />
             </Link>
           </div>
 
           {/* RIGHT: Promo Pills + Utility Icons */}
-          <div className="flex items-center justify-end gap-3.5 sm:gap-4">
+          <div className="flex shrink-0 items-center justify-end gap-3.5 sm:gap-4">
             <div className="hidden items-center gap-3 lg:flex">
               <Link
                 href="/collections/oud-collection"
-                className="rounded-full bg-luxe-gradient px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-champagne transition-transform hover:scale-105"
+                className="shrink-0 whitespace-nowrap rounded-full bg-luxe-gradient px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-champagne transition-transform hover:scale-105"
               >
                 Oud Reserve
               </Link>
               <Link
                 href="/shop?gender=GIFT_SET"
-                className="hidden text-[11px] font-semibold uppercase tracking-[0.14em] text-charcoal transition-colors hover:text-plum-mauve xl:inline"
+                className="hidden shrink-0 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.14em] text-charcoal transition-colors hover:text-plum-mauve xl:inline"
               >
-                Gift Set for Occasion
+                Gift Sets
               </Link>
             </div>
 
