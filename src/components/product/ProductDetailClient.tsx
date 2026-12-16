@@ -149,7 +149,7 @@ export function ProductDetailClient({
   };
 
   return (
-    <div className="bg-ivory pb-24">
+    <div className="pb-24">
       {/* Breadcrumb */}
       <div className="border-b border-charcoal/10 bg-white">
         <nav

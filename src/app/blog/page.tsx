@@ -19,7 +19,7 @@ export default async function BlogPage() {
   });
 
   return (
-    <div className="bg-ivory py-16 lg:py-24">
+    <div className="py-16 lg:py-24">
       <div className="luxury-container">
         <div className="text-center">
           <p className="text-[11px] uppercase tracking-[0.26em] text-champagne">

@@ -297,9 +297,9 @@ export function ShopCatalogClient({
   );
 
   return (
-    <div className="bg-ivory">
+    <div>
       {/* Page Banner */}
-      <div className="border-b border-charcoal/10 bg-beige/40 py-14 text-center">
+      <div className="border-b border-charcoal/10 bg-beige/75 py-14 text-center backdrop-blur-[1px]">
         <div className="luxury-container">
           <p className="text-[11px] uppercase tracking-[0.28em] text-plum-mauve">
             Luxeauric Atelier Catalogue

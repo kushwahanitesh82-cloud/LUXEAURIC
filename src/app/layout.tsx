@@ -98,7 +98,7 @@ export default function RootLayout({
       lang="en"
       className={`${playfair.variable} ${cormorant.variable} ${inter.variable} ${dmSans.variable}`}
     >
-      <body className="flex min-h-screen flex-col bg-ivory text-charcoal antialiased">
+      <body className="flex min-h-screen flex-col text-charcoal antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

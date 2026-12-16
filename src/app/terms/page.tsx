@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="bg-ivory py-16 lg:py-24">
+    <div className="py-16 lg:py-24">
       <div className="luxury-container max-w-3xl space-y-6 bg-white p-8 sm:p-12 border border-charcoal/10">
         <p className="text-[11px] uppercase tracking-[0.26em] text-champagne">Legal</p>
         <h1 className="font-serif-display text-3xl sm:text-4xl">Terms &amp; Conditions</h1>

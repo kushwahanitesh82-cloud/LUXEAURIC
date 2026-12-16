@@ -213,7 +213,7 @@ export default function AccountPage() {
 
   if (!user) {
     return (
-      <div className="bg-ivory py-16 lg:py-24">
+      <div className="py-16 lg:py-24">
         <div className="luxury-container max-w-lg">
           <div className="border border-charcoal/10 bg-white p-8 sm:p-10">
             <div className="text-center">
@@ -340,7 +340,7 @@ export default function AccountPage() {
   }
 
   return (
-    <div className="bg-ivory py-12 lg:py-16">
+    <div className="py-12 lg:py-16">
       <div className="luxury-container">
         <div className="flex flex-col items-start justify-between gap-4 border-b border-charcoal/10 pb-6 sm:flex-row sm:items-end">
           <div>

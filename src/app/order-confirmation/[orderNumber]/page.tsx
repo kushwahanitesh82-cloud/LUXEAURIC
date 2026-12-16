@@ -30,7 +30,7 @@ export default async function OrderConfirmationPage({
   };
 
   return (
-    <div className="bg-ivory py-16 lg:py-24">
+    <div className="py-16 lg:py-24">
       <div className="luxury-container max-w-3xl">
         <div className="border border-charcoal/10 bg-white p-8 sm:p-12">
           <div className="text-center">

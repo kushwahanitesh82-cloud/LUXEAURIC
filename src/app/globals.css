@@ -11,6 +11,14 @@
 
   body {
     background-color: #F7F2E5;
+    background-image: linear-gradient(
+        rgba(247, 242, 229, 0.58),
+        rgba(247, 242, 229, 0.58)
+      ),
+      url("/images/bg-motif.jpg");
+    background-repeat: repeat;
+    background-size: 480px auto;
+    background-attachment: fixed;
     color: #210D1D;
     font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;

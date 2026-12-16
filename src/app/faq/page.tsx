@@ -30,7 +30,7 @@ export default function FaqPage() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <div className="bg-ivory py-16 lg:py-24">
+    <div className="py-16 lg:py-24">
       <div className="luxury-container max-w-3xl">
         <div className="text-center">
           <p className="text-[11px] uppercase tracking-[0.26em] text-champagne">

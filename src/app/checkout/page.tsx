@@ -310,7 +310,7 @@ function CheckoutFormContent() {
   }
 
   return (
-    <div className="bg-ivory py-12 lg:py-16">
+    <div className="py-12 lg:py-16">
       <div className="luxury-container">
         <div className="mb-8 border-b border-charcoal/10 pb-5">
           <p className="text-[11px] uppercase tracking-[0.26em] text-plum-mauve">

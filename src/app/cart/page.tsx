@@ -57,7 +57,7 @@ export default function CartPage() {
   };
 
   return (
-    <div className="bg-ivory py-14 lg:py-20">
+    <div className="py-14 lg:py-20">
       <div className="luxury-container">
         <div className="border-b border-charcoal/10 pb-6">
           <p className="text-[11px] uppercase tracking-[0.26em] text-plum-mauve">

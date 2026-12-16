@@ -281,7 +281,7 @@ export default function AdminDashboardPage() {
   );
 
   return (
-    <div className="min-h-screen bg-ivory py-10 lg:py-14">
+    <div className="min-h-screen py-10 lg:py-14">
       <div className="luxury-container">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-charcoal/10 pb-6">
           <div>

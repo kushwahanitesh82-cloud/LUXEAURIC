@@ -26,7 +26,7 @@ export default async function BlogDetailPage({
   if (!post) notFound();
 
   return (
-    <article className="bg-ivory py-16 lg:py-24">
+    <article className="py-16 lg:py-24">
       <div className="luxury-container max-w-3xl">
         <Link
           href="/blog"

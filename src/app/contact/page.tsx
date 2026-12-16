@@ -39,7 +39,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="bg-ivory py-16 lg:py-24">
+    <div className="py-16 lg:py-24">
       <div className="luxury-container">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-[11px] uppercase tracking-[0.26em] text-champagne">

@@ -48,7 +48,7 @@ export default function TrackOrderPage() {
   const currentStageIdx = result ? STAGES.indexOf(result.orderStatus) : -1;
 
   return (
-    <div className="bg-ivory py-16 lg:py-24">
+    <div className="py-16 lg:py-24">
       <div className="luxury-container max-w-2xl">
         <div className="text-center">
           <p className="text-[11px] uppercase tracking-[0.26em] text-champagne">
