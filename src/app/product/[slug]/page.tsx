@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { parseProductImages } from "@/lib/pricing";
 import { ProductDetailClient } from "@/components/product/ProductDetailClient";
+import { getSiteUrl } from "@/lib/site-url";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = getSiteUrl();
 
 export async function generateMetadata({
   params,
