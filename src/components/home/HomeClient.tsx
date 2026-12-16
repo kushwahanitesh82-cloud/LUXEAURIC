@@ -397,7 +397,7 @@ export function HomeClient({
       </section>
 
       {/* 3. BEST SELLERS CAROUSEL (Ezeperfume-Style Rounded Cards + Controls) */}
-      <section className="border-y border-plum-royal/15 bg-beige/75 py-14 backdrop-blur-[1px] lg:py-20">
+      <section className="border-y border-plum-royal/10 bg-ivory/65 py-14 backdrop-blur-[1px] lg:py-20">
         <div className="luxury-container relative">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <div className="text-center sm:text-left">
@@ -633,7 +633,7 @@ export function HomeClient({
       </section>
 
       {/* 10. INTERACTIVE FRAGRANCE DISCOVERY + NEW ARRIVALS */}
-      <section id="fragrance-discovery" className="border-y border-plum-royal/15 bg-beige/75 py-14 backdrop-blur-[1px] lg:py-20">
+      <section id="fragrance-discovery" className="border-y border-plum-royal/10 bg-ivory/65 py-14 backdrop-blur-[1px] lg:py-20">
         <div className="luxury-container">
           <div className="text-center">
             <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-plum-mauve">
@@ -776,7 +776,7 @@ export function HomeClient({
       </section>
 
       {/* 12. NEWSLETTER */}
-      <section className="border-t border-plum-royal/15 bg-beige/80 py-14 backdrop-blur-[1px] lg:py-20">
+      <section className="border-t border-plum-royal/10 bg-ivory/75 py-14 backdrop-blur-[1px] lg:py-20">
         <div className="luxury-container max-w-2xl text-center">
           <p className="flex items-center justify-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.28em] text-plum-mauve">
             <Instagram className="h-3.5 w-3.5" /> Private Invitations
