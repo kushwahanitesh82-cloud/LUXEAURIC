@@ -5,7 +5,7 @@ import { ShopCatalogClient } from "@/components/shop/ShopCatalogClient";
 export const metadata: Metadata = {
   title: "Shop All Luxury Fragrances",
   description:
-    "Explore Maison Aurelia's full archive of Extraits de Parfum — Oud, Woody, Floral, Citrus, Fresh, Oriental, and Luxury Gift Coffrets.",
+    "Explore Luxeauric Atelier's full archive of Extraits de Parfum — Oud, Woody, Floral, Citrus, Fresh, Oriental, and Luxury Gift Coffrets.",
 };
 
 export default function ShopPage() {

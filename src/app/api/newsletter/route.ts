@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json(
-      { message: "Welcome to Maison Aurelia. Use code AURELIA10 for 10% off your first creation." },
+      { message: "Welcome to Luxeauric Atelier. Use code LUXE10 for 10% off your first creation." },
       { status: 201 }
     );
   } catch (err) {

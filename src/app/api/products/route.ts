@@ -211,7 +211,7 @@ export async function POST(req: Request) {
         isNewArrival: Boolean(d.isNewArrival),
         categoryId: d.categoryId || null,
         collectionId: d.collectionId || null,
-        seoTitle: d.seoTitle || `${d.name} | Maison Aurelia`,
+        seoTitle: d.seoTitle || `${d.name} | Luxeauric Atelier`,
         seoDescription: d.seoDescription || d.description,
         variants: {
           create: defaultVariants,

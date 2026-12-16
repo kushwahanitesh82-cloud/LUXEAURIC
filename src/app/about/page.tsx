@@ -4,9 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About Maison Aurelia | Our Heritage & Craftsmanship",
+  title: "About Luxeauric Atelier | Our Heritage & Craftsmanship",
   description:
-    "Discover the philosophy behind Maison Aurelia — 90-day slow maceration, Grasse extraction, and heirloom Indian botanicals.",
+    "Discover the philosophy behind Luxeauric Atelier — 90-day slow maceration, Grasse extraction, and heirloom Indian botanicals.",
 };
 
 export default function AboutPage() {
@@ -15,13 +15,13 @@ export default function AboutPage() {
       <section className="border-b border-charcoal/10 bg-beige/40 py-20 text-center">
         <div className="luxury-container max-w-3xl">
           <p className="text-[11px] uppercase tracking-[0.28em] text-champagne">
-            Maison Aurelia · Est. Grasse &amp; Mumbai
+            Luxeauric Atelier · Est. Grasse &amp; Mumbai
           </p>
           <h1 className="mt-3 font-serif-display text-4xl sm:text-5xl">
             MORE THAN A FRAGRANCE. AN IDENTITY.
           </h1>
           <p className="mt-5 text-base leading-relaxed text-charcoal/75">
-            Born from a shared reverence for Parisian haute parfumerie and India&apos;s timeless botanical wealth, Maison Aurelia crafts small-batch Extraits de Parfum designed to linger in memory.
+            Born from a shared reverence for Parisian haute parfumerie and India&apos;s timeless botanical wealth, Luxeauric Atelier crafts small-batch Extraits de Parfum designed to linger in memory.
           </p>
         </div>
       </section>
@@ -30,7 +30,7 @@ export default function AboutPage() {
         <div className="relative aspect-[16/11] overflow-hidden bg-beige lg:col-span-6">
           <Image
             src="/images/story-atelier.jpg"
-            alt="Maison Aurelia Atelier"
+            alt="Luxeauric Atelier Atelier"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover"
@@ -44,7 +44,7 @@ export default function AboutPage() {
             Patience Is Our Rarest Raw Ingredient
           </h2>
           <p className="text-sm leading-relaxed text-charcoal/75">
-            Every Maison Aurelia composition is formulated at 20% to 35% Extrait concentration using wild-harvested Assam agarwood, Madurai jasmine sambac, Kashmiri saffron, and May-harvested Centifolia rose from Grasse.
+            Every Luxeauric Atelier composition is formulated at 20% to 35% Extrait concentration using wild-harvested Assam agarwood, Madurai jasmine sambac, Kashmiri saffron, and May-harvested Centifolia rose from Grasse.
           </p>
           <p className="text-sm leading-relaxed text-charcoal/75">
             Rather than rushing to bottle, our oils rest in dark glass amphorae for ninety days so sharp edges soften into a seamless, velvety veil on skin. Zero synthetic dyes, zero parabens, 100% IFRA compliant.

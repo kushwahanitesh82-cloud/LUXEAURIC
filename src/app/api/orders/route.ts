@@ -161,7 +161,7 @@ export async function POST(req: Request) {
     const shippingAmount = calculateShipping(afterDiscounts);
     const totalAmount = afterDiscounts + shippingAmount;
 
-    const orderNumber = `MA-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
+    const orderNumber = `LA-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
 
     const order = await prisma.$transaction(async (tx) => {
       const created = await tx.order.create({

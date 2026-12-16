@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const FAQS = [
   {
-    q: "How long do Maison Aurelia Extraits de Parfum last on skin?",
+    q: "How long do Luxeauric Atelier Extraits de Parfum last on skin?",
     a: "Our fragrances are blended at 20% to 35% oil concentration and macerated for 90 days. Depending on skin chemistry and climate, expect 8–10 hours for Citrus & Fresh compositions and 12–16+ hours for Oud, Woody, and Oriental extraits.",
   },
   {
@@ -22,7 +22,7 @@ const FAQS = [
   },
   {
     q: "Are your fragrances cruelty-free and IFRA certified?",
-    a: "Yes. Every Maison Aurelia creation is 100% cruelty-free, paraben-free, phthalate-free, and fully compliant with IFRA 51st Amendment safety standards.",
+    a: "Yes. Every Luxeauric Atelier creation is 100% cruelty-free, paraben-free, phthalate-free, and fully compliant with IFRA 51st Amendment safety standards.",
   },
 ];
 

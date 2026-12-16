@@ -1,4 +1,4 @@
-# MAISON AURELIA — Luxury Perfume E-Commerce Platform
+# LUXEAURIC ATELIER — Luxury Perfume E-Commerce Platform
 
 An original luxury haute parfumerie storefront, customer portal, and full-stack admin suite built with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, Prisma ORM, and Razorpay.
 
@@ -52,13 +52,13 @@ An original luxury haute parfumerie storefront, customer portal, and full-stack 
 ## Seeded Accounts & Coupon Codes
 
 - **Admin Account (`/admin`):**
-  - Email: `admin@maisonaurelia.com`
-  - Password: `AureliaAdmin@2026`
+  - Email: `admin@luxeauric.com`
+  - Password: `LuxeAdmin@2026`
 - **Demo Customer Account (`/account`):**
-  - Email: `arjun@maisonaurelia.com`
-  - Password: `AureliaDemo@2026`
+  - Email: `arjun@luxeauric.com`
+  - Password: `LuxeDemo@2026`
 - **Coupon Codes:**
-  - `AURELIA10` — 10% off orders ₹1,500+ (up to ₹1,500)
+  - `LUXE10` — 10% off orders ₹1,500+ (up to ₹1,500)
   - `WELCOME500` — Flat ₹500 off orders ₹2,999+
   - `SIGNATURE15` — 15% off orders ₹4,999+ (up to ₹2,500)
 - **UPI Privilege:** Selecting UPI at checkout automatically applies an extra **5% instant discount**.

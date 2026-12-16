@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Olfactory Journal & Editorial Stories",
   description:
-    "Read Maison Aurelia's essays on 90-day slow maceration, fragrance layering, and sourcing noble botanicals.",
+    "Read Luxeauric Atelier's essays on 90-day slow maceration, fragrance layering, and sourcing noble botanicals.",
 };
 
 export default async function BlogPage() {
@@ -23,7 +23,7 @@ export default async function BlogPage() {
       <div className="luxury-container">
         <div className="text-center">
           <p className="text-[11px] uppercase tracking-[0.26em] text-champagne">
-            The Maison Aurelia Journal
+            The Luxeauric Atelier Journal
           </p>
           <h1 className="mt-2 font-serif-display text-4xl sm:text-5xl">
             Notes &amp; Craftsmanship

@@ -302,7 +302,7 @@ export function ShopCatalogClient({
       <div className="border-b border-charcoal/10 bg-beige/40 py-14 text-center">
         <div className="luxury-container">
           <p className="text-[11px] uppercase tracking-[0.28em] text-champagne">
-            Maison Aurelia Catalogue
+            Luxeauric Atelier Catalogue
           </p>
           <h1 className="mt-2 font-serif-display text-3xl tracking-[0.03em] sm:text-5xl">
             {title}

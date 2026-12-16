@@ -45,7 +45,7 @@ export default function ContactPage() {
           <p className="text-[11px] uppercase tracking-[0.26em] text-champagne">
             Client Concierge
           </p>
-          <h1 className="mt-2 font-serif-display text-4xl">Contact Maison Aurelia</h1>
+          <h1 className="mt-2 font-serif-display text-4xl">Contact Luxeauric Atelier</h1>
           <p className="mt-3 text-sm text-charcoal/70">
             Bespoke gifting, fragrance consultations, wedding trousseaus, or order assistance—our fragrance sommeliers respond within 24 hours.
           </p>
@@ -74,7 +74,7 @@ export default function ContactPage() {
                 <Mail className="mt-0.5 h-5 w-5 text-champagne" />
                 <div>
                   <h2 className="text-xs font-semibold uppercase tracking-[0.16em]">Email Concierge</h2>
-                  <p className="mt-1 text-sm text-charcoal/70">concierge@maisonaurelia.com</p>
+                  <p className="mt-1 text-sm text-charcoal/70">concierge@luxeauric.com</p>
                 </div>
               </div>
             </div>
@@ -86,7 +86,7 @@ export default function ContactPage() {
                 <CheckCircle2 className="mx-auto h-10 w-10 text-champagne" />
                 <h2 className="mt-4 font-serif-display text-2xl">Inquiry Received</h2>
                 <p className="mt-2 text-sm text-charcoal/70">
-                  Thank you for writing to Maison Aurelia. A concierge specialist will reply shortly.
+                  Thank you for writing to Luxeauric Atelier. A concierge specialist will reply shortly.
                 </p>
                 <button
                   type="button"

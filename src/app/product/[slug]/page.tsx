@@ -18,7 +18,7 @@ export async function generateMetadata({
 
   const images = parseProductImages(product.images);
   const rawTitle = product.seoTitle || `${product.name} — ${product.fragranceFamily} Extrait`;
-  const cleanTitle = rawTitle.replace(/\s*\|\s*Maison Aurelia\s*$/i, "");
+  const cleanTitle = rawTitle.replace(/\s*\|\s*Luxeauric Atelier\s*$/i, "");
   return {
     title: cleanTitle,
     description: product.seoDescription || product.description,
@@ -82,7 +82,7 @@ export default async function ProductPage({
     image: images.map((i) => `${siteUrl}${i}`),
     description: product.description,
     sku: product.sku,
-    brand: { "@type": "Brand", name: "Maison Aurelia" },
+    brand: { "@type": "Brand", name: "Luxeauric Atelier" },
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: product.rating,

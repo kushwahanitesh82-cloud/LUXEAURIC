@@ -9,10 +9,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ivory: "#F8F5EF",
-        champagne: "#C6A66B",
-        charcoal: "#242321",
-        beige: "#E9E1D5",
+        ivory: "#FAF7F9",
+        champagne: "#D4AF7A",
+        charcoal: "#210D1D",
+        beige: "#EFE7EC",
+        plum: {
+          deep: "#210D1D",
+          royal: "#481B35",
+          mauve: "#89546F",
+          rose: "#A87891",
+        },
       },
       fontFamily: {
         playfair: ["var(--font-playfair)", "Georgia", "serif"],

@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Shipping Policy",
-  description: "Maison Aurelia complimentary shipping, dispatch timelines, and insured courier delivery details.",
+  description: "Luxeauric Atelier complimentary shipping, dispatch timelines, and insured courier delivery details.",
 };
 
 export default function ShippingPolicyPage() {
   return (
     <div className="bg-ivory py-16 lg:py-24">
       <div className="luxury-container max-w-3xl space-y-6 bg-white p-8 sm:p-12 border border-charcoal/10">
-        <p className="text-[11px] uppercase tracking-[0.26em] text-champagne">Maison Aurelia Policy</p>
+        <p className="text-[11px] uppercase tracking-[0.26em] text-champagne">Luxeauric Atelier Policy</p>
         <h1 className="font-serif-display text-3xl sm:text-4xl">Shipping Policy</h1>
         <p className="text-sm leading-relaxed text-charcoal/80">
-          Every Maison Aurelia order is hand-inspected, cushioned in temperature-safe protective packaging, and dispatched within 24 hours (Monday–Saturday) from our Mumbai Atelier.
+          Every Luxeauric Atelier order is hand-inspected, cushioned in temperature-safe protective packaging, and dispatched within 24 hours (Monday–Saturday) from our Mumbai Atelier.
         </p>
         <h2 className="font-serif-display text-xl pt-2">Delivery Timelines &amp; Charges</h2>
         <ul className="list-disc pl-5 space-y-2 text-sm text-charcoal/75">

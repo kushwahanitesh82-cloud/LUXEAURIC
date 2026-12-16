@@ -274,7 +274,7 @@ model BlogPost {
   excerpt    String
   content    String
   coverImage String
-  author     String   @default("Maison Aurelia Editorial")
+  author     String   @default("Luxeauric Atelier Editorial")
   category   String   @default("Savoir-Faire")
   readTime   String   @default("5 min read")
   published  Boolean  @default(true)

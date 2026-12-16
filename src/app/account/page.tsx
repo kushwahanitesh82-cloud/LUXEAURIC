@@ -134,7 +134,7 @@ export default function AccountPage() {
       } else {
         await refreshUser();
         await refreshCart();
-        showToast("Welcome to Maison Aurelia");
+        showToast("Welcome to Luxeauric Atelier");
       }
     } finally {
       setAuthSubmitting(false);
@@ -206,7 +206,7 @@ export default function AccountPage() {
   if (authLoading) {
     return (
       <div className="luxury-container py-24 text-center text-sm text-charcoal/60">
-        Loading your Maison Aurelia profile...
+        Loading your Luxeauric Atelier profile...
       </div>
     );
   }
@@ -286,8 +286,8 @@ export default function AccountPage() {
 
                 <div className="border-t border-charcoal/10 pt-4 text-[11px] text-charcoal/65">
                   <p className="font-semibold text-charcoal">Seeded Demo Access:</p>
-                  <p className="mt-1">Customer: <code>arjun@maisonaurelia.com</code> / <code>AureliaDemo@2026</code></p>
-                  <p>Admin: <code>admin@maisonaurelia.com</code> / <code>AureliaAdmin@2026</code></p>
+                  <p className="mt-1">Customer: <code>arjun@luxeauric.com</code> / <code>LuxeDemo@2026</code></p>
+                  <p>Admin: <code>admin@luxeauric.com</code> / <code>LuxeAdmin@2026</code></p>
                 </div>
               </form>
             ) : (
@@ -345,7 +345,7 @@ export default function AccountPage() {
         <div className="flex flex-col items-start justify-between gap-4 border-b border-charcoal/10 pb-6 sm:flex-row sm:items-end">
           <div>
             <p className="text-[11px] uppercase tracking-[0.26em] text-champagne">
-              Maison Aurelia Client Sanctuary
+              Luxeauric Atelier Client Sanctuary
             </p>
             <h1 className="mt-1 font-serif-display text-3xl sm:text-4xl">
               Bonjour, {user.name}

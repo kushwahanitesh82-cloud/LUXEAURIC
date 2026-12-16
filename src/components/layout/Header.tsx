@@ -17,11 +17,12 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
+import { LuxeauricLogo } from "@/components/brand/LuxeauricLogo";
 
 const ANNOUNCEMENTS = [
   "Complimentary Pan-India Shipping on Orders Above ₹1,999",
   "Cash on Delivery Available Nationwide",
-  "Exclusive Coffret Offers — Use Code AURELIA10",
+  "Exclusive Atelier Coffret Offers — Use Code LUXE10",
   "Special UPI Privilege — Extra 5% Instant Discount",
 ];
 
@@ -74,7 +75,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full">
       {/* Top Announcement Bar */}
-      <div className="bg-charcoal text-ivory">
+      <div className="bg-luxe-gradient text-ivory">
         <div className="luxury-container flex h-9 items-center justify-between text-[11px] tracking-[0.16em]">
           <div className="hidden items-center gap-4 uppercase text-champagne lg:flex">
             <span>Free Shipping</span>
@@ -128,13 +129,8 @@ export function Header() {
           </button>
 
           {/* Brand Logo */}
-          <Link href="/" className="group flex flex-col items-center lg:items-start">
-            <span className="font-serif-display text-xl tracking-[0.26em] text-charcoal sm:text-2xl">
-              MAISON AURELIA
-            </span>
-            <span className="text-[9px] uppercase tracking-[0.38em] text-champagne">
-              Haute Parfumerie
-            </span>
+          <Link href="/" className="group flex items-center">
+            <LuxeauricLogo variant="dark" size="md" />
           </Link>
 
           {/* Desktop Navigation Links */}
@@ -399,12 +395,7 @@ export function Header() {
               className="fixed inset-y-0 left-0 z-50 flex w-80 max-w-[85vw] flex-col bg-ivory p-6 shadow-2xl lg:hidden"
             >
               <div className="flex items-center justify-between border-b border-charcoal/10 pb-4">
-                <div>
-                  <p className="font-serif-display text-lg tracking-[0.2em]">MAISON AURELIA</p>
-                  <p className="text-[9px] uppercase tracking-[0.3em] text-champagne">
-                    Haute Parfumerie
-                  </p>
-                </div>
+                <LuxeauricLogo variant="dark" size="sm" />
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
@@ -424,7 +415,7 @@ export function Header() {
                   { label: "Luxury Gift Sets", href: "/shop?gender=GIFT_SET" },
                   { label: "Signature Collection", href: "/collections/signature-collection" },
                   { label: "Oud Collection", href: "/collections/oud-collection" },
-                  { label: "About Maison Aurelia", href: "/about" },
+                  { label: "About Luxeauric Atelier", href: "/about" },
                   { label: "Journal & Stories", href: "/blog" },
                   { label: "Track Your Order", href: "/track-order" },
                   { label: "Contact Concierge", href: "/contact" },

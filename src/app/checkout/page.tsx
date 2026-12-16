@@ -251,7 +251,7 @@ function CheckoutFormContent() {
         key: rzpData.keyId,
         amount: rzpData.amount,
         currency: rzpData.currency,
-        name: "Maison Aurelia",
+        name: "Luxeauric Atelier",
         description: `Order ${createdOrder.orderNumber}`,
         order_id: rzpData.razorpayOrderId,
         prefill: {
@@ -300,7 +300,7 @@ function CheckoutFormContent() {
       <div className="luxury-container py-20 text-center">
         <h1 className="font-serif-display text-3xl">Your bag is empty</h1>
         <p className="mt-2 text-sm text-charcoal/65">
-          Select a Maison Aurelia fragrance before proceeding to checkout.
+          Select a Luxeauric Atelier fragrance before proceeding to checkout.
         </p>
         <Link href="/shop" className="btn-luxury-primary mt-6">
           Browse Fragrances
@@ -626,7 +626,7 @@ function CheckoutFormContent() {
                     type="text"
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value)}
-                    placeholder="Privilege code (AURELIA10)"
+                    placeholder="Privilege code (LUXE10)"
                     className="w-full border border-charcoal/20 py-2 pl-9 pr-3 text-xs uppercase focus:border-charcoal focus:outline-none"
                   />
                 </div>
@@ -687,7 +687,7 @@ function CheckoutFormContent() {
 
               <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-charcoal/55">
                 <ShieldCheck className="h-3.5 w-3.5 text-champagne" />
-                256-bit SSL Encrypted Checkout · Authentic Maison Aurelia Dispatch
+                256-bit SSL Encrypted Checkout · Authentic Luxeauric Atelier Dispatch
               </p>
             </div>
           </aside>

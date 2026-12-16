@@ -56,7 +56,7 @@ export default function TrackOrderPage() {
           </p>
           <h1 className="mt-2 font-serif-display text-4xl">Track Your Order</h1>
           <p className="mt-3 text-sm text-charcoal/70">
-            Enter your Maison Aurelia order number (e.g. <code>MA-2026-1089</code>) to view live fulfillment progress.
+            Enter your Luxeauric Atelier order number (e.g. <code>LA-2026-1089</code>) to view live fulfillment progress.
           </p>
         </div>
 
@@ -67,7 +67,7 @@ export default function TrackOrderPage() {
           <input
             type="text"
             required
-            placeholder="Order Number (e.g. MA-2026-1089)"
+            placeholder="Order Number (e.g. LA-2026-1089)"
             value={orderNumber}
             onChange={(e) => setOrderNumber(e.target.value)}
             className="w-full border border-charcoal/20 px-4 py-3 text-sm uppercase focus:border-charcoal focus:outline-none"

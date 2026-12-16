@@ -61,7 +61,7 @@ export default function CartPage() {
       <div className="luxury-container">
         <div className="border-b border-charcoal/10 pb-6">
           <p className="text-[11px] uppercase tracking-[0.26em] text-champagne">
-            Maison Aurelia
+            Luxeauric Atelier
           </p>
           <h1 className="mt-2 font-serif-display text-3xl sm:text-4xl">
             Your Shopping Bag
@@ -179,7 +179,7 @@ export default function CartPage() {
                         type="text"
                         value={couponInput}
                         onChange={(e) => setCouponInput(e.target.value)}
-                        placeholder="e.g. AURELIA10"
+                        placeholder="e.g. LUXE10"
                         className="w-full border border-charcoal/20 py-2.5 pl-9 pr-3 text-xs uppercase focus:border-charcoal focus:outline-none"
                       />
                     </div>
@@ -192,7 +192,7 @@ export default function CartPage() {
                     </button>
                   </div>
                   <p className="mt-1.5 text-[11px] text-charcoal/55">
-                    Try <code>AURELIA10</code> (10% off ₹1,500+) or <code>WELCOME500</code> (₹500 off ₹2,999+)
+                    Try <code>LUXE10</code> (10% off ₹1,500+) or <code>WELCOME500</code> (₹500 off ₹2,999+)
                   </p>
                 </form>
 

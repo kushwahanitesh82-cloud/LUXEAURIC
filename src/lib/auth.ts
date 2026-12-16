@@ -4,8 +4,8 @@ import bcrypt from "bcryptjs";
 import { prisma } from "./prisma";
 import { NextResponse } from "next/server";
 
-const COOKIE_NAME = "aurelia_session";
-const GUEST_CART_COOKIE = "aurelia_guest_cart";
+const COOKIE_NAME = "luxeauric_session";
+const GUEST_CART_COOKIE = "luxeauric_guest_cart";
 
 function getJwtSecret(): Uint8Array {
   const secret = process.env.AUTH_SECRET;
@@ -13,7 +13,7 @@ function getJwtSecret(): Uint8Array {
     if (process.env.NODE_ENV === "production") {
       throw new Error("AUTH_SECRET environment variable must be set (min 16 chars) in production.");
     }
-    return new TextEncoder().encode("maison-aurelia-dev-fallback-secret-key-32ch");
+    return new TextEncoder().encode("luxeauric-atelier-dev-fallback-secret-key-32ch");
   }
   return new TextEncoder().encode(secret);
 }

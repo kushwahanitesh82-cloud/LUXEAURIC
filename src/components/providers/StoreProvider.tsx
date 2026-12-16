@@ -49,7 +49,7 @@ interface StoreContextValue {
 
 const StoreContext = createContext<StoreContextValue | undefined>(undefined);
 
-const GUEST_WISHLIST_KEY = "aurelia_guest_wishlist";
+const GUEST_WISHLIST_KEY = "luxeauric_guest_wishlist";
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<UserDTO | null>(null);
@@ -154,7 +154,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setUser(null);
     await refreshCart();
     await refreshWishlist(false);
-    showToast("Signed out of Maison Aurelia", "info");
+    showToast("Signed out of Luxeauric Atelier", "info");
   }, [refreshCart, refreshWishlist, showToast]);
 
   const addToCart = useCallback(
@@ -324,8 +324,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           aria-live="polite"
           className={`fixed bottom-6 left-6 z-[100] flex items-center gap-3 border px-5 py-3.5 text-xs uppercase tracking-[0.14em] shadow-lg transition-all ${
             toast.type === "error"
-              ? "border-red-800 bg-charcoal text-red-200"
-              : "border-champagne/60 bg-charcoal text-ivory"
+              ? "border-red-800 bg-plum-deep text-red-200"
+              : "border-champagne/60 bg-luxe-gradient text-ivory"
           }`}
         >
           <span className="h-1.5 w-1.5 rounded-full bg-champagne" />

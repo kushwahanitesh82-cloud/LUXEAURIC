@@ -61,7 +61,7 @@ export default async function HomePage() {
       }
       storyBody={
         settingsMap.storyBody ||
-        "Born between the historic ateliers of Grasse and the botanical heritage of India, Maison Aurelia crafts small-batch Extraits de Parfum that linger in memory long after you leave the room."
+        "Born between the historic ateliers of Grasse and the botanical heritage of India, Luxeauric Atelier crafts small-batch Extraits de Parfum that linger in memory long after you leave the room."
       }
     />
   );

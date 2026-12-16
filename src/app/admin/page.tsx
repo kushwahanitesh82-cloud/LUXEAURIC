@@ -185,7 +185,7 @@ export default function AdminDashboardPage() {
           </p>
           <h1 className="mt-2 font-serif-display text-3xl">Administrator Access Required</h1>
           <p className="mt-3 text-sm text-charcoal/65">
-            Please sign in with an administrator account (<code>admin@maisonaurelia.com</code> / <code>AureliaAdmin@2026</code>) to manage inventory, orders, and site content.
+            Please sign in with an administrator account (<code>admin@luxeauric.com</code> / <code>LuxeAdmin@2026</code>) to manage inventory, orders, and site content.
           </p>
           <Link href="/account" className="btn-luxury-primary mt-6">
             Sign In as Admin
@@ -286,7 +286,7 @@ export default function AdminDashboardPage() {
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-charcoal/10 pb-6">
           <div>
             <p className="text-[11px] uppercase tracking-[0.26em] text-champagne">
-              Maison Aurelia Executive Suite
+              Luxeauric Atelier Executive Suite
             </p>
             <h1 className="mt-1 font-serif-display text-3xl sm:text-4xl">
               Atelier Admin Dashboard
@@ -1282,7 +1282,7 @@ export default function AdminDashboardPage() {
           <div className="w-full max-w-2xl bg-white p-8 shadow-2xl">
             <div className="flex items-start justify-between border-b border-charcoal/15 pb-4">
               <div>
-                <p className="font-serif-display text-2xl tracking-[0.18em]">MAISON AURELIA</p>
+                <p className="font-serif-display text-2xl tracking-[0.18em]">LUXEAURIC ATELIER</p>
                 <p className="text-[10px] uppercase tracking-[0.22em] text-champagne">
                   Tax Invoice · {invoiceOrder.orderNumber}
                 </p>

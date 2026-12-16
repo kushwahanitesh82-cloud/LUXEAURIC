@@ -4,7 +4,7 @@ import { ShopCatalogClient } from "@/components/shop/ShopCatalogClient";
 
 export const metadata: Metadata = {
   title: "Search Fragrances",
-  description: "Search Maison Aurelia's collection by perfume name, raw botanical note, or olfactory family.",
+  description: "Search Luxeauric Atelier's collection by perfume name, raw botanical note, or olfactory family.",
 };
 
 export default function SearchPage() {

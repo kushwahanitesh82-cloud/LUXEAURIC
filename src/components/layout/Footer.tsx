@@ -3,24 +3,20 @@
 import React from "react";
 import Link from "next/link";
 import { Instagram, Facebook, Youtube, Mail, Phone, MapPin, ShieldCheck } from "lucide-react";
+import { LuxeauricLogo } from "@/components/brand/LuxeauricLogo";
 
 export function Footer() {
   return (
-    <footer className="border-t border-charcoal/10 bg-charcoal text-ivory">
+    <footer className="border-t border-plum-rose/20 bg-luxe-gradient text-ivory">
       <div className="luxury-container py-16 lg:py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
             <Link href="/" className="inline-block">
-              <span className="font-serif-display text-2xl tracking-[0.26em] text-ivory">
-                MAISON AURELIA
-              </span>
-              <span className="mt-1 block text-[10px] uppercase tracking-[0.35em] text-champagne">
-                Paris · Grasse · Mumbai
-              </span>
+              <LuxeauricLogo variant="light" size="lg" />
             </Link>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-ivory/70">
-              A contemporary luxury fragrance house crafting high-concentration Extraits de Parfum.
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-ivory/80">
+              Luxeauric Atelier crafts high-concentration Extraits de Parfum.
               Slow-macerated botanicals from Grasse and Kannauj, designed to become your unmistakable signature.
             </p>
             <div className="mt-6 flex items-center gap-4">
@@ -28,7 +24,7 @@ export function Footer() {
                 href="https://instagram.com"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Maison Aurelia Instagram"
+                aria-label="Luxeauric Atelier Instagram"
                 className="flex h-9 w-9 items-center justify-center border border-ivory/20 text-ivory/80 transition-colors hover:border-champagne hover:text-champagne"
               >
                 <Instagram className="h-4 w-4" />
@@ -37,7 +33,7 @@ export function Footer() {
                 href="https://facebook.com"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Maison Aurelia Facebook"
+                aria-label="Luxeauric Atelier Facebook"
                 className="flex h-9 w-9 items-center justify-center border border-ivory/20 text-ivory/80 transition-colors hover:border-champagne hover:text-champagne"
               >
                 <Facebook className="h-4 w-4" />
@@ -46,7 +42,7 @@ export function Footer() {
                 href="https://youtube.com"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Maison Aurelia YouTube"
+                aria-label="Luxeauric Atelier YouTube"
                 className="flex h-9 w-9 items-center justify-center border border-ivory/20 text-ivory/80 transition-colors hover:border-champagne hover:text-champagne"
               >
                 <Youtube className="h-4 w-4" />
@@ -101,8 +97,8 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 shrink-0 text-champagne" />
-                <a href="mailto:concierge@maisonaurelia.com" className="hover:text-champagne">
-                  concierge@maisonaurelia.com
+                <a href="mailto:concierge@luxeauric.com" className="hover:text-champagne">
+                  concierge@luxeauric.com
                 </a>
               </li>
               <li className="pt-2">
@@ -115,9 +111,9 @@ export function Footer() {
         </div>
 
         {/* Bottom Legal & Payment Badges */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-ivory/10 pt-8 md:flex-row">
-          <p className="text-xs text-ivory/50">
-            © {new Date().getFullYear()} Maison Aurelia Parfums Pvt. Ltd. All rights reserved.
+        <div className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-ivory/15 pt-8 md:flex-row">
+          <p className="text-xs text-ivory/65">
+            © {new Date().getFullYear()} Luxeauric Atelier Pvt. Ltd. All rights reserved.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-2 text-[10px] uppercase tracking-[0.15em] text-ivory/75">

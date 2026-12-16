@@ -42,7 +42,7 @@ export default async function OrderConfirmationPage({
               Merci, {order.customerName}
             </h1>
             <p className="mt-3 text-sm text-charcoal/70">
-              Your Maison Aurelia creation is being prepared at our atelier. Order reference{" "}
+              Your Luxeauric Atelier creation is being prepared at our atelier. Order reference{" "}
               <strong className="text-charcoal">{order.orderNumber}</strong>.
             </p>
           </div>

@@ -42,28 +42,28 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Maison Aurelia | Luxury Haute Parfumerie & Extraits de Parfum",
-    template: "%s | Maison Aurelia",
+    default: "LUXEAURIC Atelier | Luxury Haute Parfumerie & Extraits de Parfum",
+    template: "%s | LUXEAURIC Atelier",
   },
   description:
-    "Discover Maison Aurelia — slow-macerated Extraits de Parfum crafted between Grasse and India. Explore Oud, Floral, Woody, Citrus, and Bespoke Gift Coffrets.",
+    "Discover LUXEAURIC Atelier — slow-macerated Extraits de Parfum crafted between Grasse and India. Explore Oud, Floral, Woody, Citrus, and Bespoke Gift Coffrets.",
   keywords: [
     "luxury perfume",
     "extrait de parfum",
     "oud perfume India",
     "niche fragrances",
-    "Maison Aurelia",
+    "LUXEAURIC Atelier",
     "long lasting luxury perfume",
   ],
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: siteUrl,
-    siteName: "Maison Aurelia",
-    title: "Maison Aurelia | Your Scent. Your Signature.",
+    siteName: "LUXEAURIC Atelier",
+    title: "LUXEAURIC Atelier | Your Scent. Your Signature.",
     description:
       "Discover fragrances that define your personality and leave a lasting impression.",
-    images: [{ url: "/images/hero-luxury.jpg", width: 1400, height: 788, alt: "Maison Aurelia Luxury Perfumes" }],
+    images: [{ url: "/images/luxeauric-logo.png", width: 1200, height: 800, alt: "LUXEAURIC Atelier" }],
   },
   alternates: {
     canonical: "/",
@@ -78,9 +78,9 @@ export default function RootLayout({
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Maison Aurelia Parfums",
+    name: "LUXEAURIC Atelier",
     url: siteUrl,
-    logo: `${siteUrl}/images/hero-luxury.jpg`,
+    logo: `${siteUrl}/images/luxeauric-logo.png`,
     sameAs: ["https://instagram.com", "https://facebook.com"],
     contactPoint: {
       "@type": "ContactPoint",

@@ -14,7 +14,7 @@ export async function generateMetadata({
   if (!col) return { title: "Collection Not Found" };
   return {
     title: col.name,
-    description: col.description || `Explore the ${col.name} by Maison Aurelia.`,
+    description: col.description || `Explore the ${col.name} by Luxeauric Atelier.`,
   };
 }
 

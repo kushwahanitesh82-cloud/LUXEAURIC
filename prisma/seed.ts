@@ -278,7 +278,7 @@ const PRODUCTS_DATA: SeedProductInput[] = [
     isFeatured: true,
     isBestSeller: true,
     rating: 4.9,
-    description: "Presented in our signature ivory linen coffret with champagne-foil embossing. Houses four iconic Maison Aurelia creations for every mood and hour.",
+    description: "Presented in our signature ivory linen coffret with champagne-foil embossing. Houses four iconic Luxeauric Atelier creations for every mood and hour.",
   },
   {
     name: "The Imperial Oud Trunk",
@@ -961,18 +961,18 @@ function slugify(text: string): string {
 }
 
 async function main() {
-  console.log("Seeding Maison Aurelia luxury fragrance database...");
+  console.log("Seeding Luxeauric Atelier luxury fragrance database...");
 
   // 1. Seed Users
-  const adminHash = await bcrypt.hash("AureliaAdmin@2026", 12);
-  const customerHash = await bcrypt.hash("AureliaDemo@2026", 12);
+  const adminHash = await bcrypt.hash("LuxeAdmin@2026", 12);
+  const customerHash = await bcrypt.hash("LuxeDemo@2026", 12);
 
   const admin = await prisma.user.upsert({
-    where: { email: "admin@maisonaurelia.com" },
+    where: { email: "admin@luxeauric.com" },
     update: {},
     create: {
       name: "Claire Moreau",
-      email: "admin@maisonaurelia.com",
+      email: "admin@luxeauric.com",
       phone: "+91 98200 11223",
       passwordHash: adminHash,
       role: "ADMIN",
@@ -980,11 +980,11 @@ async function main() {
   });
 
   const customer = await prisma.user.upsert({
-    where: { email: "arjun@maisonaurelia.com" },
+    where: { email: "arjun@luxeauric.com" },
     update: {},
     create: {
       name: "Arjun Malhotra",
-      email: "arjun@maisonaurelia.com",
+      email: "arjun@luxeauric.com",
       phone: "+91 98111 44556",
       passwordHash: customerHash,
       role: "CUSTOMER",
@@ -1152,7 +1152,7 @@ async function main() {
         isNewArrival: Boolean(item.isNewArrival),
         categoryId: categoryMap[genderToCatSlug[item.gender]],
         collectionId: collectionMap[item.collectionSlug],
-        seoTitle: `${item.name} — ${item.subtitle} | Maison Aurelia`,
+        seoTitle: `${item.name} — ${item.subtitle} | Luxeauric Atelier`,
         seoDescription: item.description,
       },
       create: {
@@ -1180,7 +1180,7 @@ async function main() {
         isNewArrival: Boolean(item.isNewArrival),
         categoryId: categoryMap[genderToCatSlug[item.gender]],
         collectionId: collectionMap[item.collectionSlug],
-        seoTitle: `${item.name} — ${item.subtitle} | Maison Aurelia`,
+        seoTitle: `${item.name} — ${item.subtitle} | Luxeauric Atelier`,
         seoDescription: item.description,
       },
     });
@@ -1286,7 +1286,7 @@ async function main() {
   // 6. Seed Coupons
   const coupons = [
     {
-      code: "AURELIA10",
+      code: "LUXE10",
       description: "10% off on orders above ₹1,500",
       discountType: "PERCENT",
       discountValue: 10,
@@ -1330,10 +1330,10 @@ async function main() {
   if (existingOrders === 0 && createdProductIds.length >= 3) {
     await prisma.order.create({
       data: {
-        orderNumber: "MA-2026-1042",
+        orderNumber: "LA-2026-1042",
         userId: customer.id,
         customerName: "Arjun Malhotra",
-        customerEmail: "arjun@maisonaurelia.com",
+        customerEmail: "arjun@luxeauric.com",
         customerPhone: "+91 98111 44556",
         shippingAddress: JSON.stringify({
           fullName: "Arjun Malhotra",
@@ -1358,7 +1358,7 @@ async function main() {
         upiDiscount: 332,
         shippingAmount: 0,
         totalAmount: 6310,
-        couponCode: "AURELIA10",
+        couponCode: "LUXE10",
         paymentMethod: "RAZORPAY_UPI",
         paymentStatus: "PAID",
         orderStatus: "DELIVERED",
@@ -1395,10 +1395,10 @@ async function main() {
 
     await prisma.order.create({
       data: {
-        orderNumber: "MA-2026-1089",
+        orderNumber: "LA-2026-1089",
         userId: customer.id,
         customerName: "Arjun Malhotra",
-        customerEmail: "arjun@maisonaurelia.com",
+        customerEmail: "arjun@luxeauric.com",
         customerPhone: "+91 98111 44556",
         shippingAddress: JSON.stringify({
           fullName: "Arjun Malhotra",
@@ -1482,7 +1482,7 @@ async function main() {
       title: "The Art of Slow Maceration: Why 90 Days Matters",
       slug: "art-of-slow-maceration",
       excerpt: "Inside our Grasse and Mumbai ateliers, patience is the rarest raw ingredient behind every Extrait de Parfum.",
-      content: `True haute parfumerie cannot be rushed. While commercial fragrances are bottled within days of blending, Maison Aurelia rests every batch in temperature-controlled amphorae for up to ninety days.\n\nDuring this quiet maturation, volatile citrus top notes marry seamlessly with resinous Assam oud, Kashmiri saffron, and Florentine orris butter. The result is a composition with zero sharp alcohol edge and a lingering 12-to-16 hour trail that evolves gracefully on skin.\n\nWhether you wear Noir Santal 24 to the boardroom or Oud Impérial beneath evening candlelight, slow maceration ensures your fragrance unfolds like chapters in a novel.`,
+      content: `True haute parfumerie cannot be rushed. While commercial fragrances are bottled within days of blending, Luxeauric Atelier rests every batch in temperature-controlled amphorae for up to ninety days.\n\nDuring this quiet maturation, volatile citrus top notes marry seamlessly with resinous Assam oud, Kashmiri saffron, and Florentine orris butter. The result is a composition with zero sharp alcohol edge and a lingering 12-to-16 hour trail that evolves gracefully on skin.\n\nWhether you wear Noir Santal 24 to the boardroom or Oud Impérial beneath evening candlelight, slow maceration ensures your fragrance unfolds like chapters in a novel.`,
       coverImage: "/images/story-atelier.jpg",
       author: "Claire Moreau, Master Perfumer",
       category: "Savoir-Faire",
@@ -1492,9 +1492,9 @@ async function main() {
       title: "Extrait de Parfum vs. Eau de Parfum: Understanding Concentration",
       slug: "extrait-vs-eau-de-parfum",
       excerpt: "How fragrance oil percentage shapes projection, longevity, and the intimate way a scent wears in Indian climates.",
-      content: `Walk into any luxury fragrance house and you will encounter concentrations ranging from 15% Eau de Parfum to 35% Pure Extrait.\n\nHigher oil concentration does not simply make a perfume louder—it anchors it closer to your natural warmth, creating a refined, enduring aura rather than a fleeting cloud. In humid coastal cities or crisp winter evenings, a 25–30% Extrait de Parfum resists evaporation and preserves delicate heart florals for hours.\n\nAt Maison Aurelia, our Signature and Oud collections are formulated primarily at Extrait strength using botanical absolutes sourced ethically from Grasse, Kannauj, and Calabria.`,
+      content: `Walk into any luxury fragrance house and you will encounter concentrations ranging from 15% Eau de Parfum to 35% Pure Extrait.\n\nHigher oil concentration does not simply make a perfume louder—it anchors it closer to your natural warmth, creating a refined, enduring aura rather than a fleeting cloud. In humid coastal cities or crisp winter evenings, a 25–30% Extrait de Parfum resists evaporation and preserves delicate heart florals for hours.\n\nAt Luxeauric Atelier, our Signature and Oud collections are formulated primarily at Extrait strength using botanical absolutes sourced ethically from Grasse, Kannauj, and Calabria.`,
       coverImage: "/images/bottle-oud.jpg",
-      author: "Maison Aurelia Editorial",
+      author: "Luxeauric Atelier Editorial",
       category: "Fragrance Guide",
       readTime: "5 min read",
     },
@@ -1512,7 +1512,7 @@ async function main() {
       title: "From Kannauj to Grasse: Sourcing Noble Botanicals",
       slug: "kannauj-to-grasse-botanicals",
       excerpt: "Tracing our saffron, Mysore sandalwood, Madurai jasmine, and Centifolia rose back to heritage harvests.",
-      content: `Every bottle of Maison Aurelia bridges two historic capitals of scent: India's ancient distillation heartland and the sun-drenched hills of Grasse, France.\n\nOur jasmine sambac is hand-picked before sunrise in Madurai while the blossoms hold peak indole luminosity. Our sandalwood is responsibly cultivated, and our Centifolia roses are harvested exclusively during May blooms.\n\nBy honoring terroir and traditional copper-deg distillation alongside modern French extraction, we craft fragrances with unmistakable soul.`,
+      content: `Every bottle of Luxeauric Atelier bridges two historic capitals of scent: India's ancient distillation heartland and the sun-drenched hills of Grasse, France.\n\nOur jasmine sambac is hand-picked before sunrise in Madurai while the blossoms hold peak indole luminosity. Our sandalwood is responsibly cultivated, and our Centifolia roses are harvested exclusively during May blooms.\n\nBy honoring terroir and traditional copper-deg distillation alongside modern French extraction, we craft fragrances with unmistakable soul.`,
       coverImage: "/images/cat-her.jpg",
       author: "Claire Moreau, Master Perfumer",
       category: "Ingredients",
@@ -1533,7 +1533,7 @@ async function main() {
     { key: "heroHeadline", value: "YOUR SCENT. YOUR SIGNATURE." },
     { key: "heroSubheadline", value: "Discover fragrances that define your personality and leave a lasting impression." },
     { key: "storyHeadline", value: "MORE THAN A FRAGRANCE. AN IDENTITY." },
-    { key: "storyBody", value: "Born between the historic ateliers of Grasse and the botanical heritage of India, Maison Aurelia crafts small-batch Extraits de Parfum that linger in memory long after you leave the room." },
+    { key: "storyBody", value: "Born between the historic ateliers of Grasse and the botanical heritage of India, Luxeauric Atelier crafts small-batch Extraits de Parfum that linger in memory long after you leave the room." },
     { key: "announcementItems", value: JSON.stringify(["Complimentary Pan-India Shipping", "Cash on Delivery Available", "Exclusive Atelier Coffret Offers", "Extra 5% Instant Privilege on UPI"]) },
   ];
 
@@ -1547,9 +1547,9 @@ async function main() {
 
   // 11. Seed Newsletter Subscriber
   await prisma.newsletterSubscriber.upsert({
-    where: { email: "connoisseur@maisonaurelia.com" },
+    where: { email: "connoisseur@luxeauric.com" },
     update: {},
-    create: { email: "connoisseur@maisonaurelia.com", source: "Homepage" },
+    create: { email: "connoisseur@luxeauric.com", source: "Homepage" },
   });
 
   console.log(`Seeded ${createdProductIds.length} luxury products, admin (${admin.email}), and customer (${customer.email}).`);

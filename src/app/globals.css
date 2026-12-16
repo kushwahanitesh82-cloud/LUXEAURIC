@@ -5,21 +5,21 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #F8F5EF;
-    color: #242321;
+    background-color: #FAF7F9;
+    color: #210D1D;
   }
 
   body {
-    background-color: #F8F5EF;
-    color: #242321;
+    background-color: #FAF7F9;
+    color: #210D1D;
     font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background-color: rgba(198, 166, 107, 0.25);
-    color: #242321;
+    background-color: rgba(137, 84, 111, 0.28);
+    color: #210D1D;
   }
 }
 
@@ -31,20 +31,43 @@
   font-family: var(--font-cormorant), Georgia, serif;
 }
 
+.bg-luxe-gradient {
+  background: linear-gradient(
+    135deg,
+    #210D1D 0%,
+    #481B35 40%,
+    #89546F 75%,
+    #A87891 100%
+  );
+}
+
+.text-luxe-gradient {
+  background: linear-gradient(
+    135deg,
+    #210D1D 0%,
+    #481B35 40%,
+    #89546F 75%,
+    #A87891 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .luxury-container {
   @apply mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10;
 }
 
 .btn-luxury-primary {
-  @apply inline-flex items-center justify-center gap-2 bg-charcoal px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-white transition-all duration-300 hover:bg-champagne hover:text-charcoal disabled:cursor-not-allowed disabled:opacity-50;
+  background: linear-gradient(135deg, #210D1D 0%, #481B35 55%, #89546F 100%);
+  @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-white transition-all duration-300 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .btn-luxury-outline {
-  @apply inline-flex items-center justify-center gap-2 border border-charcoal/30 bg-transparent px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-charcoal transition-all duration-300 hover:border-charcoal hover:bg-charcoal hover:text-white;
+  @apply inline-flex items-center justify-center gap-2 border border-plum-royal/35 bg-transparent px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-charcoal transition-all duration-300 hover:border-plum-deep hover:bg-plum-deep hover:text-white;
 }
 
 .btn-luxury-gold {
-  @apply inline-flex items-center justify-center gap-2 bg-champagne px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-charcoal transition-all duration-300 hover:bg-white hover:text-charcoal;
+  @apply inline-flex items-center justify-center gap-2 bg-champagne px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-plum-deep transition-all duration-300 hover:bg-white hover:text-plum-deep;
 }
 
 /* Custom subtle scrollbars */
@@ -53,9 +76,9 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F8F5EF;
+  background: #FAF7F9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C6A66B;
+  background: #89546F;
   border-radius: 9999px;
 }

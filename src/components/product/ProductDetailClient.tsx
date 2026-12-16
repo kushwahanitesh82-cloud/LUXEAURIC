@@ -23,7 +23,7 @@ import { useStore } from "@/components/providers/StoreProvider";
 import { ProductCard } from "@/components/product/ProductCard";
 import { formatINR, getDiscountPercent, parseProductImages } from "@/lib/pricing";
 
-const RECENTLY_VIEWED_KEY = "aurelia_recently_viewed";
+const RECENTLY_VIEWED_KEY = "luxeauric_recently_viewed";
 
 export function ProductDetailClient({
   product,

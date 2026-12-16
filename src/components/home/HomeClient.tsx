@@ -169,17 +169,23 @@ export function HomeClient({
   return (
     <div className="bg-ivory text-charcoal">
       {/* SECTION 1: HERO BANNER */}
-      <section className="relative flex min-h-[84vh] items-center overflow-hidden bg-charcoal">
+      <section className="relative flex min-h-[84vh] items-center overflow-hidden bg-luxe-gradient">
         <motion.div style={{ y: heroParallax }} className="absolute inset-0">
           <Image
             src="/images/hero-luxury.jpg"
-            alt="Maison Aurelia luxury fragrance bottles on warm travertine"
+            alt="Luxeauric Atelier luxury fragrance bottles on warm travertine"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center opacity-85"
+            className="object-cover object-center opacity-75"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/45 to-charcoal/20" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(135deg, rgba(33,13,29,0.92) 0%, rgba(72,27,53,0.64) 45%, rgba(137,84,111,0.32) 78%, rgba(168,120,145,0.22) 100%)",
+            }}
+          />
         </motion.div>
 
         <div className="luxury-container relative z-10 py-20 lg:py-28">
@@ -412,22 +418,31 @@ export function HomeClient({
       </section>
 
       {/* SECTION 6: BRAND STORY */}
-      <section className="bg-charcoal text-ivory">
+      <section className="bg-luxe-gradient text-ivory">
         <div className="luxury-container grid grid-cols-1 items-center gap-12 py-20 lg:grid-cols-12 lg:py-28">
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.65 }}
-            className="relative aspect-[16/11] overflow-hidden lg:col-span-6"
+            className="relative aspect-[16/11] overflow-hidden border border-champagne/30 lg:col-span-6"
           >
             <Image
               src="/images/story-atelier.jpg"
-              alt="Maison Aurelia French perfumery atelier table"
+              alt="Luxeauric Atelier French perfumery atelier table"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
+            <div className="absolute bottom-4 right-4 h-24 w-36 overflow-hidden border border-champagne/60 bg-plum-deep shadow-xl">
+              <Image
+                src="/images/luxeauric-logo.png"
+                alt="Luxeauric Atelier Silk Crest"
+                fill
+                sizes="144px"
+                className="object-cover"
+              />
+            </div>
           </motion.div>
 
           <motion.div
@@ -593,7 +608,7 @@ export function HomeClient({
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-champagne">
-              <Instagram className="h-3.5 w-3.5" /> @maisonaurelia
+              <Instagram className="h-3.5 w-3.5" /> @luxeauricatelier
             </p>
             <h2 className="mt-2 font-serif-display text-3xl tracking-[0.03em] sm:text-4xl">
               The Visual Diary
@@ -643,7 +658,7 @@ export function HomeClient({
             DISCOVER YOUR SIGNATURE SCENT.
           </h2>
           <p className="mt-3 text-sm text-charcoal/70">
-            Join the Maison Aurelia Circle for early access to reserve harvests, private trunk shows, and a 10% welcome privilege.
+            Join the Luxeauric Atelier Circle for early access to reserve harvests, private trunk shows, and a 10% welcome privilege.
           </p>
 
           <form
