@@ -442,7 +442,7 @@ export function HomeClient({
 
           <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {bestSellerSlides[bestSellerPage].map((product, idx) => (
-              <ProductCard key={product.id} product={product} index={idx} />
+              <ProductCard key={product.id} product={product} index={idx} variant="arch" />
             ))}
           </div>
 

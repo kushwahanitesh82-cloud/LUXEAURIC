@@ -12,9 +12,11 @@ import { formatINR, getDiscountPercent, parseProductImages } from "@/lib/pricing
 export function ProductCard({
   product,
   index = 0,
+  variant = "default",
 }: {
   product: ProductDTO;
   index?: number;
+  variant?: "default" | "arch";
 }) {
   const { addToCart, toggleWishlist, isWishlisted, openQuickView } = useStore();
   const [hovered, setHovered] = useState(false);
@@ -31,6 +33,8 @@ export function ProductCard({
     .map((n) => n.trim().toUpperCase())
     .slice(0, 3)
     .join(" | ");
+
+  const isArch = variant === "arch";
 
   const handleAdd = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -54,10 +58,16 @@ export function ProductCard({
       transition={{ duration: 0.35, delay: Math.min(index * 0.03, 0.15) }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-plum-royal/15 bg-white transition-all duration-300 hover:border-plum-royal/35 hover:shadow-[0_14px_34px_-12px_rgba(33,13,29,0.16)]"
+      className={`group flex flex-col overflow-hidden border border-plum-royal/15 bg-white transition-all duration-300 hover:border-plum-royal/35 hover:shadow-[0_14px_34px_-12px_rgba(33,13,29,0.16)] ${
+        isArch ? "rounded-t-[999px] rounded-b-2xl" : "rounded-2xl"
+      }`}
     >
       {/* Image Frame */}
-      <div className="relative aspect-[4/4.5] w-full overflow-hidden bg-beige/45">
+      <div
+        className={`relative w-full overflow-hidden bg-beige/45 ${
+          isArch ? "aspect-[4/4.8] rounded-t-[999px]" : "aspect-[4/4.5]"
+        }`}
+      >
         <Link href={`/product/${product.slug}`} className="block h-full w-full">
           <Image
             src={hovered ? secondaryImg : primaryImg}
@@ -68,22 +78,30 @@ export function ProductCard({
           />
         </Link>
 
-        {/* Top Badges */}
-        <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1.5">
+        {/* Badges (bottom-left on arch so top arch curve stays completely clean) */}
+        <div
+          className={`pointer-events-none absolute flex flex-col gap-1.5 ${
+            isArch ? "bottom-3 left-3" : "left-3 top-3"
+          }`}
+        >
           {product.isNewArrival && (
-            <span className="rounded-full bg-plum-deep px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-champagne">
+            <span className="rounded-full bg-plum-deep px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-champagne shadow-xs">
               NEW
             </span>
           )}
           {!product.isNewArrival && product.isBestSeller && (
-            <span className="rounded-full bg-champagne px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-plum-deep">
+            <span className="rounded-full bg-champagne px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-plum-deep shadow-xs">
               BEST SELLER
             </span>
           )}
         </div>
 
         {/* Wishlist & Quick View Floating Actions */}
-        <div className="absolute right-3 top-3 flex flex-col gap-2">
+        <div
+          className={`absolute flex gap-2 ${
+            isArch ? "bottom-3 right-3 flex-row" : "right-3 top-3 flex-col"
+          }`}
+        >
           <button
             type="button"
             onClick={(e) => {
@@ -116,10 +134,9 @@ export function ProductCard({
         </div>
       </div>
 
-      {/* Product Metadata (Ezeperfume-inspired structured luxury card) */}
+      {/* Product Metadata */}
       <div className="flex flex-1 flex-col justify-between p-4 text-center sm:p-5">
         <div className="flex flex-col items-center">
-          {/* Pill Badge Product Name */}
           <Link href={`/product/${product.slug}`} className="inline-block max-w-full">
             <h3 className="bg-luxe-gradient truncate rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-transform duration-300 group-hover:scale-[1.03]">
               {product.name}
@@ -134,7 +151,6 @@ export function ProductCard({
             {noteTags || product.fragranceFamily}
           </p>
 
-          {/* Price + % OFF Pill */}
           <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
             <span className="text-sm font-bold text-charcoal">
               {formatINR(product.salePrice)}
@@ -151,7 +167,6 @@ export function ProductCard({
             )}
           </div>
 
-          {/* 5 Heart Rating Icons + Review Count (Ezeperfume-style signature rating row) */}
           <div className="mt-2.5 flex items-center justify-center gap-1">
             {Array.from({ length: 5 }).map((_, i) => (
               <Heart
@@ -170,7 +185,6 @@ export function ProductCard({
           </div>
         </div>
 
-        {/* Full-Width Outlined Add to Cart CTA */}
         <button
           type="button"
           onClick={handleAdd}

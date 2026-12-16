@@ -190,7 +190,7 @@ export function Header() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
-              className="absolute left-0 right-0 hidden border-b border-charcoal/15 bg-ivory/98 shadow-xl backdrop-blur-md lg:block"
+              className="absolute left-0 right-0 top-full z-[60] hidden border-b border-plum-royal/20 bg-ivory shadow-2xl lg:block"
             >
               <div className="luxury-container grid grid-cols-12 gap-8 py-8">
                 {/* Categories Column */}
