@@ -106,18 +106,12 @@ const HERO_SLIDES = [
   },
 ];
 
-const DISCOVERY_FIVE_CARDS = [
+const DISCOVERY_FOUR_CARDS = [
   {
     eyebrow: "WHAT'S NEW",
     pill: "OUD RESERVE",
     image: "/images/bottle-oud.jpg",
     href: "/collections/oud-collection",
-  },
-  {
-    eyebrow: "SHOP BY",
-    pill: "NOTES",
-    image: "/images/bottle-floral.jpg",
-    href: "#fragrance-discovery",
   },
   {
     eyebrow: "SHOP BY",
@@ -363,39 +357,37 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* 2. "CRAFTED TO LAST FOREVER" — 5-CARD ROUNDED DISCOVERY GRID */}
-      <section className="luxury-container py-14 lg:py-20">
+      {/* 2. "CRAFTED TO LAST FOREVER" — 4-CARD LARGE DISCOVERY GRID */}
+      <section className="luxury-container py-16 lg:py-24">
         <div className="text-center">
-          <h2 className="font-serif-display text-2xl font-bold uppercase tracking-[0.08em] text-charcoal sm:text-4xl">
+          <h2 className="font-serif-display text-3xl font-bold uppercase tracking-[0.08em] text-charcoal sm:text-5xl">
             CRAFTED TO LAST FOREVER
           </h2>
-          <p className="mx-auto mt-2 max-w-lg text-xs uppercase tracking-[0.2em] text-plum-mauve">
-            Explore by Accord, Mood, Gender &amp; Coffret
+          <p className="mx-auto mt-3 max-w-xl text-xs font-semibold uppercase tracking-[0.24em] text-plum-mauve sm:text-sm">
+            Explore by Reserve, Gender, Occasion &amp; Coffret
           </p>
         </div>
 
-        <div className="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {DISCOVERY_FIVE_CARDS.map((card, idx) => (
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {DISCOVERY_FOUR_CARDS.map((card) => (
             <Link
               key={card.pill}
               href={card.href}
-              className={`group relative block aspect-[3/4] overflow-hidden rounded-2xl border border-plum-royal/15 bg-plum-deep shadow-sm ${
-                idx === 4 ? "col-span-2 sm:col-span-1" : ""
-              }`}
+              className="group relative block aspect-[3/4.1] overflow-hidden rounded-2xl border border-plum-royal/15 bg-plum-deep shadow-md"
             >
               <Image
                 src={card.image}
                 alt={card.pill}
                 fill
-                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-plum-deep/90 via-plum-deep/20 to-transparent" />
-              <div className="absolute inset-x-3 bottom-4 flex flex-col items-center text-center">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne">
+              <div className="absolute inset-x-4 bottom-6 flex flex-col items-center text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.26em] text-champagne">
                   {card.eyebrow}
                 </span>
-                <span className="mt-1.5 inline-block rounded-full bg-white px-5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-plum-deep shadow-md transition-transform duration-300 group-hover:scale-105">
+                <span className="mt-2 inline-block rounded-full bg-white px-7 py-2.5 text-sm font-bold uppercase tracking-[0.18em] text-plum-deep shadow-lg transition-transform duration-300 group-hover:scale-105">
                   {card.pill}
                 </span>
               </div>
