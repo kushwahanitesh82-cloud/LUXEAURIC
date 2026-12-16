@@ -31,7 +31,7 @@ export function LuxeauricLogo({
           alt="Luxeauric Atelier Monogram"
           fill
           sizes="48px"
-          className="object-cover object-top scale-110"
+          className="object-cover object-[50%_14%] scale-[2.05]"
         />
       </div>
 
