@@ -290,7 +290,7 @@ export function HomeClient({
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(135deg, rgba(33,13,29,0.92) 0%, rgba(72,27,53,0.62) 48%, rgba(137,84,111,0.30) 80%, rgba(168,120,145,0.22) 100%)",
+                  "linear-gradient(135deg, rgba(33,13,29,0.82) 0%, rgba(72,27,53,0.68) 45%, rgba(137,84,111,0.52) 78%, rgba(168,120,145,0.42) 100%)",
               }}
             />
           </motion.div>
@@ -315,31 +315,31 @@ export function HomeClient({
           <ChevronRight className="h-5 w-5" />
         </button>
 
-        <div className="luxury-container relative z-10 py-16 lg:py-24">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-16 sm:px-12 lg:px-16 lg:py-24">
           <motion.div
             key={`copy-${heroIdx}`}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="max-w-2xl"
+            className="mx-auto flex w-full flex-col items-center text-center"
           >
-            <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.32em] text-champagne">
+            <p className="inline-flex items-center justify-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.42em] text-champagne sm:text-xs">
               <Sparkles className="h-3.5 w-3.5" /> {currentHero.eyebrow}
             </p>
-            <h1 className="mt-4 font-serif-display text-4xl leading-[1.08] tracking-[0.04em] text-ivory sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 w-full font-serif-display text-4xl leading-[1.05] tracking-[0.07em] text-ivory sm:text-6xl lg:text-7xl xl:text-[5.2rem]">
               {heroTitle}
             </h1>
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-ivory/85 sm:text-base lg:text-lg">
+            <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed tracking-[0.02em] text-ivory/90 sm:text-lg lg:text-xl">
               {heroSubtitle}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link href={currentHero.cta1Href} className="btn-luxury-gold">
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+              <Link href={currentHero.cta1Href} className="btn-luxury-gold px-9 py-4">
                 {currentHero.cta1Text} <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 href={currentHero.cta2Href}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-ivory/45 bg-plum-deep/35 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-ivory backdrop-blur-xs transition-all duration-300 hover:border-champagne hover:bg-ivory hover:text-plum-deep"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-ivory/50 bg-plum-deep/40 px-9 py-4 text-xs font-medium uppercase tracking-[0.22em] text-ivory backdrop-blur-xs transition-all duration-300 hover:border-champagne hover:bg-ivory hover:text-plum-deep"
               >
                 {currentHero.cta2Text}
               </Link>
