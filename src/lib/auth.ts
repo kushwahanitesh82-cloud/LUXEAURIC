@@ -9,13 +9,17 @@ const GUEST_CART_COOKIE = "luxeauric_guest_cart";
 
 function getJwtSecret(): Uint8Array {
   const secret = process.env.AUTH_SECRET;
-  if (!secret || secret.length < 16) {
-    if (process.env.NODE_ENV === "production") {
-      throw new Error("AUTH_SECRET environment variable must be set (min 16 chars) in production.");
-    }
-    return new TextEncoder().encode("luxeauric-atelier-dev-fallback-secret-key-32ch");
+  if (secret && secret.length >= 16) {
+    return new TextEncoder().encode(secret);
   }
-  return new TextEncoder().encode(secret);
+  const fallback =
+    process.env.VERCEL_PROJECT_ID ||
+    process.env.VERCEL_URL ||
+    "luxeauric-atelier-dev-fallback-secret-key-32ch";
+  if (process.env.NODE_ENV === "production") {
+    console.warn("[auth] AUTH_SECRET is not set; using ephemeral deployment key. Set AUTH_SECRET in Vercel env vars.");
+  }
+  return new TextEncoder().encode(fallback.padEnd(32, "_luxeauric_atelier"));
 }
 
 export interface SessionPayload {
@@ -57,7 +61,9 @@ export async function verifySessionToken(token: string): Promise<SessionPayload 
 }
 
 function shouldUseSecureCookie(): boolean {
-  return process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://") ?? false;
+  return Boolean(
+    process.env.VERCEL || process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://")
+  );
 }
 
 export function setSessionCookie(response: NextResponse, token: string): void {

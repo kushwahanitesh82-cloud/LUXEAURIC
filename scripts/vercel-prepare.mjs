@@ -13,7 +13,6 @@ if (isPostgres) {
   console.log("[vercel-prepare] PostgreSQL DATABASE_URL detected. Configuring Prisma for PostgreSQL...");
   let schema = fs.readFileSync(schemaPath, "utf8");
   schema = schema.replace(/provider\s*=\s*"sqlite"/, 'provider = "postgresql"');
-  // Ensure DATABASE_URL env exists if provider set POSTGRES_URL
   if (!process.env.DATABASE_URL && process.env.POSTGRES_URL) {
     process.env.DATABASE_URL = process.env.POSTGRES_URL;
   }
@@ -27,6 +26,19 @@ if (isPostgres) {
   console.log("[vercel-prepare] Seeding PostgreSQL database (idempotent)...");
   execSync("npx tsx prisma/seed.ts", { stdio: "inherit" });
 } else {
-  console.log("[vercel-prepare] Using local SQLite Prisma schema.");
+  console.log("[vercel-prepare] No Postgres URL detected. Preparing SQLite Prisma schema & snapshot...");
   execSync("npx prisma generate", { stdio: "inherit" });
+
+  // Build a fresh seeded SQLite snapshot at prisma/seed.db so Vercel deployments work out of the box
+  // even before external PostgreSQL storage is attached.
+  const seedDbUrl = "file:./seed.db";
+  const envWithSeedDb = { ...process.env, DATABASE_URL: seedDbUrl };
+  execSync("npx prisma db push --skip-generate --accept-data-loss", {
+    stdio: "inherit",
+    env: envWithSeedDb,
+  });
+  execSync("npx tsx prisma/seed.ts", {
+    stdio: "inherit",
+    env: envWithSeedDb,
+  });
 }

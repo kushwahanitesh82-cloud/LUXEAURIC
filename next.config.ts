@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  outputFileTracingIncludes: {
+    "/**/*": ["./prisma/seed.db"],
+  },
 };
 
 export default nextConfig;
