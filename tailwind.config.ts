@@ -22,10 +22,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        playfair: ["var(--font-playfair)", "Georgia", "serif"],
-        cormorant: ["var(--font-cormorant)", "Georgia", "serif"],
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        dm: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
+        playfair: ["var(--font-fraunces)", "Georgia", "serif"],
+        cormorant: ["var(--font-fraunces)", "Georgia", "serif"],
+        sans: ["var(--font-fraunces)", "Georgia", "serif"],
+        dm: ["var(--font-fraunces)", "Georgia", "serif"],
       },
       letterSpacing: {
         luxury: "0.2em",

@@ -66,7 +66,11 @@ interface HomeClientProps {
 const HERO_SLIDES = [
   {
     eyebrow: "HAUTE PARFUMERIE · GRASSE & INDIA",
-    headline: "YOUR SCENT. YOUR SIGNATURE.",
+    line1: "Your scent.",
+    line2Before: "Every",
+    line2Italic: "signature",
+    line2After: "moment.",
+    headline: "Your scent. Every signature moment.",
     subheadline: "Discover fragrances that define your personality and leave a lasting impression.",
     image: "/images/hero-luxury.jpg",
     cta1Text: "SHOP COLLECTION",
@@ -76,7 +80,11 @@ const HERO_SLIDES = [
   },
   {
     eyebrow: "THE IMPERIAL OUD ARCHIVE",
-    headline: "LIQUID GOLD. AGED 90 DAYS.",
+    line1: "Liquid gold.",
+    line2Before: "Aged",
+    line2Italic: "ninety",
+    line2After: "days.",
+    headline: "Liquid gold. Aged ninety days.",
     subheadline: "Rare Assam & Cambodian agarwood macerated in small batches for a 16-hour signature trail.",
     image: "/images/bottle-oud.jpg",
     cta1Text: "EXPLORE OUD",
@@ -86,7 +94,11 @@ const HERO_SLIDES = [
   },
   {
     eyebrow: "BESPOKE GIFTING",
-    headline: "THE ATELIER COFFRET.",
+    line1: "The coffret.",
+    line2Before: "Crafted",
+    line2Italic: "just",
+    line2After: "for you.",
+    headline: "The coffret. Crafted just for you.",
     subheadline: "Hand-wrapped linen presentation boxes crafted for weddings, milestones, and private gifting.",
     image: "/images/cat-gift.jpg",
     cta1Text: "SHOP GIFT SETS",
@@ -96,7 +108,11 @@ const HERO_SLIDES = [
   },
   {
     eyebrow: "DAWN HARVEST BOTANICALS",
-    headline: "VELOURS & FLORAL LIGHT.",
+    line1: "Velvet rose.",
+    line2Before: "Worn",
+    line2Italic: "every",
+    line2After: "evening.",
+    headline: "Velvet rose. Worn every evening.",
     subheadline: "Centifolia rose, Madurai jasmine, and Florentine orris suspended in cashmere musk.",
     image: "/images/cat-her.jpg",
     cta1Text: "SHOP FOR HER",
@@ -320,8 +336,15 @@ export function HomeClient({
             <p className="inline-flex items-center justify-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.42em] text-champagne sm:text-xs">
               <Sparkles className="h-3.5 w-3.5" /> {currentHero.eyebrow}
             </p>
-            <h1 className="mt-5 w-full font-serif-display text-4xl leading-[1.05] tracking-[0.07em] text-ivory sm:text-6xl lg:text-7xl xl:text-[5.2rem]">
-              {heroTitle}
+            <h1 className="mt-5 w-full font-serif-display text-4xl font-semibold leading-[1.06] tracking-[-0.015em] text-ivory sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
+              <span className="block">{currentHero.line1}</span>
+              <span className="block">
+                {currentHero.line2Before}{" "}
+                <em className="font-semibold italic text-champagne">
+                  {currentHero.line2Italic}
+                </em>{" "}
+                {currentHero.line2After}
+              </span>
             </h1>
             <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed tracking-[0.02em] text-ivory/90 sm:text-lg lg:text-xl">
               {heroSubtitle}
