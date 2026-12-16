@@ -172,8 +172,8 @@ export function ShoppableVideoBento({ products }: { products: ProductDTO[] }) {
   return (
     <section className="relative py-12 lg:py-16">
       <div className="luxury-container relative">
-        <div className="mb-7 text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-plum-mauve">
+        <div className="mx-auto mb-7 max-w-md rounded-2xl bg-ivory/88 px-6 py-4 text-center shadow-xs backdrop-blur-xs">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-plum-royal">
             In Motion · Shop The Reel
           </p>
           <h2 className="mt-1.5 font-serif-display text-3xl uppercase tracking-[0.04em] text-charcoal sm:text-4xl">

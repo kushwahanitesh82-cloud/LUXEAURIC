@@ -315,7 +315,7 @@ export function ShopCatalogClient({
 
       <div className="luxury-container py-12 lg:py-16">
         {/* Toolbar */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-charcoal/10 pb-4">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-charcoal/10 bg-ivory/90 px-5 py-3.5 shadow-xs backdrop-blur-xs">
           <div className="flex items-center gap-3">
             <button
               type="button"

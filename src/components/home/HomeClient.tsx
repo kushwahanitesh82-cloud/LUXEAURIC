@@ -359,11 +359,11 @@ export function HomeClient({
 
       {/* 2. "CRAFTED TO LAST FOREVER" — 4-CARD LARGE DISCOVERY GRID */}
       <section className="luxury-container py-16 lg:py-24">
-        <div className="text-center">
+        <div className="mx-auto max-w-2xl rounded-2xl bg-ivory/88 px-6 py-4 text-center shadow-xs backdrop-blur-xs">
           <h2 className="font-serif-display text-3xl font-bold uppercase tracking-[0.08em] text-charcoal sm:text-5xl">
             CRAFTED TO LAST FOREVER
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-xs font-semibold uppercase tracking-[0.24em] text-plum-mauve sm:text-sm">
+          <p className="mx-auto mt-2 max-w-xl text-xs font-semibold uppercase tracking-[0.24em] text-plum-royal sm:text-sm">
             Explore by Reserve, Gender, Occasion &amp; Coffret
           </p>
         </div>
@@ -531,7 +531,7 @@ export function HomeClient({
       {/* 7. "LUXEAURIC STANDS FOR" — 6 CIRCULAR BADGES */}
       <section className="luxury-container py-10 lg:py-14">
         <div className="text-center">
-          <h2 className="font-serif-display text-2xl font-bold uppercase tracking-[0.1em] text-charcoal sm:text-3xl">
+          <h2 className="inline-block rounded-2xl bg-ivory/88 px-7 py-3 font-serif-display text-2xl font-bold uppercase tracking-[0.1em] text-charcoal shadow-xs backdrop-blur-xs sm:text-3xl">
             LUXEAURIC STANDS FOR
           </h2>
         </div>
@@ -547,7 +547,7 @@ export function HomeClient({
                     {b.sub}
                   </span>
                 </div>
-                <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-charcoal">
+                <p className="mt-3 rounded-full bg-ivory/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-charcoal shadow-xs backdrop-blur-xs">
                   {b.label}
                 </p>
               </div>
@@ -561,9 +561,9 @@ export function HomeClient({
 
       {/* 9. SHOP BY CATEGORY & COLLECTIONS */}
       <section className="luxury-container py-12 lg:py-16">
-        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-ivory/88 px-6 py-4 shadow-xs backdrop-blur-xs sm:flex-row sm:items-end">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-plum-mauve">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-plum-royal">
               Curated Wardrobes &amp; Houses
             </p>
             <h2 className="mt-1.5 font-serif-display text-3xl font-bold uppercase tracking-[0.04em] sm:text-4xl">
@@ -716,11 +716,11 @@ export function HomeClient({
 
       {/* 11. CUSTOMER REVIEWS */}
       <section className="luxury-container py-14 lg:py-20">
-        <div className="text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-plum-mauve">
+        <div className="mx-auto max-w-md rounded-2xl bg-ivory/88 px-6 py-4 text-center shadow-xs backdrop-blur-xs">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-plum-royal">
             Connoisseur Voices
           </p>
-          <h2 className="mt-2 font-serif-display text-3xl font-bold uppercase tracking-[0.04em] sm:text-4xl">
+          <h2 className="mt-1.5 font-serif-display text-3xl font-bold uppercase tracking-[0.04em] sm:text-4xl">
             Worn &amp; Remembered
           </h2>
         </div>
