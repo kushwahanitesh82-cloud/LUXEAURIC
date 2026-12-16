@@ -1,0 +1,289 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // Local zero-config SQLite. For PostgreSQL in production, change provider to "postgresql" and update DATABASE_URL.
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  phone        String?
+  passwordHash String
+  role         String   @default("CUSTOMER") // CUSTOMER | ADMIN
+  avatar       String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  addresses Address[]
+  orders    Order[]
+  reviews   Review[]
+  wishlist  WishlistItem[]
+  cartItems CartItem[]
+}
+
+model Address {
+  id         String   @id @default(cuid())
+  userId     String
+  label      String   @default("Home")
+  fullName   String
+  phone      String
+  line1      String
+  line2      String?
+  city       String
+  state      String
+  postalCode String
+  country    String   @default("India")
+  isDefault  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?
+  image       String
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  products Product[]
+}
+
+model Collection {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  subtitle    String?
+  description String?
+  bannerImage String
+  featured    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  products Product[]
+}
+
+model Product {
+  id              String   @id @default(cuid())
+  name            String
+  slug            String   @unique
+  subtitle        String?
+  description     String
+  ingredients     String   @default("Alcohol Denat., Parfum (Fragrance), Aqua (Water), Limonene, Linalool, Coumarin, Citronellol, Geraniol.")
+  price           Int      // Original MRP in INR
+  salePrice       Int      // Selling price in INR
+  images          String   // JSON string array of image paths
+  gender          String   // MEN | WOMEN | UNISEX | GIFT_SET
+  fragranceFamily String   // WOODY | FLORAL | CITRUS | FRESH | OUD | ORIENTAL | GOURMAND
+  topNotes        String
+  heartNotes      String
+  baseNotes       String
+  longevity       String   @default("10–12 Hours")
+  sillage         String   @default("Strong & Enveloping")
+  occasion        String   @default("Evening & Formal") // Day | Evening | Signature | Festive | Gift
+  concentration   String   @default("Extrait de Parfum (25%)")
+  sku             String   @unique
+  stockQuantity   Int      @default(50)
+  rating          Float    @default(4.8)
+  reviewCount     Int      @default(0)
+  isFeatured      Boolean  @default(false)
+  isBestSeller    Boolean  @default(false)
+  isNewArrival    Boolean  @default(false)
+  isActive        Boolean  @default(true)
+  seoTitle        String?
+  seoDescription  String?
+  categoryId      String?
+  collectionId    String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  category      Category?      @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  collection    Collection?    @relation(fields: [collectionId], references: [id], onDelete: SetNull)
+  variants      ProductVariant[]
+  reviews       Review[]
+  wishlistItems WishlistItem[]
+  cartItems     CartItem[]
+  orderItems    OrderItem[]
+}
+
+model ProductVariant {
+  id        String @id @default(cuid())
+  productId String
+  sizeMl    Int    // 30, 50, 75, 100
+  price     Int
+  salePrice Int
+  sku       String @unique
+  stock     Int    @default(25)
+
+  product   Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+  cartItems CartItem[]
+}
+
+model Review {
+  id               String   @id @default(cuid())
+  productId        String
+  userId           String?
+  customerName     String
+  customerAvatar   String?
+  rating           Int
+  title            String
+  comment          String
+  verifiedPurchase Boolean  @default(true)
+  isFeatured       Boolean  @default(false)
+  isApproved       Boolean  @default(true)
+  createdAt        DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user    User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model WishlistItem {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  userId    String?
+  sessionId String?
+  productId String
+  variantId String?
+  sizeMl    Int      @default(50)
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user    User?           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  variant ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+}
+
+model Coupon {
+  id             String    @id @default(cuid())
+  code           String    @unique
+  description    String
+  discountType   String    @default("PERCENT") // PERCENT | FLAT
+  discountValue  Int
+  minOrderAmount Int       @default(0)
+  maxDiscount    Int?
+  usageLimit     Int       @default(500)
+  usedCount      Int       @default(0)
+  isActive       Boolean   @default(true)
+  expiresAt      DateTime?
+  createdAt      DateTime  @default(now())
+}
+
+model Order {
+  id                String   @id @default(cuid())
+  orderNumber       String   @unique
+  userId            String?
+  customerName      String
+  customerEmail     String
+  customerPhone     String
+  shippingAddress   String   // JSON string
+  billingAddress    String   // JSON string
+  subtotal          Int
+  discountAmount    Int      @default(0)
+  upiDiscount       Int      @default(0)
+  shippingAmount    Int      @default(0)
+  totalAmount       Int
+  couponCode        String?
+  paymentMethod     String   // RAZORPAY_UPI | RAZORPAY_CARD | RAZORPAY_NETBANKING | COD
+  paymentStatus     String   @default("PENDING") // PENDING | PAID | FAILED | REFUNDED
+  orderStatus       String   @default("PLACED")  // PLACED | CONFIRMED | PACKED | SHIPPED | OUT_FOR_DELIVERY | DELIVERED | CANCELLED | REFUNDED
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  razorpaySignature String?
+  trackingNumber    String?
+  courierName       String?  @default("BlueDart Luxury Express")
+  notes             String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user  User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items OrderItem[]
+}
+
+model OrderItem {
+  id           String @id @default(cuid())
+  orderId      String
+  productId    String
+  productName  String
+  productSlug  String
+  productImage String
+  sizeMl       Int
+  sku          String
+  unitPrice    Int
+  quantity     Int
+  totalPrice   Int
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+}
+
+model Banner {
+  id        String   @id @default(cuid())
+  title     String
+  subtitle  String?
+  ctaText   String?
+  ctaLink   String?
+  image     String
+  placement String   @default("HERO") // HERO | COLLECTION | PROMO
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  source    String   @default("Footer")
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  status    String   @default("NEW") // NEW | IN_PROGRESS | RESOLVED
+  createdAt DateTime @default(now())
+}
+
+model BlogPost {
+  id         String   @id @default(cuid())
+  title      String
+  slug       String   @unique
+  excerpt    String
+  content    String
+  coverImage String
+  author     String   @default("Maison Aurelia Editorial")
+  category   String   @default("Savoir-Faire")
+  readTime   String   @default("5 min read")
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+}
+
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+}
