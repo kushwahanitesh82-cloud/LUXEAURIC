@@ -231,7 +231,7 @@ export function ProductDetailClient({
           {/* RIGHT: Purchase Controls & Olfactory Dossier */}
           <div className="lg:col-span-6">
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.22em] text-champagne">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.22em] text-plum-mauve">
                 <span>
                   {product.fragranceFamily} · {product.concentration}
                 </span>
@@ -249,12 +249,12 @@ export function ProductDetailClient({
 
               {/* Rating */}
               <div className="mt-4 flex items-center gap-3">
-                <div className="flex items-center gap-0.5 text-champagne">
+                <div className="flex items-center gap-0.5 text-plum-mauve">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
                       key={i}
                       className={`h-3.5 w-3.5 ${
-                        i < Math.round(product.rating) ? "fill-champagne" : "text-charcoal/20"
+                        i < Math.round(product.rating) ? "fill-champagne text-plum-mauve" : "text-charcoal/20"
                       }`}
                     />
                   ))}
@@ -373,8 +373,8 @@ export function ProductDetailClient({
                   >
                     <Heart
                       className="h-4.5 w-4.5"
-                      fill={wishlisted ? "#C6A66B" : "none"}
-                      color={wishlisted ? "#C6A66B" : "currentColor"}
+                      fill={wishlisted ? "#EDE1C9" : "none"}
+                      color={wishlisted ? "#481B35" : "currentColor"}
                     />
                   </button>
                 </div>
@@ -414,19 +414,19 @@ export function ProductDetailClient({
                     content: (
                       <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
                         <div>
-                          <p className="font-semibold uppercase tracking-[0.14em] text-champagne">Top Notes</p>
+                          <p className="font-semibold uppercase tracking-[0.14em] text-plum-royal">Top Notes</p>
                           <p className="mt-1 text-charcoal/80">{product.topNotes}</p>
                         </div>
                         <div>
-                          <p className="font-semibold uppercase tracking-[0.14em] text-champagne">Heart Notes</p>
+                          <p className="font-semibold uppercase tracking-[0.14em] text-plum-royal">Heart Notes</p>
                           <p className="mt-1 text-charcoal/80">{product.heartNotes}</p>
                         </div>
                         <div>
-                          <p className="font-semibold uppercase tracking-[0.14em] text-champagne">Base Notes</p>
+                          <p className="font-semibold uppercase tracking-[0.14em] text-plum-royal">Base Notes</p>
                           <p className="mt-1 text-charcoal/80">{product.baseNotes}</p>
                         </div>
                         <div>
-                          <p className="font-semibold uppercase tracking-[0.14em] text-champagne">Performance</p>
+                          <p className="font-semibold uppercase tracking-[0.14em] text-plum-royal">Performance</p>
                           <p className="mt-1 text-charcoal/80">
                             {product.longevity} · {product.sillage} · {product.occasion}
                           </p>
@@ -528,7 +528,7 @@ export function ProductDetailClient({
         {/* Customer Reviews */}
         <section id="reviews" className="mt-20 grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="text-[11px] uppercase tracking-[0.26em] text-champagne">
+            <p className="text-[11px] uppercase tracking-[0.26em] text-plum-mauve">
               Client Impressions
             </p>
             <h2 className="mt-2 font-serif-display text-3xl">
@@ -572,7 +572,7 @@ export function ProductDetailClient({
                     <Star
                       className={`h-4 w-4 ${
                         star <= reviewForm.rating
-                          ? "fill-champagne text-champagne"
+                          ? "fill-champagne text-plum-mauve"
                           : "text-charcoal/25"
                       }`}
                     />
@@ -616,9 +616,9 @@ export function ProductDetailClient({
               reviews.map((rev) => (
                 <div key={rev.id} className="border border-charcoal/10 bg-white p-6">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1 text-champagne">
+                    <div className="flex items-center gap-1 text-plum-mauve">
                       {Array.from({ length: rev.rating }).map((_, i) => (
-                        <Star key={i} className="h-3.5 w-3.5 fill-champagne" />
+                        <Star key={i} className="h-3.5 w-3.5 fill-champagne text-plum-mauve" />
                       ))}
                     </div>
                     <span className="text-[10px] uppercase tracking-[0.16em] text-charcoal/50">

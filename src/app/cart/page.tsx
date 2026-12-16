@@ -60,7 +60,7 @@ export default function CartPage() {
     <div className="bg-ivory py-14 lg:py-20">
       <div className="luxury-container">
         <div className="border-b border-charcoal/10 pb-6">
-          <p className="text-[11px] uppercase tracking-[0.26em] text-champagne">
+          <p className="text-[11px] uppercase tracking-[0.26em] text-plum-mauve">
             Luxeauric Atelier
           </p>
           <h1 className="mt-2 font-serif-display text-3xl sm:text-4xl">
@@ -105,7 +105,7 @@ export default function CartPage() {
 
                     <div className="flex flex-1 flex-col justify-between gap-3 sm:flex-row sm:items-center">
                       <div>
-                        <p className="text-[10px] uppercase tracking-[0.18em] text-champagne">
+                        <p className="text-[10px] uppercase tracking-[0.18em] text-plum-mauve">
                           {item.product.fragranceFamily} · {item.sizeMl}ml
                         </p>
                         <Link
@@ -202,7 +202,7 @@ export default function CartPage() {
                     <span>{formatINR(cartSubtotal)}</span>
                   </div>
                   {appliedCoupon && (
-                    <div className="flex justify-between text-champagne">
+                    <div className="flex justify-between text-plum-royal">
                       <span>Code ({appliedCoupon.code})</span>
                       <span>−{formatINR(discount)}</span>
                     </div>

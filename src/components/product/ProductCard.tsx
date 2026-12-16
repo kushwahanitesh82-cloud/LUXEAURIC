@@ -90,14 +90,14 @@ export function ProductCard({
               toggleWishlist(product.id);
             }}
             aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
-            className={`flex h-9 w-9 items-center justify-center rounded-full bg-white/90 backdrop-blur-xs transition-all hover:scale-105 ${
-              wishlisted ? "text-champagne" : "text-charcoal"
+            className={`flex h-9 w-9 items-center justify-center rounded-full bg-white/95 backdrop-blur-xs transition-all hover:scale-105 ${
+              wishlisted ? "text-plum-royal" : "text-charcoal"
             }`}
           >
             <Heart
               className="h-4 w-4"
               strokeWidth={1.6}
-              fill={wishlisted ? "#C6A66B" : "none"}
+              fill={wishlisted ? "#EDE1C9" : "none"}
             />
           </button>
 
@@ -134,10 +134,10 @@ export function ProductCard({
       {/* Product Metadata */}
       <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
         <div>
-          <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.18em] text-champagne">
+          <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.18em] text-plum-mauve">
             <span>{product.fragranceFamily}</span>
-            <span className="flex items-center gap-1 text-charcoal/70">
-              <Star className="h-3 w-3 fill-champagne text-champagne" />
+            <span className="flex items-center gap-1 text-charcoal/75">
+              <Star className="h-3 w-3 fill-champagne text-plum-mauve" />
               {product.rating.toFixed(1)} ({product.reviewCount})
             </span>
           </div>

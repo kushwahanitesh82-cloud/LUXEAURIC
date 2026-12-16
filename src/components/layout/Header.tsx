@@ -20,10 +20,10 @@ import { useStore } from "@/components/providers/StoreProvider";
 import { LuxeauricLogo } from "@/components/brand/LuxeauricLogo";
 
 const ANNOUNCEMENTS = [
-  "Free Shipping Above ₹1,999 Pan-India",
+  "Complimentary Pan-India Shipping on Orders Above ₹1,999",
   "Cash on Delivery Available Nationwide",
-  "Exclusive Coffrets — Use Code LUXE10",
-  "Extra 5% Instant Discount on UPI",
+  "Exclusive Atelier Coffret Offers — Use Code LUXE10",
+  "Special UPI Privilege — Extra 5% Instant Discount",
 ];
 
 const MEGA_MENU_CATEGORIES = [
@@ -172,7 +172,7 @@ export function Header() {
           </nav>
 
           {/* Right Action Icons */}
-          <div className="flex items-center gap-3 sm:gap-5">
+          <div className="flex items-center gap-4 sm:gap-5">
             <button
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}
@@ -238,7 +238,7 @@ export function Header() {
               <div className="luxury-container grid grid-cols-12 gap-8 py-8">
                 {/* Categories Column */}
                 <div className="col-span-5 border-r border-charcoal/10 pr-6">
-                  <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne">
+                  <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-plum-royal">
                     Shop by Category
                   </p>
                   <div className="grid grid-cols-2 gap-4">
@@ -271,7 +271,7 @@ export function Header() {
 
                 {/* Collections Column */}
                 <div className="col-span-5 border-r border-charcoal/10 pr-6">
-                  <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne">
+                  <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-plum-royal">
                     Signature Houses &amp; Collections
                   </p>
                   <div className="grid grid-cols-2 gap-3">
@@ -302,7 +302,7 @@ export function Header() {
                 {/* Olfactory Notes Quick Jump */}
                 <div className="col-span-2 flex flex-col justify-between">
                   <div>
-                    <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne">
+                    <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-plum-royal">
                       Olfactory Notes
                     </p>
                     <ul className="space-y-2 text-xs text-charcoal/80">
@@ -324,7 +324,7 @@ export function Header() {
                   <Link
                     href="/shop?bestSeller=true"
                     onClick={() => setMegaMenuOpen(false)}
-                    className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-champagne hover:underline"
+                    className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-plum-royal hover:underline"
                   >
                     <Sparkles className="h-3.5 w-3.5" /> Best Sellers
                   </Link>

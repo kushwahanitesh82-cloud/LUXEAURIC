@@ -200,7 +200,7 @@ export function CartDrawer() {
                     <span>{formatINR(cartTotal)}</span>
                   </div>
                 </div>
-                <p className="mt-2 text-[11px] text-champagne">
+                <p className="mt-2 text-[11px] text-plum-royal">
                   Extra 5% instant UPI privilege applied at checkout.
                 </p>
                 <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">

@@ -91,10 +91,10 @@ export function QuickViewModal() {
           {/* Right Info */}
           <div className="flex flex-col justify-between p-6 sm:p-8">
             <div>
-              <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-champagne">
+              <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-plum-mauve">
                 <span>{quickViewProduct.fragranceFamily} · {quickViewProduct.gender}</span>
                 <span className="flex items-center gap-1 text-charcoal">
-                  <Star className="h-3 w-3 fill-champagne text-champagne" />
+                  <Star className="h-3 w-3 fill-champagne text-plum-mauve" />
                   {quickViewProduct.rating.toFixed(1)} ({quickViewProduct.reviewCount})
                 </span>
               </div>
@@ -115,7 +115,7 @@ export function QuickViewModal() {
                     <span className="text-sm text-charcoal/40 line-through">
                       {formatINR(price)}
                     </span>
-                    <span className="text-xs font-medium text-champagne">
+                    <span className="text-xs font-medium text-plum-royal">
                       Save {discount}%
                     </span>
                   </>
@@ -178,8 +178,8 @@ export function QuickViewModal() {
                 >
                   <Heart
                     className="h-4 w-4"
-                    fill={wishlisted ? "#C6A66B" : "none"}
-                    color={wishlisted ? "#C6A66B" : "currentColor"}
+                    fill={wishlisted ? "#EDE1C9" : "none"}
+                    color={wishlisted ? "#481B35" : "currentColor"}
                   />
                 </button>
               </div>

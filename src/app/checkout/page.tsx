@@ -259,7 +259,7 @@ function CheckoutFormContent() {
           email: customerEmail,
           contact: customerPhone,
         },
-        theme: { color: "#C6A66B" },
+        theme: { color: "#EDE1C9" },
         handler: async (response: {
           razorpay_order_id: string;
           razorpay_payment_id: string;
@@ -313,7 +313,7 @@ function CheckoutFormContent() {
     <div className="bg-ivory py-12 lg:py-16">
       <div className="luxury-container">
         <div className="mb-8 border-b border-charcoal/10 pb-5">
-          <p className="text-[11px] uppercase tracking-[0.26em] text-champagne">
+          <p className="text-[11px] uppercase tracking-[0.26em] text-plum-mauve">
             Secure Checkout
           </p>
           <h1 className="mt-1 font-serif-display text-3xl sm:text-4xl">
@@ -645,13 +645,13 @@ function CheckoutFormContent() {
                   <span>{formatINR(cartSubtotal)}</span>
                 </div>
                 {couponDiscount > 0 && (
-                  <div className="flex justify-between text-champagne">
+                  <div className="flex justify-between text-plum-royal">
                     <span>Privilege ({appliedCoupon})</span>
                     <span>−{formatINR(couponDiscount)}</span>
                   </div>
                 )}
                 {upiDiscount > 0 && (
-                  <div className="flex justify-between text-champagne">
+                  <div className="flex justify-between text-plum-royal">
                     <span>UPI 5% Instant Privilege</span>
                     <span>−{formatINR(upiDiscount)}</span>
                   </div>

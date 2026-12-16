@@ -155,7 +155,7 @@ export function ShopCatalogClient({
     <div className="space-y-7 text-xs">
       {/* Search inside catalog */}
       <div>
-        <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne">
+        <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-plum-royal">
           Search Archive
         </p>
         <div className="relative">
@@ -172,7 +172,7 @@ export function ShopCatalogClient({
 
       {/* Gender */}
       <div>
-        <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne">
+        <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-plum-royal">
           Category / Gender
         </p>
         <div className="space-y-1.5">
@@ -195,7 +195,7 @@ export function ShopCatalogClient({
 
       {/* Fragrance Family */}
       <div>
-        <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne">
+        <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-plum-royal">
           Fragrance Family
         </p>
         <div className="flex flex-wrap gap-1.5">
@@ -218,7 +218,7 @@ export function ShopCatalogClient({
 
       {/* Price Range */}
       <div>
-        <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne">
+        <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-plum-royal">
           Price Tier
         </p>
         <div className="space-y-1.5">
@@ -247,7 +247,7 @@ export function ShopCatalogClient({
 
       {/* Volume Size */}
       <div>
-        <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne">
+        <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-plum-royal">
           Bottle Volume
         </p>
         <div className="grid grid-cols-3 gap-1.5">
@@ -270,7 +270,7 @@ export function ShopCatalogClient({
 
       {/* Occasion */}
       <div>
-        <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne">
+        <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-plum-royal">
           Occasion
         </p>
         <select
@@ -301,7 +301,7 @@ export function ShopCatalogClient({
       {/* Page Banner */}
       <div className="border-b border-charcoal/10 bg-beige/40 py-14 text-center">
         <div className="luxury-container">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-champagne">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-plum-mauve">
             Luxeauric Atelier Catalogue
           </p>
           <h1 className="mt-2 font-serif-display text-3xl tracking-[0.03em] sm:text-5xl">

@@ -9,10 +9,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ivory: "#FAF7F9",
-        champagne: "#D4AF7A",
+        white: "#F7F2E5",
+        ivory: "#F7F2E5",
+        champagne: "#EDE1C9",
         charcoal: "#210D1D",
-        beige: "#EFE7EC",
+        beige: "#EFE6D4",
         plum: {
           deep: "#210D1D",
           royal: "#481B35",

@@ -5,12 +5,12 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FAF7F9;
+    background-color: #F7F2E5;
     color: #210D1D;
   }
 
   body {
-    background-color: #FAF7F9;
+    background-color: #F7F2E5;
     color: #210D1D;
     font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
@@ -54,20 +54,20 @@
 }
 
 .luxury-container {
-  @apply mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10;
+  @apply mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10;
 }
 
 .btn-luxury-primary {
   background: linear-gradient(135deg, #210D1D 0%, #481B35 55%, #89546F 100%);
-  @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-white transition-all duration-300 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#F7F2E5] transition-all duration-300 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .btn-luxury-outline {
-  @apply inline-flex items-center justify-center gap-2 border border-plum-royal/35 bg-transparent px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-charcoal transition-all duration-300 hover:border-plum-deep hover:bg-plum-deep hover:text-white;
+  @apply inline-flex items-center justify-center gap-2 border border-plum-royal/35 bg-transparent px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-charcoal transition-all duration-300 hover:border-plum-deep hover:bg-plum-deep hover:text-[#F7F2E5];
 }
 
 .btn-luxury-gold {
-  @apply inline-flex items-center justify-center gap-2 bg-champagne px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-plum-deep transition-all duration-300 hover:bg-white hover:text-plum-deep;
+  @apply inline-flex items-center justify-center gap-2 bg-[#EDE1C9] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-plum-deep transition-all duration-300 hover:bg-[#F7F2E5] hover:text-plum-deep;
 }
 
 /* Custom subtle scrollbars */
@@ -76,7 +76,7 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF7F9;
+  background: #F7F2E5;
 }
 ::-webkit-scrollbar-thumb {
   background: #89546F;
