@@ -169,69 +169,107 @@ export function HomeClient({
   return (
     <div className="bg-ivory text-charcoal">
       {/* SECTION 1: HERO BANNER */}
-      <section className="relative flex min-h-[84vh] items-center overflow-hidden bg-luxe-gradient">
-        <motion.div style={{ y: heroParallax }} className="absolute inset-0">
+      <section className="relative flex items-center overflow-hidden bg-luxe-gradient lg:min-h-[calc(100vh-104px)]">
+        {/* Subtle atmospheric texture behind gradient */}
+        <motion.div style={{ y: heroParallax }} className="pointer-events-none absolute inset-0 opacity-20">
           <Image
             src="/images/hero-luxury.jpg"
-            alt="Luxeauric Atelier luxury fragrance bottles on warm travertine"
+            alt=""
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center opacity-75"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(135deg, rgba(33,13,29,0.92) 0%, rgba(72,27,53,0.64) 45%, rgba(137,84,111,0.32) 78%, rgba(168,120,145,0.22) 100%)",
-            }}
+            className="object-cover object-center blur-[2px] scale-105"
           />
         </motion.div>
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(135deg, rgba(33,13,29,0.96) 0%, rgba(72,27,53,0.88) 42%, rgba(137,84,111,0.78) 76%, rgba(168,120,145,0.72) 100%)",
+          }}
+        />
 
-        <div className="luxury-container relative z-10 py-20 lg:py-28">
-          <motion.div
-            initial={{ opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, ease: "easeOut" }}
-            className="max-w-2xl"
-          >
-            <p className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.34em] text-champagne">
-              <Sparkles className="h-3.5 w-3.5" /> Haute Parfumerie · Grasse &amp; India
-            </p>
-            <h1 className="mt-5 font-serif-display text-4xl leading-[1.1] tracking-[0.04em] text-ivory sm:text-5xl lg:text-6xl">
-              {heroHeadline}
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/85 sm:text-lg">
-              {heroSubheadline}
-            </p>
+        <div className="luxury-container relative z-10 py-8 sm:py-12 lg:py-16">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* Editorial Copy Column */}
+            <motion.div
+              initial={{ opacity: 0.92, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="order-2 lg:order-1 lg:col-span-6"
+            >
+              <p className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-champagne sm:text-[11px]">
+                <Sparkles className="h-3.5 w-3.5" /> Haute Parfumerie · Grasse &amp; India
+              </p>
+              <h1 className="mt-3.5 font-serif-display text-3xl leading-[1.08] tracking-[0.04em] text-ivory sm:mt-4 sm:text-5xl xl:text-6xl">
+                {heroHeadline}
+              </h1>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-ivory/85 sm:mt-5 sm:text-lg">
+                {heroSubheadline}
+              </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link href="/shop" className="btn-luxury-gold">
-                SHOP COLLECTION <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-              <Link
-                href="#fragrance-discovery"
-                className="inline-flex items-center justify-center gap-2 border border-ivory/45 bg-charcoal/30 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-ivory backdrop-blur-xs transition-all duration-300 hover:border-champagne hover:bg-ivory hover:text-charcoal"
-              >
-                EXPLORE FRAGRANCES
-              </Link>
-            </div>
+              <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+                <Link href="/shop" className="btn-luxury-gold w-full sm:w-auto">
+                  SHOP COLLECTION <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  href="#fragrance-discovery"
+                  className="inline-flex w-full items-center justify-center gap-2 border border-ivory/45 bg-plum-deep/45 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-ivory backdrop-blur-xs transition-all duration-300 hover:border-champagne hover:bg-ivory hover:text-plum-deep sm:w-auto"
+                >
+                  EXPLORE FRAGRANCES
+                </Link>
+              </div>
 
-            <div className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-ivory/20 pt-6 text-ivory/80">
-              <div>
-                <p className="font-serif-display text-xl text-champagne">25–35%</p>
-                <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em]">Extrait Oil</p>
+              <div className="mt-7 grid max-w-lg grid-cols-3 gap-4 border-t border-ivory/20 pt-5 text-ivory/90 sm:mt-10 sm:gap-6 sm:pt-6">
+                <div>
+                  <p className="font-serif-display text-lg text-champagne sm:text-2xl">25–35%</p>
+                  <p className="mt-0.5 text-[9px] uppercase tracking-[0.14em] sm:text-[10px]">
+                    Extrait Oil
+                  </p>
+                </div>
+                <div>
+                  <p className="font-serif-display text-lg text-champagne sm:text-2xl">90 Days</p>
+                  <p className="mt-0.5 text-[9px] uppercase tracking-[0.14em] sm:text-[10px]">
+                    Maceration
+                  </p>
+                </div>
+                <div>
+                  <p className="font-serif-display text-lg text-champagne sm:text-2xl">12–16 Hrs</p>
+                  <p className="mt-0.5 text-[9px] uppercase tracking-[0.14em] sm:text-[10px]">
+                    Longevity
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="font-serif-display text-xl text-champagne">90 Days</p>
-                <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em]">Maceration</p>
+            </motion.div>
+
+            {/* Unobstructed Campaign Bottle Showcase */}
+            <motion.div
+              initial={{ opacity: 0.94, scale: 0.985 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="order-1 lg:order-2 lg:col-span-6"
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden border border-champagne/40 bg-plum-deep shadow-2xl lg:aspect-[5/4]">
+                <Image
+                  src="/images/hero-luxury.jpg"
+                  alt="Luxeauric Atelier luxury fragrance bottles on warm travertine"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-plum-deep/65 via-transparent to-transparent" />
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-ivory/90 sm:bottom-5 sm:left-6 sm:right-6">
+                  <span className="border border-champagne/60 bg-plum-deep/75 px-3 py-1 text-champagne backdrop-blur-xs">
+                    Signature Reserve
+                  </span>
+                  <span className="hidden text-ivory/80 sm:inline">
+                    Hand-Poured Extraits
+                  </span>
+                </div>
               </div>
-              <div>
-                <p className="font-serif-display text-xl text-champagne">12–16 Hrs</p>
-                <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em]">Skin Longevity</p>
-              </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
       </section>
 

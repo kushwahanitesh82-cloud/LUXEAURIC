@@ -20,10 +20,10 @@ import { useStore } from "@/components/providers/StoreProvider";
 import { LuxeauricLogo } from "@/components/brand/LuxeauricLogo";
 
 const ANNOUNCEMENTS = [
-  "Complimentary Pan-India Shipping on Orders Above ₹1,999",
+  "Free Shipping Above ₹1,999 Pan-India",
   "Cash on Delivery Available Nationwide",
-  "Exclusive Atelier Coffret Offers — Use Code LUXE10",
-  "Special UPI Privilege — Extra 5% Instant Discount",
+  "Exclusive Coffrets — Use Code LUXE10",
+  "Extra 5% Instant Discount on UPI",
 ];
 
 const MEGA_MENU_CATEGORIES = [
@@ -172,7 +172,7 @@ export function Header() {
           </nav>
 
           {/* Right Action Icons */}
-          <div className="flex items-center gap-4 sm:gap-5">
+          <div className="flex items-center gap-3 sm:gap-5">
             <button
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}
