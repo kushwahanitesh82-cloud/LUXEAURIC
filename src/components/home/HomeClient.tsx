@@ -1,15 +1,13 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
   Star,
-  Sparkles,
   Instagram,
   CheckCircle2,
   Droplets,
@@ -21,6 +19,7 @@ import {
 } from "lucide-react";
 import type { ProductDTO } from "@/types/store";
 import { ProductCard } from "@/components/product/ProductCard";
+import { EtherHero } from "@/components/home/EtherHero";
 import { FounderStorySlider } from "@/components/home/FounderStorySlider";
 import { ShoppableVideoBento } from "@/components/home/ShoppableVideoBento";
 
@@ -62,65 +61,6 @@ interface HomeClientProps {
   storyHeadline: string;
   storyBody: string;
 }
-
-const HERO_SLIDES = [
-  {
-    eyebrow: "HAUTE PARFUMERIE · GRASSE & INDIA",
-    line1: "Your scent.",
-    line2Before: "Every",
-    line2Italic: "signature",
-    line2After: "moment.",
-    headline: "Your scent. Every signature moment.",
-    subheadline: "Discover fragrances that define your personality and leave a lasting impression.",
-    image: "/images/hero-luxury.jpg",
-    cta1Text: "SHOP COLLECTION",
-    cta1Href: "/shop",
-    cta2Text: "EXPLORE FRAGRANCES",
-    cta2Href: "#fragrance-discovery",
-  },
-  {
-    eyebrow: "THE IMPERIAL OUD ARCHIVE",
-    line1: "Liquid gold.",
-    line2Before: "Aged",
-    line2Italic: "ninety",
-    line2After: "days.",
-    headline: "Liquid gold. Aged ninety days.",
-    subheadline: "Rare Assam & Cambodian agarwood macerated in small batches for a 16-hour signature trail.",
-    image: "/images/bottle-oud.jpg",
-    cta1Text: "EXPLORE OUD",
-    cta1Href: "/collections/oud-collection",
-    cta2Text: "VIEW BEST SELLERS",
-    cta2Href: "/shop?bestSeller=true",
-  },
-  {
-    eyebrow: "BESPOKE GIFTING",
-    line1: "The coffret.",
-    line2Before: "Crafted",
-    line2Italic: "just",
-    line2After: "for you.",
-    headline: "The coffret. Crafted just for you.",
-    subheadline: "Hand-wrapped linen presentation boxes crafted for weddings, milestones, and private gifting.",
-    image: "/images/cat-gift.jpg",
-    cta1Text: "SHOP GIFT SETS",
-    cta1Href: "/shop?gender=GIFT_SET",
-    cta2Text: "DISCOVER ALL",
-    cta2Href: "/shop",
-  },
-  {
-    eyebrow: "DAWN HARVEST BOTANICALS",
-    line1: "Velvet rose.",
-    line2Before: "Worn",
-    line2Italic: "every",
-    line2After: "evening.",
-    headline: "Velvet rose. Worn every evening.",
-    subheadline: "Centifolia rose, Madurai jasmine, and Florentine orris suspended in cashmere musk.",
-    image: "/images/cat-her.jpg",
-    cta1Text: "SHOP FOR HER",
-    cta1Href: "/shop?gender=WOMEN",
-    cta2Text: "FLORAL COLLECTION",
-    cta2Href: "/collections/floral-collection",
-  },
-];
 
 const DISCOVERY_FOUR_CARDS = [
   {
@@ -215,7 +155,6 @@ export function HomeClient({
   storyHeadline,
   storyBody,
 }: HomeClientProps) {
-  const [heroIdx, setHeroIdx] = useState(0);
   const [bestSellerPage, setBestSellerPage] = useState(0);
   const [activeFamily, setActiveFamily] = useState("OUD");
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -223,17 +162,6 @@ export function HomeClient({
     type: "idle" | "loading" | "success" | "error";
     message?: string;
   }>({ type: "idle" });
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5500);
-    return () => clearInterval(timer);
-  }, []);
-
-  const currentHero = HERO_SLIDES[heroIdx];
-  const heroTitle = heroIdx === 0 ? heroHeadline : currentHero.headline;
-  const heroSubtitle = heroIdx === 0 ? heroSubheadline : currentHero.subheadline;
 
   // Paginate bestSellers 4 cards per slide (2 pages of 4 cards)
   const bestSellerSlides = [
@@ -277,112 +205,16 @@ export function HomeClient({
 
   return (
     <div className="text-charcoal">
-      {/* 1. FULL-BLEED 4-SLIDE HERO CAROUSEL */}
-      <section className="relative flex min-h-[540px] items-center overflow-hidden bg-luxe-gradient lg:min-h-[600px]">
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={heroIdx}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.45 }}
-            className="absolute inset-0 h-full w-full"
-          >
-            <Image
-              src={currentHero.image}
-              alt={heroTitle}
-              fill
-              priority
-              sizes="100vw"
-              className="h-full w-full object-cover object-center opacity-75"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(135deg, rgba(33,13,29,0.82) 0%, rgba(72,27,53,0.68) 45%, rgba(137,84,111,0.52) 78%, rgba(168,120,145,0.42) 100%)",
-              }}
-            />
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Left / Right Circular Arrow Controls */}
-        <button
-          type="button"
-          onClick={() => setHeroIdx((i) => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
-          aria-label="Previous hero slide"
-          className="absolute left-4 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-plum-deep shadow-lg transition-transform hover:scale-105 md:flex"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setHeroIdx((i) => (i + 1) % HERO_SLIDES.length)}
-          aria-label="Next hero slide"
-          className="absolute right-4 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-plum-deep shadow-lg transition-transform hover:scale-105 md:flex"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
-
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-16 sm:px-12 lg:px-16 lg:py-24">
-          <motion.div
-            key={`copy-${heroIdx}`}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="mx-auto flex w-full flex-col items-center text-center"
-          >
-            <p className="inline-flex items-center justify-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.42em] text-champagne sm:text-xs">
-              <Sparkles className="h-3.5 w-3.5" /> {currentHero.eyebrow}
-            </p>
-            <h1 className="mt-5 w-full font-serif-display text-4xl font-semibold leading-[1.06] tracking-[-0.015em] text-ivory sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
-              <span className="block">{currentHero.line1}</span>
-              <span className="block">
-                {currentHero.line2Before}{" "}
-                <em className="font-semibold italic text-champagne">
-                  {currentHero.line2Italic}
-                </em>{" "}
-                {currentHero.line2After}
-              </span>
-            </h1>
-            <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed tracking-[0.02em] text-ivory/90 sm:text-lg lg:text-xl">
-              {heroSubtitle}
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4 sm:gap-5">
-              <Link href={currentHero.cta1Href} className="btn-luxury-gold px-9 py-4">
-                {currentHero.cta1Text} <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-              <Link
-                href={currentHero.cta2Href}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-ivory/50 bg-plum-deep/40 px-9 py-4 text-xs font-medium uppercase tracking-[0.22em] text-ivory backdrop-blur-xs transition-all duration-300 hover:border-champagne hover:bg-ivory hover:text-plum-deep"
-              >
-                {currentHero.cta2Text}
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Bottom Pagination Dots */}
-        <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 gap-2">
-          {HERO_SLIDES.map((s, idx) => (
-            <button
-              key={s.headline}
-              type="button"
-              onClick={() => setHeroIdx(idx)}
-              aria-label={`Go to slide ${idx + 1}`}
-              className={`h-2 rounded-full transition-all ${
-                heroIdx === idx ? "w-7 bg-champagne" : "w-2 bg-ivory/45"
-              }`}
-            />
-          ))}
-        </div>
-      </section>
+      {/* 1. ETHEREAL 3-COLUMN FLOATING CAMPAIGN HERO */}
+      <EtherHero
+        products={[...bestSellers, ...allProductsForDiscovery]}
+        heroHeadline={heroHeadline}
+        heroSubheadline={heroSubheadline}
+      />
 
       {/* 2. "CRAFTED TO LAST FOREVER" — 4-CARD LARGE DISCOVERY GRID */}
       <section className="luxury-container py-16 lg:py-24">
-        <div className="mx-auto max-w-2xl rounded-2xl bg-ivory/88 px-6 py-4 text-center shadow-xs backdrop-blur-xs">
+        <div className="glass-atelier mx-auto max-w-2xl rounded-3xl px-7 py-5 text-center">
           <h2 className="font-serif-display text-3xl font-bold uppercase tracking-[0.08em] text-charcoal sm:text-5xl">
             CRAFTED TO LAST FOREVER
           </h2>
@@ -506,7 +338,7 @@ export function HomeClient({
 
       {/* 6. BRAND EDITORIAL STORY SPLIT */}
       <section className="luxury-container py-10 lg:py-16">
-        <div className="grid grid-cols-1 items-center gap-10 rounded-3xl border border-plum-royal/15 bg-white p-6 sm:p-10 lg:grid-cols-12 lg:p-14">
+        <div className="glass-atelier grid grid-cols-1 items-center gap-10 rounded-3xl p-6 sm:p-10 lg:grid-cols-12 lg:p-14">
           <div className="relative aspect-[4/4.6] overflow-hidden rounded-2xl bg-plum-deep lg:col-span-5">
             <Image
               src="/images/story-atelier.jpg"
@@ -752,7 +584,7 @@ export function HomeClient({
           {reviews.slice(0, 6).map((rev) => (
             <div
               key={rev.id}
-              className="flex flex-col justify-between rounded-2xl border border-plum-royal/15 bg-white p-6"
+              className="glass-atelier flex flex-col justify-between rounded-3xl p-6"
             >
               <div>
                 <div className="flex items-center gap-1">

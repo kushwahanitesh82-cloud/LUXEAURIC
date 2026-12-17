@@ -68,13 +68,13 @@ export function Header() {
         className={`border-b transition-all duration-300 ${
           scrolled
             ? "border-plum-royal/15 bg-ivory/95 shadow-sm backdrop-blur-md"
-            : "border-plum-royal/10 bg-ivory"
+            : "border-plum-royal/10 bg-ivory/85 backdrop-blur-md"
         }`}
         onMouseLeave={() => setMegaMenuOpen(false)}
       >
-        <div className="luxury-container flex h-20 items-center justify-between py-3 lg:h-22">
-          {/* LEFT: Mobile Menu Button + Desktop Shop & What's New */}
-          <div className="flex items-center gap-3 xl:gap-5">
+        <div className="luxury-container flex h-20 items-center justify-between gap-4 py-3">
+          {/* LEFT: Mobile Menu Button + Brand Logo */}
+          <div className="flex shrink-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -84,61 +84,60 @@ export function Header() {
               <Menu className="h-5 w-5" strokeWidth={1.6} />
             </button>
 
-            <nav className="hidden items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-charcoal lg:flex xl:gap-5">
-              <button
-                type="button"
-                onMouseEnter={() => setMegaMenuOpen(true)}
-                onClick={() => setMegaMenuOpen((prev) => !prev)}
-                className="flex items-center gap-1 uppercase transition-colors hover:text-plum-mauve"
-              >
-                <span>Shop</span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    megaMenuOpen ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-
-              <Link
-                href="/shop?sort=newest"
-                className="relative inline-flex shrink-0 whitespace-nowrap items-center rounded-full bg-champagne px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-plum-deep transition-transform hover:scale-105"
-              >
-                <span>What&apos;s New</span>
-                <span className="absolute -right-2 -top-2 rounded-full bg-plum-deep px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-champagne">
-                  NEW
-                </span>
-              </Link>
-
-              <Link href="/about" className="hidden transition-colors hover:text-plum-mauve xl:inline">
-                Story
-              </Link>
-            </nav>
-          </div>
-
-          {/* CENTER: Brand Logo */}
-          <div className="flex shrink-0 justify-center">
             <Link href="/" className="group inline-flex items-center">
               <LuxeauricLogo variant="dark" size="md" />
             </Link>
           </div>
 
-          {/* RIGHT: Promo Pills + Utility Icons */}
-          <div className="flex shrink-0 items-center justify-end gap-3.5 sm:gap-4">
-            <div className="hidden items-center gap-3 lg:flex">
-              <Link
-                href="/collections/oud-collection"
-                className="shrink-0 whitespace-nowrap rounded-full bg-luxe-gradient px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-champagne transition-transform hover:scale-105"
-              >
-                Oud Reserve
-              </Link>
-              <Link
-                href="/shop?gender=GIFT_SET"
-                className="hidden shrink-0 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.14em] text-charcoal transition-colors hover:text-plum-mauve xl:inline"
-              >
-                Gift Sets
-              </Link>
-            </div>
+          {/* CENTER: Clean Editorial Navigation Links */}
+          <nav className="hidden items-center gap-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-charcoal lg:flex xl:gap-8">
+            <Link
+              href="/shop?sort=newest"
+              className="shrink-0 whitespace-nowrap transition-colors hover:text-plum-mauve"
+            >
+              New In
+            </Link>
 
+            <button
+              type="button"
+              aria-expanded={megaMenuOpen}
+              onMouseEnter={() => setMegaMenuOpen(true)}
+              onClick={() => setMegaMenuOpen((prev) => !prev)}
+              className="flex shrink-0 items-center gap-1 uppercase whitespace-nowrap transition-colors hover:text-plum-mauve"
+            >
+              <span>Fragrances</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                  megaMenuOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            <Link
+              href="/shop?gender=GIFT_SET"
+              className="shrink-0 whitespace-nowrap transition-colors hover:text-plum-mauve"
+            >
+              Gift Sets
+            </Link>
+
+            <Link
+              href="/collections/oud-collection"
+              onMouseEnter={() => setMegaMenuOpen(true)}
+              className="shrink-0 whitespace-nowrap transition-colors hover:text-plum-mauve"
+            >
+              Collections
+            </Link>
+
+            <Link
+              href="/about"
+              className="shrink-0 whitespace-nowrap transition-colors hover:text-plum-mauve"
+            >
+              About
+            </Link>
+          </nav>
+
+          {/* RIGHT: Utility Icons + Contact Us Pill */}
+          <div className="flex shrink-0 items-center justify-end gap-3 sm:gap-4">
             <button
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}
@@ -179,6 +178,13 @@ export function Header() {
                 {cartCount}
               </span>
             </button>
+
+            <Link
+              href="/contact"
+              className="hidden shrink-0 whitespace-nowrap rounded-full border border-plum-royal/20 bg-white px-5 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-charcoal shadow-sm transition-all hover:border-plum-deep hover:bg-plum-deep hover:text-ivory xl:inline-flex"
+            >
+              Contact Us
+            </Link>
           </div>
         </div>
 

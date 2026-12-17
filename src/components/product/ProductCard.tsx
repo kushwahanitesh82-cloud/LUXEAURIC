@@ -58,8 +58,8 @@ export function ProductCard({
       transition={{ duration: 0.35, delay: Math.min(index * 0.03, 0.15) }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`group flex flex-col overflow-hidden border border-plum-royal/15 bg-white transition-all duration-300 hover:border-plum-royal/35 hover:shadow-[0_14px_34px_-12px_rgba(33,13,29,0.16)] ${
-        isArch ? "rounded-t-[999px] rounded-b-2xl" : "rounded-2xl"
+      className={`group flex flex-col overflow-hidden border border-ivory/80 bg-ivory/90 backdrop-blur-md transition-all duration-300 hover:border-plum-royal/35 hover:shadow-[0_18px_40px_-14px_rgba(33,13,29,0.2)] ${
+        isArch ? "rounded-t-[999px] rounded-b-3xl" : "rounded-3xl"
       }`}
     >
       {/* Image Frame */}
@@ -85,12 +85,12 @@ export function ProductCard({
           }`}
         >
           {product.isNewArrival && (
-            <span className="rounded-full bg-plum-deep px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-champagne shadow-xs">
+            <span className="rounded-full bg-plum-deep px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-champagne shadow-sm">
               NEW
             </span>
           )}
           {!product.isNewArrival && product.isBestSeller && (
-            <span className="rounded-full bg-champagne px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-plum-deep shadow-xs">
+            <span className="rounded-full bg-champagne px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-plum-deep shadow-sm">
               BEST SELLER
             </span>
           )}
@@ -109,7 +109,7 @@ export function ProductCard({
               toggleWishlist(product.id);
             }}
             aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
-            className={`flex h-8 w-8 items-center justify-center rounded-full bg-white/95 shadow-xs backdrop-blur-xs transition-all hover:scale-105 ${
+            className={`flex h-8 w-8 items-center justify-center rounded-full bg-white/95 shadow-sm backdrop-blur-sm transition-all hover:scale-105 ${
               wishlisted ? "text-plum-royal" : "text-charcoal"
             }`}
           >
@@ -127,7 +127,7 @@ export function ProductCard({
               openQuickView(product);
             }}
             aria-label={`Quick view ${product.name}`}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-charcoal shadow-xs backdrop-blur-xs transition-all hover:scale-105 hover:text-plum-royal"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-charcoal shadow-sm backdrop-blur-sm transition-all hover:scale-105 hover:text-plum-royal"
           >
             <Eye className="h-3.5 w-3.5" strokeWidth={1.7} />
           </button>
