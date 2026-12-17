@@ -139,10 +139,18 @@ export function EtherHero({
     <section
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative flex flex-col justify-center overflow-hidden border-b border-plum-royal/15 bg-[#EADCE3] lg:min-h-[calc(100vh-112px)] lg:max-h-[820px]"
+      className="relative flex flex-col justify-center overflow-hidden border-b border-plum-royal/15 bg-[#EADCE3] lg:h-[calc(100vh-117px)] lg:min-h-[640px] lg:max-h-[780px]"
     >
       {/* Live Seamless Ambient Clouds & Morning Sunbeams MP4 Video Backdrop */}
-      <div className="absolute inset-0">
+      <div className="pointer-events-none absolute inset-0 h-full w-full overflow-hidden">
+        <Image
+          src="/images/hero-ether-backdrop.jpg"
+          alt="Luxeauric Atelier ambient ethereal clouds"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
         <video
           src="/videos/hero-ether-ambient.mp4"
           poster="/images/hero-ether-backdrop.jpg"
@@ -150,7 +158,8 @@ export function EtherHero({
           muted
           loop
           playsInline
-          className="h-full w-full object-cover object-center"
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
           className="pointer-events-none absolute inset-0"
@@ -353,6 +362,24 @@ export function EtherHero({
                   </motion.div>
                 </AnimatePresence>
               </motion.div>
+
+              {/* Soft Swirling Ethereal Cloud Veil Embracing Flacon Base */}
+              <div className="pointer-events-none absolute -bottom-8 left-1/2 z-10 h-28 w-[340px] -translate-x-1/2 sm:h-32 sm:w-[410px]">
+                <motion.div
+                  aria-hidden="true"
+                  animate={{ x: [8, -10, 8], opacity: [0.85, 0.96, 0.85] }}
+                  transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+                  className="relative h-full w-full"
+                >
+                  <Image
+                    src="/images/hero-cloud-veil.png"
+                    alt=""
+                    fill
+                    sizes="410px"
+                    className="object-contain"
+                  />
+                </motion.div>
+              </div>
             </div>
           </div>
 
@@ -489,8 +516,8 @@ export function EtherHero({
                   </p>
                   <h3 className="font-serif-display text-xl italic text-[#F7F2E5]">
                     {filmTrack === 0
-                      ? "Chapter I — Maceration in Grasse & Kannauj"
-                      : "Chapter II — The Bottling & Wax-Seal Ritual"}
+                      ? "Chapter I — The Ethereal Signature Showcase"
+                      : "Chapter II — Maceration in Grasse & Kannauj"}
                   </h3>
                 </div>
                 <button
@@ -508,8 +535,8 @@ export function EtherHero({
                   key={filmTrack}
                   src={
                     filmTrack === 0
-                      ? "/videos/atelier-story-1.mp4"
-                      : "/videos/atelier-story-2.mp4"
+                      ? "/videos/atelier-hero-film.mp4"
+                      : "/videos/atelier-story-1.mp4"
                   }
                   controls
                   autoPlay
@@ -530,7 +557,7 @@ export function EtherHero({
                         : "border border-champagne/40 text-ivory hover:border-champagne"
                     }`}
                   >
-                    Film I · Grasse Botanicals
+                    Film I · Ethereal Showcase
                   </button>
                   <button
                     type="button"
@@ -541,7 +568,7 @@ export function EtherHero({
                         : "border border-champagne/40 text-ivory hover:border-champagne"
                     }`}
                   >
-                    Film II · Atelier Pour
+                    Film II · Atelier Maceration
                   </button>
                 </div>
 

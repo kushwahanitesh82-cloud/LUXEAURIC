@@ -1,13 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
   Star,
   Instagram,
   CheckCircle2,
@@ -19,7 +17,7 @@ import {
   Leaf,
 } from "lucide-react";
 import type { ProductDTO } from "@/types/store";
-import { ProductCard } from "@/components/product/ProductCard";
+import { AutoScrollProductTrack } from "@/components/product/AutoScrollProductTrack";
 import { EtherHero } from "@/components/home/EtherHero";
 import { FounderStorySlider } from "@/components/home/FounderStorySlider";
 import { ShoppableVideoBento } from "@/components/home/ShoppableVideoBento";
@@ -157,8 +155,6 @@ export function HomeClient({
   storyHeadline,
   storyBody,
 }: HomeClientProps) {
-  const [bestSellerPage, setBestSellerPage] = useState(0);
-  const [bestSellerPaused, setBestSellerPaused] = useState(false);
   const [activeFamily, setActiveFamily] = useState("OUD");
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState<{
@@ -166,28 +162,13 @@ export function HomeClient({
     message?: string;
   }>({ type: "idle" });
 
-  // Right-to-left auto-advance for Best Sellers showcase
-  useEffect(() => {
-    if (bestSellerPaused) return;
-    const timer = setInterval(() => {
-      setBestSellerPage((p) => (p === 0 ? 1 : 0));
-    }, 5500);
-    return () => clearInterval(timer);
-  }, [bestSellerPaused]);
-
   const marqueeProducts = (bestSellers.length > 0 ? bestSellers : allProductsForDiscovery).slice(0, 8);
-
-  // Paginate bestSellers 4 cards per slide (2 pages of 4 cards)
-  const bestSellerSlides = [
-    bestSellers.slice(0, 4),
-    bestSellers.slice(4, 8).length > 0 ? bestSellers.slice(4, 8) : bestSellers.slice(0, 4),
-  ];
 
   const activeNoteMeta =
     NOTE_FAMILIES.find((f) => f.key === activeFamily) || NOTE_FAMILIES[0];
   const discoveryMatches = allProductsForDiscovery
     .filter((p) => p.fragranceFamily === activeFamily)
-    .slice(0, 4);
+    .slice(0, 8);
 
   const handleNewsletter = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -317,12 +298,8 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* 3. BEST SELLERS CAROUSEL (Right-to-Left Auto-Slide Frosted Arch Cards) */}
-      <section
-        onMouseEnter={() => setBestSellerPaused(true)}
-        onMouseLeave={() => setBestSellerPaused(false)}
-        className="relative overflow-hidden border-y border-[#F7F2E5]/70 bg-[#F7F2E5]/40 py-14 backdrop-blur-md lg:py-20"
-      >
+      {/* 3. BEST SELLERS CONTINUOUS RIGHT-TO-LEFT AUTO-SCROLL CAROUSEL */}
+      <section className="relative overflow-hidden border-y border-[#F7F2E5]/70 bg-[#F7F2E5]/40 py-14 backdrop-blur-md lg:py-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-1/2 h-[680px] w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F7F2E5]/70"
@@ -345,56 +322,21 @@ export function HomeClient({
             </div>
 
             <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setBestSellerPage((p) => (p === 0 ? 1 : 0))}
-                aria-label="Previous best sellers"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F7F2E5]/85 bg-[#F7F2E5]/80 text-plum-deep shadow-sm backdrop-blur-md transition-colors hover:bg-plum-deep hover:text-ivory"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setBestSellerPage((p) => (p === 1 ? 0 : 1))}
-                aria-label="Next best sellers"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F7F2E5]/85 bg-[#F7F2E5]/80 text-plum-deep shadow-sm backdrop-blur-md transition-colors hover:bg-plum-deep hover:text-ivory"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
+              <span className="hidden rounded-full border border-[#F7F2E5]/80 bg-[#F7F2E5]/75 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-plum-royal backdrop-blur-md sm:inline-block">
+                Hover to Pause · Scroll
+              </span>
               <Link href="/shop?bestSeller=true" className="btn-luxury-outline py-2.5 px-6">
                 View All
               </Link>
             </div>
           </motion.div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={bestSellerPage}
-              initial={{ opacity: 0, x: 75 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -75 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
-            >
-              {bestSellerSlides[bestSellerPage].map((product, idx) => (
-                <ProductCard key={product.id} product={product} index={idx} variant="arch" />
-              ))}
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Carousel Pagination Dots */}
-          <div className="mt-7 flex items-center justify-center gap-2">
-            {[0, 1].map((dot) => (
-              <button
-                key={dot}
-                type="button"
-                onClick={() => setBestSellerPage(dot)}
-                aria-label={`Best sellers page ${dot + 1}`}
-                className={`h-2 rounded-full transition-all ${
-                  bestSellerPage === dot ? "w-8 bg-plum-deep" : "w-2.5 bg-plum-mauve/40"
-                }`}
-              />
-            ))}
+          <div className="mt-8">
+            <AutoScrollProductTrack
+              products={bestSellers}
+              variant="arch"
+              speed={0.8}
+            />
           </div>
         </div>
       </section>
@@ -663,13 +605,11 @@ export function HomeClient({
             </Link>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {discoveryMatches.map((product, idx) => (
-              <ProductCard key={product.id} product={product} index={idx} />
-            ))}
+          <div className="mt-7">
+            <AutoScrollProductTrack products={discoveryMatches} speed={0.7} />
           </div>
 
-          {/* New Arrivals Row */}
+          {/* New Arrivals Row (Right-to-Left Auto-Scroll) */}
           <div className="mt-16 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-plum-mauve">
@@ -687,10 +627,8 @@ export function HomeClient({
             </Link>
           </div>
 
-          <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {newArrivals.slice(0, 4).map((product, idx) => (
-              <ProductCard key={product.id} product={product} index={idx} />
-            ))}
+          <div className="mt-7">
+            <AutoScrollProductTrack products={newArrivals} speed={0.65} />
           </div>
         </div>
       </section>
