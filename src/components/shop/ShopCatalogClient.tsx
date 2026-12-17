@@ -165,7 +165,7 @@ export function ShopCatalogClient({
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Name, note, accord..."
-            className="w-full border border-charcoal/20 bg-white py-2.5 pl-9 pr-3 text-xs focus:border-charcoal focus:outline-none"
+            className="w-full rounded-full border border-plum-royal/20 bg-[#F7F2E5]/85 py-2.5 pl-9 pr-4 text-xs focus:border-plum-deep focus:outline-none"
           />
         </div>
       </div>
@@ -204,10 +204,10 @@ export function ShopCatalogClient({
               key={fam}
               type="button"
               onClick={() => setFamily(fam)}
-              className={`border px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] transition-colors ${
+              className={`rounded-full border px-3 py-1 text-[10px] uppercase tracking-[0.14em] transition-colors ${
                 family === fam
-                  ? "border-charcoal bg-charcoal text-ivory"
-                  : "border-charcoal/20 bg-white text-charcoal hover:border-charcoal"
+                  ? "border-plum-deep bg-luxe-gradient text-ivory"
+                  : "border-plum-royal/20 bg-[#F7F2E5]/75 text-charcoal hover:border-plum-deep"
               }`}
             >
               {fam === "ALL" ? "All" : fam}
@@ -256,10 +256,10 @@ export function ShopCatalogClient({
               key={s || "all"}
               type="button"
               onClick={() => setSize(s)}
-              className={`border py-1.5 text-[10px] uppercase tracking-[0.12em] ${
+              className={`rounded-full border py-1.5 text-[10px] uppercase tracking-[0.12em] ${
                 size === s
-                  ? "border-charcoal bg-charcoal text-ivory"
-                  : "border-charcoal/20 bg-white text-charcoal hover:border-charcoal"
+                  ? "border-plum-deep bg-luxe-gradient text-ivory"
+                  : "border-plum-royal/20 bg-[#F7F2E5]/75 text-charcoal hover:border-plum-deep"
               }`}
             >
               {s ? `${s}ml` : "All"}
@@ -276,7 +276,7 @@ export function ShopCatalogClient({
         <select
           value={occasion}
           onChange={(e) => setOccasion(e.target.value)}
-          className="w-full border border-charcoal/20 bg-white px-3 py-2 text-xs text-charcoal focus:border-charcoal focus:outline-none"
+          className="w-full rounded-full border border-plum-royal/20 bg-[#F7F2E5]/85 px-4 py-2 text-xs text-charcoal focus:border-plum-deep focus:outline-none"
         >
           {OCCASIONS.map((occ) => (
             <option key={occ.value} value={occ.value}>
@@ -289,7 +289,7 @@ export function ShopCatalogClient({
       <button
         type="button"
         onClick={clearAllFilters}
-        className="w-full border border-charcoal/25 py-2.5 text-[10px] uppercase tracking-[0.18em] text-charcoal hover:bg-charcoal hover:text-ivory transition-colors"
+        className="w-full rounded-full border border-plum-royal/30 py-2.5 text-[10px] uppercase tracking-[0.18em] text-charcoal transition-colors hover:bg-plum-deep hover:text-ivory"
       >
         Reset All Filters
       </button>
@@ -299,15 +299,19 @@ export function ShopCatalogClient({
   return (
     <div className="bg-transparent">
       {/* Page Banner */}
-      <div className="border-b border-charcoal/10 bg-ivory/75 py-14 text-center backdrop-blur-[1px]">
-        <div className="luxury-container">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-plum-mauve">
+      <div className="relative overflow-hidden border-b border-[#F7F2E5]/70 bg-[#F7F2E5]/45 py-14 text-center backdrop-blur-md">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F7F2E5]/75"
+        />
+        <div className="luxury-container relative z-10">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-plum-royal">
             Luxeauric Atelier Catalogue
           </p>
-          <h1 className="mt-2 font-serif-display text-3xl tracking-[0.03em] sm:text-5xl">
+          <h1 className="mt-2 font-serif-display text-3xl uppercase italic tracking-[0.04em] sm:text-5xl">
             {title}
           </h1>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-charcoal/70">
+          <p className="mx-auto mt-3 max-w-xl text-sm text-charcoal/75">
             {subtitle}
           </p>
         </div>
@@ -315,22 +319,22 @@ export function ShopCatalogClient({
 
       <div className="luxury-container py-12 lg:py-16">
         {/* Toolbar */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-charcoal/10 bg-ivory/90 px-5 py-3.5 shadow-xs backdrop-blur-xs">
+        <div className="glass-atelier mb-8 flex flex-wrap items-center justify-between gap-4 rounded-full px-6 py-3.5">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(true)}
-              className="inline-flex items-center gap-2 border border-charcoal/25 bg-white px-4 py-2 text-xs uppercase tracking-[0.16em] lg:hidden"
+              className="inline-flex items-center gap-2 rounded-full border border-plum-royal/25 bg-[#F7F2E5]/90 px-4 py-2 text-xs uppercase tracking-[0.16em] lg:hidden"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" /> Filters
             </button>
-            <p className="text-xs text-charcoal/65">
+            <p className="text-xs text-charcoal/70">
               Showing <strong>{products.length}</strong> of <strong>{total}</strong> fragrances
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            <label htmlFor="sort-select" className="text-[11px] uppercase tracking-[0.16em] text-charcoal/60">
+            <label htmlFor="sort-select" className="text-[11px] uppercase tracking-[0.16em] text-charcoal/65">
               Sort By:
             </label>
             <div className="relative">
@@ -338,7 +342,7 @@ export function ShopCatalogClient({
                 id="sort-select"
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="appearance-none border border-charcoal/20 bg-white py-2 pl-4 pr-9 text-xs uppercase tracking-[0.12em] text-charcoal focus:border-charcoal focus:outline-none"
+                className="appearance-none rounded-full border border-plum-royal/20 bg-[#F7F2E5]/90 py-2 pl-4 pr-9 text-xs uppercase tracking-[0.12em] text-charcoal focus:border-plum-deep focus:outline-none"
               >
                 <option value="popular">Popularity</option>
                 <option value="newest">Newest Arrivals</option>
@@ -346,7 +350,7 @@ export function ShopCatalogClient({
                 <option value="price-desc">Price: High to Low</option>
                 <option value="rating">Highest Rated</option>
               </select>
-              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-charcoal/60" />
+              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-charcoal/60" />
             </div>
           </div>
         </div>
@@ -354,7 +358,7 @@ export function ShopCatalogClient({
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Desktop Sidebar */}
           <aside className="hidden lg:col-span-3 lg:block">
-            <div className="sticky top-28 border border-charcoal/10 bg-white p-6">
+            <div className="glass-atelier sticky top-28 rounded-[28px] p-6">
               <FilterPanel />
             </div>
           </aside>
@@ -364,11 +368,11 @@ export function ShopCatalogClient({
             {loading && products.length === 0 ? (
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="aspect-[4/5] animate-pulse bg-beige/60" />
+                  <div key={i} className="aspect-[4/5] animate-pulse rounded-[28px] bg-[#F7F2E5]/60" />
                 ))}
               </div>
             ) : products.length === 0 ? (
-              <div className="border border-charcoal/10 bg-white px-6 py-16 text-center">
+              <div className="glass-atelier rounded-[28px] px-6 py-16 text-center">
                 <p className="font-serif-display text-2xl text-charcoal">
                   No fragrances match these criteria
                 </p>

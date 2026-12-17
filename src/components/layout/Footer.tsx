@@ -12,8 +12,17 @@ export function Footer() {
       {/* Bottom Announcement Marquee Bar (Transition Strip) */}
       <AnnouncementMarquee />
 
-      <div className="border-t border-champagne/20 bg-luxe-gradient">
-        <div className="luxury-container py-16 lg:py-20">
+      <div className="relative overflow-hidden border-t border-champagne/25 bg-luxe-gradient">
+        {/* Delicate Orbital Halo Accent Behind Footer */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-32 -top-40 h-[540px] w-[540px] rounded-full border border-[#F7F2E5]/15"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-48 right-10 h-[440px] w-[440px] rounded-full border border-champagne/15"
+        />
+        <div className="luxury-container relative z-10 py-16 lg:py-20">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
             {/* Brand Column */}
             <div className="lg:col-span-4">

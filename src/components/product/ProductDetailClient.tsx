@@ -151,7 +151,7 @@ export function ProductDetailClient({
   return (
     <div className="pb-24">
       {/* Breadcrumb */}
-      <div className="border-b border-charcoal/10 bg-white">
+      <div className="border-b border-[#F7F2E5]/70 bg-[#F7F2E5]/65 backdrop-blur-md">
         <nav
           aria-label="Breadcrumb"
           className="luxury-container flex items-center gap-2 py-3.5 text-[11px] uppercase tracking-[0.16em] text-charcoal/60"
@@ -181,10 +181,10 @@ export function ProductDetailClient({
                     key={i}
                     type="button"
                     onClick={() => setActiveImageIdx(i)}
-                    className={`relative aspect-[4/5] w-16 overflow-hidden border transition-all sm:w-full ${
+                    className={`relative aspect-[4/5] w-16 overflow-hidden rounded-2xl border transition-all sm:w-full ${
                       activeImageIdx === i
-                        ? "border-charcoal ring-1 ring-charcoal"
-                        : "border-charcoal/15 opacity-70 hover:opacity-100"
+                        ? "border-plum-deep ring-2 ring-champagne"
+                        : "border-[#F7F2E5]/70 opacity-75 hover:opacity-100"
                     }`}
                   >
                     <Image
@@ -200,7 +200,7 @@ export function ProductDetailClient({
 
               {/* Primary Zoomable Image */}
               <div
-                className="relative aspect-[4/5] flex-1 cursor-zoom-in overflow-hidden bg-beige"
+                className="relative aspect-[4/5] flex-1 cursor-zoom-in overflow-hidden rounded-[30px] border border-[#F7F2E5]/85 bg-[#F7F2E5]/55 shadow-[0_24px_56px_-18px_rgba(33,13,29,0.22)] backdrop-blur-md"
                 onMouseMove={(e) => {
                   const rect = e.currentTarget.getBoundingClientRect();
                   const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -230,7 +230,11 @@ export function ProductDetailClient({
 
           {/* RIGHT: Purchase Controls & Olfactory Dossier */}
           <div className="lg:col-span-6">
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="glass-atelier rounded-[32px] p-6 sm:p-8"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.22em] text-plum-mauve">
                 <span>
                   {product.fragranceFamily} · {product.concentration}
@@ -254,7 +258,7 @@ export function ProductDetailClient({
                     <Star
                       key={i}
                       className={`h-3.5 w-3.5 ${
-                        i < Math.round(product.rating) ? "fill-champagne text-plum-mauve" : "text-charcoal/20"
+                        i < Math.round(product.rating) ? "fill-plum-royal text-plum-royal" : "text-charcoal/20"
                       }`}
                     />
                   ))}
@@ -312,10 +316,10 @@ export function ProductDetailClient({
                         key={v.id}
                         type="button"
                         onClick={() => setSelectedSize(v.sizeMl)}
-                        className={`flex flex-col items-center border py-3 transition-all ${
+                        className={`flex flex-col items-center rounded-2xl border py-3 transition-all ${
                           active
-                            ? "border-charcoal bg-charcoal text-ivory"
-                            : "border-charcoal/20 bg-white text-charcoal hover:border-charcoal"
+                            ? "border-plum-deep bg-luxe-gradient text-ivory shadow-md"
+                            : "border-plum-royal/20 bg-[#F7F2E5]/80 text-charcoal hover:border-plum-deep"
                         }`}
                       >
                         <span className="text-xs font-semibold">{v.sizeMl}ml</span>

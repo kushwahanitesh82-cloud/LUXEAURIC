@@ -58,8 +58,8 @@ export function ProductCard({
       transition={{ duration: 0.35, delay: Math.min(index * 0.03, 0.15) }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`group flex flex-col overflow-hidden border border-ivory/80 bg-ivory/90 backdrop-blur-md transition-all duration-300 hover:border-plum-royal/35 hover:shadow-[0_18px_40px_-14px_rgba(33,13,29,0.2)] ${
-        isArch ? "rounded-t-[999px] rounded-b-3xl" : "rounded-3xl"
+      className={`group flex flex-col overflow-hidden border border-[#F7F2E5]/85 bg-[#F7F2E5]/70 backdrop-blur-md shadow-[0_18px_42px_-16px_rgba(33,13,29,0.16)] transition-all duration-300 hover:border-plum-royal/35 hover:bg-[#F7F2E5]/85 hover:shadow-[0_22px_50px_-14px_rgba(33,13,29,0.24)] ${
+        isArch ? "rounded-t-[999px] rounded-b-[28px]" : "rounded-[28px]"
       }`}
     >
       {/* Image Frame */}
@@ -152,7 +152,7 @@ export function ProductCard({
           </p>
 
           <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-            <span className="text-sm font-bold text-charcoal">
+            <span className="font-serif-display text-base font-semibold italic text-charcoal">
               {formatINR(product.salePrice)}
             </span>
             {product.price > product.salePrice && (
@@ -189,14 +189,14 @@ export function ProductCard({
           type="button"
           onClick={handleAdd}
           disabled={adding || product.stockQuantity <= 0}
-          className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-plum-deep bg-transparent py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-plum-deep transition-all duration-300 hover:bg-plum-deep hover:text-white disabled:opacity-45"
+          className="bg-luxe-gradient mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F7F2E5] shadow-sm transition-all duration-300 hover:scale-[1.015] hover:brightness-110 disabled:opacity-45"
         >
           <ShoppingBag className="h-3.5 w-3.5" />
           {product.stockQuantity <= 0
             ? "Sold Out"
             : adding
             ? "Adding..."
-            : "Add to Cart"}
+            : "Add to Bag"}
         </button>
       </div>
     </motion.article>

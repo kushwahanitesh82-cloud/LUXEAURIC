@@ -12,12 +12,16 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div>
-      <section className="border-b border-charcoal/10 bg-beige/40 py-20 text-center">
-        <div className="luxury-container max-w-3xl">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-champagne">
+      <section className="relative overflow-hidden border-b border-[#F7F2E5]/70 bg-[#F7F2E5]/45 py-20 text-center backdrop-blur-md">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F7F2E5]/75"
+        />
+        <div className="luxury-container relative z-10 max-w-3xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-plum-royal">
             Luxeauric Atelier · Est. Grasse &amp; Mumbai
           </p>
-          <h1 className="mt-3 font-serif-display text-4xl sm:text-5xl">
+          <h1 className="mt-3 font-serif-display text-4xl uppercase italic sm:text-5xl">
             MORE THAN A FRAGRANCE. AN IDENTITY.
           </h1>
           <p className="mt-5 text-base leading-relaxed text-charcoal/75">
@@ -26,38 +30,40 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="luxury-container grid grid-cols-1 items-center gap-12 py-20 lg:grid-cols-12">
-        <div className="relative aspect-[16/11] overflow-hidden bg-beige lg:col-span-6">
-          <Image
-            src="/images/story-atelier.jpg"
-            alt="Luxeauric Atelier Atelier"
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="space-y-5 lg:col-span-6 lg:pl-6">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-champagne">
-            The 90-Day Ritual
-          </p>
-          <h2 className="font-serif-display text-3xl">
-            Patience Is Our Rarest Raw Ingredient
-          </h2>
-          <p className="text-sm leading-relaxed text-charcoal/75">
-            Every Luxeauric Atelier composition is formulated at 20% to 35% Extrait concentration using wild-harvested Assam agarwood, Madurai jasmine sambac, Kashmiri saffron, and May-harvested Centifolia rose from Grasse.
-          </p>
-          <p className="text-sm leading-relaxed text-charcoal/75">
-            Rather than rushing to bottle, our oils rest in dark glass amphorae for ninety days so sharp edges soften into a seamless, velvety veil on skin. Zero synthetic dyes, zero parabens, 100% IFRA compliant.
-          </p>
-          <div className="pt-3">
-            <Link href="/shop" className="btn-luxury-primary">
-              Explore the Archive
-            </Link>
+      <section className="luxury-container py-16 lg:py-20">
+        <div className="glass-atelier grid grid-cols-1 items-center gap-12 rounded-[32px] p-6 sm:p-10 lg:grid-cols-12 lg:p-14">
+          <div className="relative aspect-[16/11] overflow-hidden rounded-[26px] border border-[#F7F2E5]/70 bg-beige shadow-lg lg:col-span-6">
+            <Image
+              src="/images/story-atelier.jpg"
+              alt="Luxeauric Atelier Atelier"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="space-y-5 lg:col-span-6 lg:pl-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-plum-royal">
+              The 90-Day Ritual
+            </p>
+            <h2 className="font-serif-display text-3xl italic">
+              Patience Is Our Rarest Raw Ingredient
+            </h2>
+            <p className="text-sm leading-relaxed text-charcoal/75">
+              Every Luxeauric Atelier composition is formulated at 20% to 35% Extrait concentration using wild-harvested Assam agarwood, Madurai jasmine sambac, Kashmiri saffron, and May-harvested Centifolia rose from Grasse.
+            </p>
+            <p className="text-sm leading-relaxed text-charcoal/75">
+              Rather than rushing to bottle, our oils rest in dark glass amphorae for ninety days so sharp edges soften into a seamless, velvety veil on skin. Zero synthetic dyes, zero parabens, 100% IFRA compliant.
+            </p>
+            <div className="pt-3">
+              <Link href="/shop" className="btn-luxury-primary">
+                Explore the Archive
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-charcoal py-20 text-ivory">
+      <section className="bg-luxe-gradient py-20 text-ivory">
         <div className="luxury-container grid grid-cols-1 gap-8 md:grid-cols-3">
           {[
             {
@@ -73,9 +79,9 @@ export default function AboutPage() {
               desc: "Heavy French glass bottles crowned with weighted brushed-brass caps and recyclable linen coffrets.",
             },
           ].map((item) => (
-            <div key={item.title} className="border border-ivory/15 p-8">
-              <h3 className="font-serif-display text-2xl text-champagne">{item.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-ivory/75">{item.desc}</p>
+            <div key={item.title} className="rounded-[26px] border border-[#F7F2E5]/25 bg-[#F7F2E5]/10 p-8 backdrop-blur-md">
+              <h3 className="font-serif-display text-2xl italic text-champagne">{item.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ivory/80">{item.desc}</p>
             </div>
           ))}
         </div>

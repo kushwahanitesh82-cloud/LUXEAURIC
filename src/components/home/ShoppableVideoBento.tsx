@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Play, ShoppingBag, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -107,6 +107,31 @@ export function ShoppableVideoBento({ products }: { products: ProductDTO[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const { addToCart } = useStore();
   const [activeReel, setActiveReel] = useState<ReelItem | null>(null);
+  const [paused, setPaused] = useState(false);
+
+  // Smooth continuous right-to-left auto-scroll for the bento video shelf
+  useEffect(() => {
+    let rafId = 0;
+    let accum = 0;
+    const step = () => {
+      const el = trackRef.current;
+      if (el && !paused && !activeReel) {
+        accum += 0.65;
+        if (accum >= 1) {
+          const px = Math.floor(accum);
+          accum -= px;
+          el.scrollLeft += px;
+          const half = el.scrollWidth / 2;
+          if (half > 0 && el.scrollLeft >= half) {
+            el.scrollLeft -= half;
+          }
+        }
+      }
+      rafId = requestAnimationFrame(step);
+    };
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [paused, activeReel]);
 
   // Build alternating bento columns: [1 Tall] -> [2 Stacked] -> [1 Tall] -> [2 Stacked]
   const columns: ({ type: "tall"; item: ReelItem } | { type: "pair"; top: ReelItem; bottom: ReelItem })[] = [];
@@ -141,10 +166,10 @@ export function ShoppableVideoBento({ products }: { products: ProductDTO[] }) {
     <button
       type="button"
       onClick={() => setActiveReel(item)}
-      className={`group relative overflow-hidden rounded-2xl bg-plum-deep text-left transition-transform duration-300 hover:scale-[1.02] ${
+      className={`group relative overflow-hidden rounded-[26px] bg-plum-deep text-left shadow-lg transition-transform duration-300 hover:scale-[1.02] ${
         tall
-          ? "h-[240px] w-[150px] border-2 border-plum-rose/70 sm:h-[364px] sm:w-[218px]"
-          : "h-[116px] w-[150px] border border-plum-royal/25 sm:h-[177px] sm:w-[218px]"
+          ? "h-[240px] w-[150px] border-2 border-[#F7F2E5]/85 sm:h-[364px] sm:w-[218px]"
+          : "h-[116px] w-[150px] border border-[#F7F2E5]/70 sm:h-[177px] sm:w-[218px]"
       }`}
     >
       <video
@@ -158,11 +183,11 @@ export function ShoppableVideoBento({ products }: { products: ProductDTO[] }) {
         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-plum-deep/85 via-transparent to-transparent" />
-      <div className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-plum-deep shadow-sm transition-transform group-hover:scale-110">
-        <Play className="ml-0.5 h-3 w-3 fill-plum-deep" />
+      <div className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F2E5]/95 text-plum-deep shadow-md transition-transform group-hover:scale-110">
+        <Play className="ml-0.5 h-3.5 w-3.5 fill-plum-deep" />
       </div>
       <div className="absolute inset-x-2.5 bottom-2.5">
-        <span className="inline-block rounded-full bg-plum-deep/80 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-champagne backdrop-blur-xs">
+        <span className="inline-block rounded-full border border-[#F7F2E5]/35 bg-plum-deep/70 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-champagne backdrop-blur-md">
           {item.caption}
         </span>
       </div>
@@ -172,11 +197,11 @@ export function ShoppableVideoBento({ products }: { products: ProductDTO[] }) {
   return (
     <section className="relative py-12 lg:py-16">
       <div className="luxury-container relative">
-        <div className="mx-auto mb-7 max-w-md rounded-2xl bg-ivory/88 px-6 py-4 text-center shadow-xs backdrop-blur-xs">
+        <div className="glass-atelier mx-auto mb-8 max-w-lg rounded-3xl px-7 py-5 text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-plum-royal">
             In Motion · Shop The Reel
           </p>
-          <h2 className="mt-1.5 font-serif-display text-3xl uppercase tracking-[0.04em] text-charcoal sm:text-4xl">
+          <h2 className="mt-1.5 font-serif-display text-3xl uppercase italic tracking-[0.04em] text-charcoal sm:text-4xl">
             Experience Every Spritz
           </h2>
         </div>
@@ -200,13 +225,15 @@ export function ShoppableVideoBento({ products }: { products: ProductDTO[] }) {
           <ChevronRight className="h-5 w-5" />
         </button>
 
-        {/* Horizontal Alternating Bento Track */}
+        {/* Horizontal Alternating Bento Track (Right-to-Left Auto-Scroll) */}
         <div
           ref={trackRef}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
           className="flex items-start gap-3 overflow-x-auto pb-2 scrollbar-none sm:gap-3.5"
           style={{ scrollbarWidth: "none" }}
         >
-          {columns.map((col, idx) =>
+          {[...columns, ...columns].map((col, idx) =>
             col.type === "tall" ? (
               <div key={idx} className="shrink-0">
                 <VideoTile item={col.item} tall />
