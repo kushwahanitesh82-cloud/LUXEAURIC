@@ -354,9 +354,14 @@ export function ShopCatalogClient({
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Desktop Sidebar */}
           <aside className="hidden lg:col-span-3 lg:block">
-            <div className="sticky top-32 rounded-3xl border border-[#210D1D]/15 bg-[#EFE6D4]/30 p-6">
+            <motion.div
+              initial={{ opacity: 0, x: -16 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.45 }}
+              className="sticky top-32 rounded-3xl border border-[#210D1D]/15 bg-[#EFE6D4]/30 p-6"
+            >
               <FilterPanel />
-            </div>
+            </motion.div>
           </aside>
 
           {/* Product Grid */}
@@ -368,7 +373,12 @@ export function ShopCatalogClient({
                 ))}
               </div>
             ) : products.length === 0 ? (
-              <div className="rounded-3xl border border-[#210D1D]/15 bg-[#EFE6D4]/30 px-6 py-16 text-center">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.35 }}
+                className="rounded-3xl border border-[#210D1D]/15 bg-[#EFE6D4]/30 px-6 py-16 text-center"
+              >
                 <p className="font-serif-display text-2xl text-charcoal">
                   No fragrances match these criteria
                 </p>
@@ -382,7 +392,7 @@ export function ShopCatalogClient({
                 >
                   Reset Filters
                 </button>
-              </div>
+              </motion.div>
             ) : (
               <>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
@@ -393,8 +403,10 @@ export function ShopCatalogClient({
 
                 {page < totalPages && (
                   <div className="mt-12 text-center">
-                    <button
+                    <motion.button
                       type="button"
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.96 }}
                       disabled={loading}
                       onClick={() => {
                         const next = page + 1;
@@ -404,7 +416,7 @@ export function ShopCatalogClient({
                       className="btn-luxury-outline"
                     >
                       {loading ? "Loading..." : `Load More Fragrances (${total - products.length} remaining)`}
-                    </button>
+                    </motion.button>
                   </div>
                 )}
               </>

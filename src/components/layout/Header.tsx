@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import {
   Search,
   User,
@@ -42,6 +42,12 @@ export function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const progressScaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 26,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -59,6 +65,11 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full">
+      {/* Continuous Atelier Scroll Progress Hairline */}
+      <motion.div
+        style={{ scaleX: progressScaleX }}
+        className="bg-luxe-gradient pointer-events-none fixed left-0 right-0 top-0 z-[70] h-[2.5px] origin-left"
+      />
       {/* Main Clean Ivory Navigation Matching Reference Video */}
       <div
         className={`border-b transition-all duration-300 ${
@@ -68,24 +79,31 @@ export function Header() {
         }`}
         onMouseLeave={() => setMegaMenuOpen(false)}
       >
-        <div className="luxury-container flex h-20 items-center justify-between gap-4 py-2">
+        <div className="luxury-container flex min-h-[92px] items-center justify-between gap-4 py-2.5">
           {/* LEFT: Mobile Menu Toggle + Editorial Nav Links */}
           <div className="flex flex-1 items-center gap-3">
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.92 }}
               onClick={() => setMobileMenuOpen(true)}
               className="flex items-center gap-1.5 text-[#210D1D] lg:hidden"
               aria-label="Open navigation menu"
             >
               <Menu className="h-5 w-5" strokeWidth={1.6} />
-            </button>
+            </motion.button>
 
-            <nav className="hidden items-center gap-5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#210D1D] lg:flex xl:gap-6">
+            <motion.nav
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="hidden items-center gap-5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#210D1D] lg:flex xl:gap-6"
+            >
               <Link
                 href="/about"
-                className="shrink-0 whitespace-nowrap transition-colors hover:text-[#89546F]"
+                className="group relative shrink-0 whitespace-nowrap py-1 transition-colors hover:text-[#89546F]"
               >
-                About
+                <span>About</span>
+                <span className="absolute bottom-0 left-0 h-[1px] w-0 bg-[#481B35] transition-all duration-300 group-hover:w-full" />
               </Link>
 
               <button
@@ -93,44 +111,57 @@ export function Header() {
                 aria-expanded={megaMenuOpen}
                 onMouseEnter={() => setMegaMenuOpen(true)}
                 onClick={() => setMegaMenuOpen((prev) => !prev)}
-                className="flex shrink-0 items-center gap-1 uppercase whitespace-nowrap transition-colors hover:text-[#89546F]"
+                className="group relative flex shrink-0 items-center gap-1 uppercase whitespace-nowrap py-1 transition-colors hover:text-[#89546F]"
               >
                 <span>Collections</span>
                 <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                  className={`h-3.5 w-3.5 transition-transform duration-300 ${
                     megaMenuOpen ? "rotate-180" : ""
                   }`}
                 />
+                <span className="absolute bottom-0 left-0 h-[1px] w-0 bg-[#481B35] transition-all duration-300 group-hover:w-full" />
               </button>
 
               <Link
                 href="/shop?bestSeller=true"
-                className="shrink-0 whitespace-nowrap transition-colors hover:text-[#89546F]"
+                className="group relative shrink-0 whitespace-nowrap py-1 transition-colors hover:text-[#89546F]"
               >
-                Best Sellers
+                <span>Best Sellers</span>
+                <span className="absolute bottom-0 left-0 h-[1px] w-0 bg-[#481B35] transition-all duration-300 group-hover:w-full" />
               </Link>
 
               <Link
                 href="/contact"
-                className="shrink-0 whitespace-nowrap transition-colors hover:text-[#89546F]"
+                className="group relative shrink-0 whitespace-nowrap py-1 transition-colors hover:text-[#89546F]"
               >
-                Contact
+                <span>Contact</span>
+                <span className="absolute bottom-0 left-0 h-[1px] w-0 bg-[#481B35] transition-all duration-300 group-hover:w-full" />
               </Link>
-            </nav>
+            </motion.nav>
           </div>
 
           {/* CENTER: Stacked Monogram Crest Logo */}
-          <div className="flex shrink-0 justify-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            className="flex shrink-0 justify-center"
+          >
             <Link href="/" className="group inline-flex items-center">
               <LuxeauricLogo variant="dark" size="sm" layout="stacked" />
             </Link>
-          </div>
+          </motion.div>
 
           {/* RIGHT: Pill Search Input + Utility Icons + Plum Pill Cart Button */}
           <div className="flex flex-1 items-center justify-end gap-2.5 sm:gap-3">
-            <form
+            <motion.form
+              initial={{ opacity: 0, x: 8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
               onSubmit={handleSearchSubmit}
-              className="hidden items-center gap-2 rounded-full border border-[#210D1D]/12 bg-white px-4 py-2 shadow-xs xl:flex"
+              className="hidden items-center gap-2 rounded-full border border-[#210D1D]/15 bg-white px-4 py-2 shadow-xs transition-all duration-300 focus-within:border-[#481B35] focus-within:shadow-md xl:flex"
             >
               <Search className="h-3.5 w-3.5 text-[#210D1D]/55" strokeWidth={1.6} />
               <input
@@ -138,50 +169,75 @@ export function Header() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search fragrance"
-                className="w-36 bg-transparent text-xs text-[#210D1D] placeholder:text-[#210D1D]/45 focus:outline-none"
+                className="w-36 bg-transparent text-xs text-[#210D1D] placeholder:text-[#210D1D]/45 transition-all duration-300 focus:w-44 focus:outline-none"
               />
-            </form>
+            </motion.form>
 
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.9 }}
               onClick={() => setSearchOpen((prev) => !prev)}
               className="text-[#210D1D] xl:hidden"
               aria-label="Search fragrances"
             >
               <Search className="h-4.5 w-4.5" strokeWidth={1.6} />
-            </button>
+            </motion.button>
 
-            <Link
-              href={user?.role === "ADMIN" ? "/admin" : "/account"}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#210D1D]/12 bg-white text-[#210D1D] transition-colors hover:border-[#210D1D]"
-              aria-label="Customer account"
-              title={user ? `${user.name} (${user.role})` : "Sign In / Register"}
-            >
-              <User className="h-4 w-4" strokeWidth={1.6} />
-            </Link>
+            <motion.div whileHover={{ scale: 1.07 }} whileTap={{ scale: 0.93 }}>
+              <Link
+                href={user?.role === "ADMIN" ? "/admin" : "/account"}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#210D1D]/15 bg-white text-[#210D1D] transition-colors hover:border-[#210D1D]"
+                aria-label="Customer account"
+                title={user ? `${user.name} (${user.role})` : "Sign In / Register"}
+              >
+                <User className="h-4 w-4" strokeWidth={1.6} />
+              </Link>
+            </motion.div>
 
-            <Link
-              href="/wishlist"
-              className="relative hidden h-9 w-9 items-center justify-center rounded-full border border-[#210D1D]/12 bg-white text-[#210D1D] transition-colors hover:border-[#210D1D] sm:inline-flex"
-              aria-label="Wishlist"
-            >
-              <Heart className="h-4 w-4" strokeWidth={1.6} />
-              {wishlistIds.length > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#EDE1C9] px-1 text-[9px] font-bold text-[#210D1D]">
-                  {wishlistIds.length}
-                </span>
-              )}
-            </Link>
+            <motion.div whileHover={{ scale: 1.07 }} whileTap={{ scale: 0.93 }} className="hidden sm:block">
+              <Link
+                href="/wishlist"
+                className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#210D1D]/15 bg-white text-[#210D1D] transition-colors hover:border-[#210D1D]"
+                aria-label="Wishlist"
+              >
+                <Heart className="h-4 w-4" strokeWidth={1.6} />
+                <AnimatePresence>
+                  {wishlistIds.length > 0 && (
+                    <motion.span
+                      key={wishlistIds.length}
+                      initial={{ scale: 0.4, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 0.4, opacity: 0 }}
+                      transition={{ type: "spring", stiffness: 450, damping: 20 }}
+                      className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#EDE1C9] px-1 text-[9px] font-bold text-[#210D1D]"
+                    >
+                      {wishlistIds.length}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </Link>
+            </motion.div>
 
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.95 }}
               onClick={() => setCartOpen(true)}
-              className="bg-luxe-gradient inline-flex shrink-0 items-center gap-1.5 rounded-full px-5 py-2.5 text-[11px] font-semibold tracking-[0.08em] text-[#F7F2E5] shadow-sm transition-transform hover:scale-[1.03]"
+              className="bg-luxe-gradient inline-flex shrink-0 items-center gap-1.5 rounded-full px-5 py-2.5 text-[11px] font-semibold tracking-[0.08em] text-[#F7F2E5] shadow-sm transition-shadow hover:shadow-md"
               aria-label="Open shopping bag"
             >
               <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.6} />
-              <span>Cart {cartCount}</span>
-            </button>
+              <span>Cart</span>
+              <motion.span
+                key={cartCount}
+                initial={{ scale: 1.35 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 420, damping: 18 }}
+                className="inline-block"
+              >
+                {cartCount}
+              </motion.span>
+            </motion.button>
           </div>
         </div>
 

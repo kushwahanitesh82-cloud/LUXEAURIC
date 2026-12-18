@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Star,
   Heart,
@@ -198,7 +198,7 @@ export function ProductDetailClient({
                 ))}
               </div>
 
-              {/* Primary Zoomable Image */}
+              {/* Primary Zoomable Image with Animated Gallery Crossfade */}
               <div
                 className="relative aspect-square flex-1 cursor-zoom-in overflow-hidden rounded-3xl border border-[#210D1D]/15 bg-[#EFE6D4]/50"
                 onMouseMove={(e) => {
@@ -209,19 +209,30 @@ export function ProductDetailClient({
                 }}
                 onMouseLeave={() => setZoomOrigin((prev) => ({ ...prev, active: false }))}
               >
-                <Image
-                  src={images[activeImageIdx]}
-                  alt={`${product.name} — ${product.subtitle || product.fragranceFamily}`}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="object-cover transition-transform duration-300"
-                  style={{
-                    transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
-                    transform: zoomOrigin.active ? "scale(1.65)" : "scale(1)",
-                  }}
-                />
-                <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-white/85 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-charcoal backdrop-blur-xs">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={images[activeImageIdx]}
+                    initial={{ opacity: 0, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="relative h-full w-full"
+                  >
+                    <Image
+                      src={images[activeImageIdx]}
+                      alt={`${product.name} — ${product.subtitle || product.fragranceFamily}`}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      className="object-cover transition-transform duration-300"
+                      style={{
+                        transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
+                        transform: zoomOrigin.active ? "scale(1.65)" : "scale(1)",
+                      }}
+                    />
+                  </motion.div>
+                </AnimatePresence>
+                <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-charcoal backdrop-blur-xs">
                   <ZoomIn className="h-3 w-3" /> Hover to Zoom
                 </span>
               </div>
@@ -312,25 +323,34 @@ export function ProductDetailClient({
                   {product.variants.map((v) => {
                     const active = v.sizeMl === selectedSize;
                     return (
-                      <button
+                      <motion.button
                         key={v.id}
                         type="button"
+                        whileHover={{ y: -2 }}
+                        whileTap={{ scale: 0.94 }}
                         onClick={() => setSelectedSize(v.sizeMl)}
-                        className={`flex flex-col items-center rounded-2xl border py-3 transition-all ${
+                        className={`relative flex flex-col items-center overflow-hidden rounded-2xl border py-3 transition-colors ${
                           active
-                            ? "border-[#210D1D] bg-[#210D1D] text-[#F7F2E5]"
+                            ? "border-[#210D1D] text-[#F7F2E5]"
                             : "border-[#210D1D]/20 bg-[#F7F2E5] text-[#210D1D] hover:border-[#210D1D]"
                         }`}
                       >
-                        <span className="text-xs font-semibold">{v.sizeMl}ml</span>
+                        {active && (
+                          <motion.span
+                            layoutId="pdpSizeHighlight"
+                            transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                            className="absolute inset-0 bg-[#210D1D]"
+                          />
+                        )}
+                        <span className="relative z-10 text-xs font-semibold">{v.sizeMl}ml</span>
                         <span
-                          className={`mt-0.5 text-[10px] ${
+                          className={`relative z-10 mt-0.5 text-[10px] ${
                             active ? "text-champagne" : "text-charcoal/55"
                           }`}
                         >
                           {formatINR(v.salePrice)}
                         </span>
-                      </button>
+                      </motion.button>
                     );
                   })}
                 </div>

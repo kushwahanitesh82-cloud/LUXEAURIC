@@ -1,9 +1,15 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import {
   ArrowRight,
   ChevronLeft,
@@ -119,11 +125,67 @@ const NOTE_FAMILIES = [
 
 function EyebrowDivider({ label }: { label: string }) {
   return (
-    <div className="inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#89546F]">
-      <span className="h-px w-6 bg-[#210D1D]/20" />
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.45 }}
+      className="inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#89546F]"
+    >
+      <motion.span
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.1 }}
+        className="h-px w-6 origin-right bg-[#210D1D]/20"
+      />
       <span>{label}</span>
-      <span className="h-px w-6 bg-[#210D1D]/20" />
-    </div>
+      <motion.span
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.1 }}
+        className="h-px w-6 origin-left bg-[#210D1D]/20"
+      />
+    </motion.div>
+  );
+}
+
+function AnimatedCounter({
+  target,
+  suffix = "",
+}: {
+  target: number;
+  suffix?: string;
+}) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.3 });
+  const [val, setVal] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    const duration = 1250;
+    const start = performance.now();
+    let raf = 0;
+
+    const frame = (now: number) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setVal(Math.round(target * eased));
+      if (progress < 1) {
+        raf = requestAnimationFrame(frame);
+      }
+    };
+
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, target]);
+
+  return (
+    <p ref={ref} className="font-serif-display text-4xl italic text-[#210D1D] sm:text-5xl">
+      {val}
+      {suffix}
+    </p>
   );
 }
 
@@ -136,6 +198,14 @@ export function HomeClient({
   heroSubheadline,
   storyBody,
 }: HomeClientProps) {
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroMosaicY = useTransform(heroProgress, [0, 1], [0, 48]);
+  const heroHeadlineY = useTransform(heroProgress, [0, 1], [0, 22]);
+
   const [spotlightIdx, setSpotlightIdx] = useState(0);
   const [reviewIdx, setReviewIdx] = useState(0);
   const [activeFamily, setActiveFamily] = useState("OUD");
@@ -225,12 +295,12 @@ export function HomeClient({
       </svg>
 
       {/* 1. HERO SECTION ("MADE TO STICK IN YOUR MEMORY!" + Stepped-Cross Architectural Reveal) */}
-      <section className="relative overflow-hidden bg-[#F7F2E5]">
+      <section ref={heroRef} className="relative overflow-hidden bg-[#F7F2E5]">
         {/* Ambient Top-Right Magnolia Blossom Flourish */}
         <motion.div
           aria-hidden="true"
-          animate={{ rotate: [0, 2, 0], scale: [1, 1.03, 1] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ rotate: [0, 3, -1, 0], scale: [1, 1.04, 1], y: [0, 8, 0] }}
+          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
           className="pointer-events-none absolute -right-14 -top-10 h-60 w-60 overflow-hidden rounded-full opacity-35 blur-[1px] sm:h-80 sm:w-80"
         >
           <Image
@@ -243,52 +313,105 @@ export function HomeClient({
         </motion.div>
 
         <div className="luxury-container relative z-10 grid grid-cols-1 items-center gap-10 py-10 lg:min-h-[calc(100vh-140px)] lg:grid-cols-12 lg:py-12">
-          {/* Left Monumental Typography Stack */}
+          {/* Left Monumental Typography Stack with Staggered Line Reveal */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65 }}
+            style={{ y: heroHeadlineY }}
             className="text-center lg:col-span-6 lg:text-left"
           >
             <EyebrowDivider label="Luxury Fragrance House" />
 
             <h1 className="mt-5 font-serif-display text-5xl font-medium uppercase leading-[0.95] tracking-[-0.02em] text-[#210D1D] sm:text-6xl lg:text-[4.4rem]">
-              <span className="block">MADE TO</span>
-              <span className="block">STICK IN YOUR</span>
-              <span className="block italic text-[#481B35]">MEMORY!</span>
+              {[
+                { text: "MADE TO", italic: false, delay: 0.08 },
+                { text: "STICK IN YOUR", italic: false, delay: 0.18 },
+                { text: "MEMORY!", italic: true, delay: 0.28 },
+              ].map((line) => (
+                <span key={line.text} className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: "105%", opacity: 0 }}
+                    animate={{ y: "0%", opacity: 1 }}
+                    transition={{
+                      duration: 0.7,
+                      delay: line.delay,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className={`block ${line.italic ? "italic text-[#481B35]" : ""}`}
+                  >
+                    {line.text}
+                  </motion.span>
+                </span>
+              ))}
             </h1>
 
-            <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-[#210D1D]/70 lg:mx-0">
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.38 }}
+              className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-[#210D1D]/70 lg:mx-0"
+            >
               {heroSubheadline ||
                 "Discover refined Extraits de Parfum crafted for unforgettable moments. Each scent blends noble oud, dawn florals, and timeless luxury."}
-            </p>
+            </motion.p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-5 lg:justify-start">
-              <Link href="/shop" className="btn-luxury-primary">
-                Shop Now
-              </Link>
-              <Link
-                href="/collections/oud-collection"
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#481B35] transition-colors hover:text-[#210D1D]"
-              >
-                Explore Collections <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.48 }}
+              className="mt-8 flex flex-wrap items-center justify-center gap-5 lg:justify-start"
+            >
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}>
+                <Link href="/shop" className="btn-luxury-primary">
+                  Shop Now
+                </Link>
+              </motion.div>
+              <motion.div whileHover={{ x: 3 }}>
+                <Link
+                  href="/collections/oud-collection"
+                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#481B35] transition-colors hover:text-[#210D1D]"
+                >
+                  Explore Collections <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </motion.div>
+            </motion.div>
           </motion.div>
 
-          {/* Right Stepped-Cross Architectural Silhouette Mask + Floating Accents */}
-          <div className="relative flex items-center justify-center lg:col-span-6">
+          {/* Right Stepped-Cross Architectural Silhouette Mask + Orbital Accents */}
+          <motion.div
+            style={{ y: heroMosaicY }}
+            className="relative flex items-center justify-center lg:col-span-6"
+          >
             <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
+              initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ scale: 1.015 }}
               className="relative h-[380px] w-[320px] sm:h-[460px] sm:w-[400px] lg:h-[500px] lg:w-[430px]"
             >
-              {/* Soft Champagne Halo Behind Stepped Window */}
-              <div
+              {/* Soft Breathing Champagne Halo Behind Stepped Window */}
+              <motion.div
                 aria-hidden="true"
-                className="absolute inset-4 rounded-full bg-[#EDE1C9]/65 blur-2xl"
+                animate={{ scale: [0.96, 1.06, 0.96], opacity: [0.55, 0.85, 0.55] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute inset-4 rounded-full bg-[#EDE1C9]/70 blur-2xl"
               />
+
+              {/* Subtle Floating Sparkle Orbital Motes */}
+              <motion.span
+                aria-hidden="true"
+                animate={{ y: [-6, 8, -6], opacity: [0.5, 1, 0.5] }}
+                transition={{ duration: 4.6, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -left-3 top-14 z-20 text-[#89546F]"
+              >
+                <Sparkles className="h-4 w-4" />
+              </motion.span>
+              <motion.span
+                aria-hidden="true"
+                animate={{ y: [6, -8, 6], opacity: [0.45, 0.95, 0.45] }}
+                transition={{ duration: 5.4, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
+                className="absolute -right-2 bottom-16 z-20 text-[#481B35]"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+              </motion.span>
 
               {/* Masked Hero Flacon Image */}
               <div
@@ -296,8 +419,8 @@ export function HomeClient({
                 style={{ clipPath: "url(#luxe-stepped-cross)" }}
               >
                 <motion.div
-                  animate={{ scale: [1, 1.05, 1] }}
-                  transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+                  animate={{ scale: [1, 1.06, 1], y: [0, -6, 0] }}
+                  transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
                   className="relative h-full w-full"
                 >
                   <Image
@@ -311,7 +434,7 @@ export function HomeClient({
                 </motion.div>
               </div>
             </motion.div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Continuous Right-to-Left Botanical Word Marquee */}
@@ -399,28 +522,24 @@ export function HomeClient({
           <div className="mx-auto mt-14 grid max-w-4xl grid-cols-1 items-center gap-10 md:grid-cols-12">
             <div className="grid grid-cols-2 gap-8 md:col-span-4 md:grid-cols-1 md:gap-12">
               <motion.div
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5 }}
               >
-                <p className="font-serif-display text-4xl italic text-[#210D1D] sm:text-5xl">
-                  50+
-                </p>
+                <AnimatedCounter target={50} suffix="+" />
                 <p className="mt-1 text-xs uppercase tracking-[0.18em] text-[#89546F]">
                   Unique Scents
                 </p>
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: 0.1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, delay: 0.12 }}
               >
-                <p className="font-serif-display text-4xl italic text-[#210D1D] sm:text-5xl">
-                  98%
-                </p>
+                <AnimatedCounter target={98} suffix="%" />
                 <p className="mt-1 text-xs uppercase tracking-[0.18em] text-[#89546F]">
                   Satisfaction Rate
                 </p>
@@ -429,18 +548,22 @@ export function HomeClient({
 
             {/* Central Glowing Bottle Silhouette Backdrop + Cutout Flacon */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.92 }}
+              initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="relative mx-auto flex h-[340px] w-[260px] items-center justify-center md:col-span-4"
             >
-              <div
+              <motion.div
                 aria-hidden="true"
+                animate={{ scale: [0.98, 1.04, 0.98] }}
+                transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
                 className="absolute inset-0 bg-[#EFE6D4]"
                 style={{ clipPath: "url(#luxe-bottle-silhouette)" }}
               />
-              <div
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
                 className="relative h-[300px] w-[220px] overflow-hidden shadow-xl"
                 style={{ clipPath: "url(#luxe-bottle-silhouette)" }}
               >
@@ -451,33 +574,29 @@ export function HomeClient({
                   sizes="220px"
                   className="object-cover"
                 />
-              </div>
+              </motion.div>
             </motion.div>
 
             <div className="grid grid-cols-2 gap-8 md:col-span-4 md:grid-cols-1 md:gap-12">
               <motion.div
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5 }}
               >
-                <p className="font-serif-display text-4xl italic text-[#210D1D] sm:text-5xl">
-                  25k+
-                </p>
+                <AnimatedCounter target={25} suffix="k+" />
                 <p className="mt-1 text-xs uppercase tracking-[0.18em] text-[#89546F]">
                   Happy Collectors
                 </p>
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: 0.1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, delay: 0.12 }}
               >
-                <p className="font-serif-display text-4xl italic text-[#210D1D] sm:text-5xl">
-                  12
-                </p>
+                <AnimatedCounter target={12} />
                 <p className="mt-1 text-xs uppercase tracking-[0.18em] text-[#89546F]">
                   Luxury Collections
                 </p>
@@ -492,7 +611,12 @@ export function HomeClient({
         <div className="luxury-container grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
           {/* Left Column: Heading + Bottom-Left Staggered Card */}
           <div className="space-y-12 lg:col-span-5">
-            <div>
+            <motion.div
+              initial={{ opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6 }}
+            >
               <EyebrowDivider label="Our Collections" />
               <h2 className="mt-4 font-serif-display text-4xl font-normal leading-tight text-[#210D1D] sm:text-5xl">
                 Discover timeless
@@ -502,18 +626,19 @@ export function HomeClient({
               <p className="mt-4 max-w-md text-sm leading-relaxed text-[#210D1D]/70">
                 Explore creations composed for every mood, season, and memory — whether radiant florals, smoked oud woods, or luminous musks.
               </p>
-            </div>
+            </motion.div>
 
             {curatedCollections[1] && (
               <motion.div
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.1 }}
+                whileHover={{ y: -6 }}
                 transition={{ duration: 0.55 }}
               >
                 <Link
                   href={`/collections/${curatedCollections[1].slug}`}
-                  className="group block overflow-hidden rounded-3xl border border-[#210D1D]/12 bg-white p-3.5 shadow-sm transition-shadow hover:shadow-xl"
+                  className="group block overflow-hidden rounded-3xl border border-[#210D1D]/15 bg-white p-3.5 shadow-sm transition-shadow hover:shadow-xl"
                 >
                   <div className="relative aspect-[4/3.6] overflow-hidden rounded-2xl bg-[#EFE6D4]">
                     <Image
@@ -531,7 +656,7 @@ export function HomeClient({
                     <p className="mt-1 line-clamp-2 text-xs text-[#210D1D]/65">
                       {curatedCollections[1].description || curatedCollections[1].subtitle}
                     </p>
-                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#481B35]">
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#481B35] transition-transform duration-300 group-hover:translate-x-1">
                       Shop Collection <ArrowRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
@@ -544,14 +669,15 @@ export function HomeClient({
           <div className="space-y-8 lg:col-span-7 lg:pl-8">
             {curatedCollections[0] && (
               <motion.div
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.1 }}
+                whileHover={{ y: -6 }}
                 transition={{ duration: 0.55 }}
               >
                 <Link
                   href={`/collections/${curatedCollections[0].slug}`}
-                  className="group block overflow-hidden rounded-3xl border border-[#210D1D]/12 bg-white p-4 shadow-sm transition-shadow hover:shadow-xl"
+                  className="group block overflow-hidden rounded-3xl border border-[#210D1D]/15 bg-white p-4 shadow-sm transition-shadow hover:shadow-xl"
                 >
                   <div className="relative aspect-[4/3.5] overflow-hidden rounded-2xl bg-[#210D1D]">
                     <Image
@@ -571,7 +697,7 @@ export function HomeClient({
                         {curatedCollections[0].description || curatedCollections[0].subtitle}
                       </p>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[#481B35]">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[#481B35] transition-transform duration-300 group-hover:translate-x-1">
                       Shop Collection <ArrowRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
@@ -581,15 +707,16 @@ export function HomeClient({
 
             {curatedCollections[2] && (
               <motion.div
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.1 }}
+                whileHover={{ y: -5 }}
                 transition={{ duration: 0.55, delay: 0.1 }}
                 className="lg:ml-auto lg:w-4/5"
               >
                 <Link
                   href={`/collections/${curatedCollections[2].slug}`}
-                  className="group flex flex-col overflow-hidden rounded-3xl border border-[#210D1D]/12 bg-white p-3.5 shadow-sm transition-shadow hover:shadow-xl sm:flex-row sm:items-center sm:gap-5"
+                  className="group flex flex-col overflow-hidden rounded-3xl border border-[#210D1D]/15 bg-white p-3.5 shadow-sm transition-shadow hover:shadow-xl sm:flex-row sm:items-center sm:gap-5"
                 >
                   <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-2xl bg-[#EFE6D4] sm:w-48">
                     <Image
@@ -607,7 +734,7 @@ export function HomeClient({
                     <p className="mt-1 line-clamp-2 text-xs text-[#210D1D]/65">
                       {curatedCollections[2].description || curatedCollections[2].subtitle}
                     </p>
-                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#481B35]">
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#481B35] transition-transform duration-300 group-hover:translate-x-1">
                       Shop Collection <ArrowRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
@@ -620,7 +747,13 @@ export function HomeClient({
 
       {/* 4. SIGNATURE SCENTS 3-COLUMN SHOWCASE ("Elegant fragrances with timeless essence") */}
       <section className="luxury-container py-20 lg:py-24">
-        <div className="text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55 }}
+          className="text-center"
+        >
           <EyebrowDivider label="Signature Scents" />
           <h2 className="mt-4 font-serif-display text-3xl font-normal leading-tight text-[#210D1D] sm:text-5xl">
             Elegant fragrances with
@@ -630,7 +763,7 @@ export function HomeClient({
           <p className="mx-auto mt-3 max-w-xl text-sm text-[#210D1D]/70">
             Our signature Extraits are crafted to stay with you beautifully, leaving a luminous trail of poise, warmth, and quiet luxury.
           </p>
-        </div>
+        </motion.div>
 
         <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3">
           {signatureThree.map((product, idx) => (
@@ -638,17 +771,30 @@ export function HomeClient({
           ))}
         </div>
 
-        <div className="mt-10 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.96 }}
+          className="mt-10 text-center"
+        >
           <Link href="/shop" className="btn-luxury-primary">
             View All Creations <ArrowRight className="h-3.5 w-3.5" />
           </Link>
-        </div>
+        </motion.div>
       </section>
 
       {/* 5. BESTSELLING FRAGRANCES + MOSAIC BOTTLE SILHOUETTE SPOTLIGHT */}
       <section className="border-y border-[#210D1D]/10 bg-[#EFE6D4]/30 py-20 lg:py-24">
         <div className="luxury-container">
-          <div className="text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55 }}
+            className="text-center"
+          >
             <EyebrowDivider label="Signature Scents" />
             <h2 className="mt-4 font-serif-display text-3xl font-normal leading-tight text-[#210D1D] sm:text-5xl">
               Bestselling fragrances,
@@ -658,11 +804,17 @@ export function HomeClient({
             <p className="mx-auto mt-3 max-w-xl text-sm text-[#210D1D]/70">
               Loved by our collectors for their depth, projection, and 90-day aged character — these are the creations people return to again and again.
             </p>
-          </div>
+          </motion.div>
 
           <div className="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             {/* Left Continuous Right-to-Left Auto-Scrolling Arched Best Sellers */}
-            <div className="lg:col-span-7">
+            <motion.div
+              initial={{ opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-7"
+            >
               <AutoScrollProductTrack
                 products={bestSellers}
                 variant="arch"
@@ -670,17 +822,25 @@ export function HomeClient({
                 cardWidthClass="w-[260px] sm:w-[276px]"
               />
               <div className="mt-7 flex items-center justify-between gap-4">
-                <Link href="/shop?bestSeller=true" className="btn-luxury-primary">
-                  Shop Now <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}>
+                  <Link href="/shop?bestSeller=true" className="btn-luxury-primary">
+                    Shop Now <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </motion.div>
                 <span className="text-[11px] uppercase tracking-[0.18em] text-[#89546F]">
                   Auto-scrolling · Hover to pause
                 </span>
               </div>
-            </div>
+            </motion.div>
 
             {/* Right Mosaic Tile Card + Centered Bottle Silhouette Spotlight */}
-            <div className="lg:col-span-5">
+            <motion.div
+              initial={{ opacity: 0, x: 24, scale: 0.96 }}
+              whileInView={{ opacity: 1, x: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.65 }}
+              className="lg:col-span-5"
+            >
               <div className="relative aspect-square overflow-hidden rounded-3xl border border-[#210D1D]/15 bg-[#EAE1D3] shadow-xl">
                 <Image
                   src="/images/mosaic-bottles-bg.jpg"
@@ -692,8 +852,10 @@ export function HomeClient({
 
                 {/* Pale Champagne Bottle Glow Frame */}
                 <div className="absolute inset-0 flex items-center justify-center p-8">
-                  <div
+                  <motion.div
                     aria-hidden="true"
+                    animate={{ scale: [0.98, 1.05, 0.98], opacity: [0.72, 0.92, 0.72] }}
+                    transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
                     className="absolute h-[76%] w-[58%] bg-[#EDE1C9]/80 shadow-lg"
                     style={{ clipPath: "url(#luxe-bottle-silhouette)" }}
                   />
@@ -704,10 +866,10 @@ export function HomeClient({
                     <AnimatePresence mode="wait">
                       <motion.div
                         key={spotlightIdx}
-                        initial={{ opacity: 0, x: 40 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -40 }}
-                        transition={{ duration: 0.45 }}
+                        initial={{ opacity: 0, x: 42, scale: 1.05 }}
+                        animate={{ opacity: 1, x: 0, scale: 1 }}
+                        exit={{ opacity: 0, x: -42, scale: 0.96 }}
+                        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                         className="relative h-full w-full"
                       >
                         <Image
@@ -722,64 +884,84 @@ export function HomeClient({
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* 6. TESTIMONIALS CENTERPIECE ("Honest words, meaningful impressions") */}
       <section className="luxury-container py-20 lg:py-24">
-        <div className="text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55 }}
+          className="text-center"
+        >
           <EyebrowDivider label="Testimonials" />
           <h2 className="mt-4 font-serif-display text-3xl font-normal leading-tight text-[#210D1D] sm:text-5xl">
             Honest words,
             <br />
             <em className="italic text-[#481B35]">meaningful impressions</em>
           </h2>
-        </div>
+        </motion.div>
 
         <div className="mt-14 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           {/* Left Testimonial Card */}
-          <div className="rounded-3xl border border-[#210D1D]/12 bg-white p-7 shadow-sm lg:col-span-4">
-            <div className="flex items-center justify-between">
-              <span className="font-serif-display text-4xl leading-none text-[#210D1D]">
-                &ldquo;
-              </span>
-              <div className="flex items-center gap-0.5">
-                {Array.from({ length: leftReview.rating }).map((_, i) => (
-                  <Star key={i} className="h-3.5 w-3.5 fill-[#89546F] text-[#89546F]" />
-                ))}
-              </div>
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-[#210D1D]/75">
-              {leftReview.comment}
-            </p>
-            <div className="mt-6 flex items-center justify-between border-t border-[#210D1D]/10 pt-4">
-              <div className="flex items-center gap-3">
-                <div className="bg-luxe-gradient flex h-9 w-9 items-center justify-center rounded-full font-serif-display text-xs text-[#F7F2E5]">
-                  {leftReview.customerName.slice(0, 2).toUpperCase()}
-                </div>
-                <div>
-                  <p className="text-xs font-semibold text-[#210D1D]">
-                    {leftReview.customerName}
-                  </p>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#89546F]">
-                    Verified Collector
-                  </p>
-                </div>
-              </div>
-              <Link
-                href={`/product/${leftReview.product.slug}`}
-                className="text-[11px] font-medium text-[#481B35] underline underline-offset-4"
+          <div className="lg:col-span-4">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`left-${leftReview.id}-${reviewIdx}`}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 20 }}
+                transition={{ duration: 0.35 }}
+                whileHover={{ y: -4 }}
+                className="rounded-3xl border border-[#210D1D]/15 bg-white p-7 shadow-sm transition-shadow hover:shadow-lg"
               >
-                {leftReview.product.name}
-              </Link>
-            </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-serif-display text-4xl leading-none text-[#210D1D]">
+                    &ldquo;
+                  </span>
+                  <div className="flex items-center gap-0.5">
+                    {Array.from({ length: leftReview.rating }).map((_, i) => (
+                      <Star key={i} className="h-3.5 w-3.5 fill-[#89546F] text-[#89546F]" />
+                    ))}
+                  </div>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-[#210D1D]/75">
+                  {leftReview.comment}
+                </p>
+                <div className="mt-6 flex items-center justify-between border-t border-[#210D1D]/10 pt-4">
+                  <div className="flex items-center gap-3">
+                    <div className="bg-luxe-gradient flex h-9 w-9 items-center justify-center rounded-full font-serif-display text-xs text-[#F7F2E5]">
+                      {leftReview.customerName.slice(0, 2).toUpperCase()}
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold text-[#210D1D]">
+                        {leftReview.customerName}
+                      </p>
+                      <p className="text-[10px] uppercase tracking-[0.14em] text-[#89546F]">
+                        Verified Collector
+                      </p>
+                    </div>
+                  </div>
+                  <Link
+                    href={`/product/${leftReview.product.slug}`}
+                    className="text-[11px] font-medium text-[#481B35] underline underline-offset-4"
+                  >
+                    {leftReview.product.name}
+                  </Link>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           {/* Center Bottle Silhouette Visual + Prev/Next Buttons */}
           <div className="flex flex-col items-center lg:col-span-4">
-            <div
+            <motion.div
+              animate={{ y: [0, -7, 0] }}
+              transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
               className="relative h-[340px] w-[240px] overflow-hidden shadow-2xl"
               style={{ clipPath: "url(#luxe-bottle-silhouette)" }}
             >
@@ -790,66 +972,82 @@ export function HomeClient({
                 sizes="260px"
                 className="object-cover"
               />
-            </div>
+            </motion.div>
 
             <div className="mt-6 flex items-center gap-3">
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
                 onClick={() =>
                   setReviewIdx((i) => (i - 1 + safeReviews.length) % safeReviews.length)
                 }
                 aria-label="Previous testimonial"
-                className="bg-luxe-gradient flex h-10 w-10 items-center justify-center rounded-full text-[#F7F2E5] shadow-md transition-transform hover:scale-105"
+                className="bg-luxe-gradient flex h-10 w-10 items-center justify-center rounded-full text-[#F7F2E5] shadow-md"
               >
                 <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
+              </motion.button>
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
                 onClick={() => setReviewIdx((i) => (i + 1) % safeReviews.length)}
                 aria-label="Next testimonial"
-                className="bg-luxe-gradient flex h-10 w-10 items-center justify-center rounded-full text-[#F7F2E5] shadow-md transition-transform hover:scale-105"
+                className="bg-luxe-gradient flex h-10 w-10 items-center justify-center rounded-full text-[#F7F2E5] shadow-md"
               >
                 <ChevronRight className="h-4 w-4" />
-              </button>
+              </motion.button>
             </div>
           </div>
 
           {/* Right Testimonial Card */}
-          <div className="rounded-3xl border border-[#210D1D]/12 bg-white p-7 shadow-sm lg:col-span-4">
-            <div className="flex items-center justify-between">
-              <span className="font-serif-display text-4xl leading-none text-[#210D1D]">
-                &ldquo;
-              </span>
-              <div className="flex items-center gap-0.5">
-                {Array.from({ length: rightReview.rating }).map((_, i) => (
-                  <Star key={i} className="h-3.5 w-3.5 fill-[#89546F] text-[#89546F]" />
-                ))}
-              </div>
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-[#210D1D]/75">
-              {rightReview.comment}
-            </p>
-            <div className="mt-6 flex items-center justify-between border-t border-[#210D1D]/10 pt-4">
-              <div className="flex items-center gap-3">
-                <div className="bg-luxe-gradient flex h-9 w-9 items-center justify-center rounded-full font-serif-display text-xs text-[#F7F2E5]">
-                  {rightReview.customerName.slice(0, 2).toUpperCase()}
-                </div>
-                <div>
-                  <p className="text-xs font-semibold text-[#210D1D]">
-                    {rightReview.customerName}
-                  </p>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#89546F]">
-                    Verified Collector
-                  </p>
-                </div>
-              </div>
-              <Link
-                href={`/product/${rightReview.product.slug}`}
-                className="text-[11px] font-medium text-[#481B35] underline underline-offset-4"
+          <div className="lg:col-span-4">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`right-${rightReview.id}-${reviewIdx}`}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.35 }}
+                whileHover={{ y: -4 }}
+                className="rounded-3xl border border-[#210D1D]/15 bg-white p-7 shadow-sm transition-shadow hover:shadow-lg"
               >
-                {rightReview.product.name}
-              </Link>
-            </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-serif-display text-4xl leading-none text-[#210D1D]">
+                    &ldquo;
+                  </span>
+                  <div className="flex items-center gap-0.5">
+                    {Array.from({ length: rightReview.rating }).map((_, i) => (
+                      <Star key={i} className="h-3.5 w-3.5 fill-[#89546F] text-[#89546F]" />
+                    ))}
+                  </div>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-[#210D1D]/75">
+                  {rightReview.comment}
+                </p>
+                <div className="mt-6 flex items-center justify-between border-t border-[#210D1D]/10 pt-4">
+                  <div className="flex items-center gap-3">
+                    <div className="bg-luxe-gradient flex h-9 w-9 items-center justify-center rounded-full font-serif-display text-xs text-[#F7F2E5]">
+                      {rightReview.customerName.slice(0, 2).toUpperCase()}
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold text-[#210D1D]">
+                        {rightReview.customerName}
+                      </p>
+                      <p className="text-[10px] uppercase tracking-[0.14em] text-[#89546F]">
+                        Verified Collector
+                      </p>
+                    </div>
+                  </div>
+                  <Link
+                    href={`/product/${rightReview.product.slug}`}
+                    className="text-[11px] font-medium text-[#481B35] underline underline-offset-4"
+                  >
+                    {rightReview.product.name}
+                  </Link>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </section>
@@ -857,57 +1055,96 @@ export function HomeClient({
       {/* 7. INTERACTIVE OLFACTORY NOTES EXPLORER + NEW ARRIVALS */}
       <section id="fragrance-discovery" className="border-y border-[#210D1D]/10 bg-[#EFE6D4]/30 py-16 lg:py-20">
         <div className="luxury-container">
-          <div className="text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55 }}
+            className="text-center"
+          >
             <EyebrowDivider label="Interactive Scent Finder" />
             <h2 className="mt-3 font-serif-display text-3xl font-normal uppercase tracking-[0.06em] sm:text-4xl">
               Discover by Fragrance Notes
             </h2>
-          </div>
+          </motion.div>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
             {NOTE_FAMILIES.map((fam) => {
               const active = activeFamily === fam.key;
               return (
-                <button
+                <motion.button
                   key={fam.key}
                   type="button"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.95 }}
                   onClick={() => setActiveFamily(fam.key)}
-                  className={`rounded-full border px-5 py-2 text-xs font-semibold uppercase tracking-[0.16em] transition-all ${
+                  className={`relative rounded-full border px-5 py-2 text-xs font-semibold uppercase tracking-[0.16em] transition-colors ${
                     active
-                      ? "border-[#210D1D] bg-luxe-gradient text-[#F7F2E5] shadow-sm"
+                      ? "border-[#210D1D] text-[#F7F2E5]"
                       : "border-[#210D1D]/20 bg-white text-[#210D1D] hover:border-[#481B35]"
                   }`}
                 >
-                  {fam.label}
-                </button>
+                  {active && (
+                    <motion.span
+                      layoutId="activeNotePill"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="bg-luxe-gradient absolute inset-0 rounded-full shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10">{fam.label}</span>
+                </motion.button>
               );
             })}
           </div>
 
-          <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-3xl border border-[#210D1D]/12 bg-white px-6 py-5 shadow-xs sm:flex-row">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#89546F]">
-                {activeNoteMeta.label} Accord Profile
-              </p>
-              <p className="mt-1 font-serif-display text-lg text-[#210D1D]">
-                {activeNoteMeta.notes}
-              </p>
-              <p className="mt-0.5 text-xs text-[#210D1D]/65">{activeNoteMeta.mood}</p>
-            </div>
-            <Link
-              href={`/shop?family=${activeFamily}`}
-              className="btn-luxury-outline shrink-0 py-2.5"
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeNoteMeta.key}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.28 }}
+              className="mt-6 flex flex-col items-center justify-between gap-4 rounded-3xl border border-[#210D1D]/15 bg-white px-6 py-5 shadow-xs sm:flex-row"
             >
-              View All {activeNoteMeta.label} Scents
-            </Link>
-          </div>
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#89546F]">
+                  {activeNoteMeta.label} Accord Profile
+                </p>
+                <p className="mt-1 font-serif-display text-lg text-[#210D1D]">
+                  {activeNoteMeta.notes}
+                </p>
+                <p className="mt-0.5 text-xs text-[#210D1D]/65">{activeNoteMeta.mood}</p>
+              </div>
+              <Link
+                href={`/shop?family=${activeFamily}`}
+                className="btn-luxury-outline shrink-0 py-2.5"
+              >
+                View All {activeNoteMeta.label} Scents
+              </Link>
+            </motion.div>
+          </AnimatePresence>
 
-          <div className="mt-7">
-            <AutoScrollProductTrack products={discoveryMatches} variant="arch" speed={0.68} />
-          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`track-${activeFamily}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="mt-7"
+            >
+              <AutoScrollProductTrack products={discoveryMatches} variant="arch" speed={0.68} />
+            </motion.div>
+          </AnimatePresence>
 
           {/* New Arrivals Auto-Scroll Track */}
-          <div className="mt-14 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            className="mt-14 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end"
+          >
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#89546F]">
                 Fresh from the Atelier
@@ -922,7 +1159,7 @@ export function HomeClient({
             >
               Explore New Launches →
             </Link>
-          </div>
+          </motion.div>
 
           <div className="mt-6">
             <AutoScrollProductTrack products={newArrivals} variant="arch" speed={0.62} />
@@ -933,7 +1170,13 @@ export function HomeClient({
       {/* 8. NEWSLETTER BOTANICAL SILK STAGE ("Stay connected to elegance in every drop") */}
       <section className="relative overflow-hidden bg-[#F7F2E5] pt-16 pb-10 lg:pt-24">
         <div className="luxury-container relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-6"
+          >
             <EyebrowDivider label="Signature Scents" />
             <h2 className="mt-4 font-serif-display text-4xl font-normal leading-tight text-[#210D1D] sm:text-5xl">
               Stay connected to
@@ -948,7 +1191,7 @@ export function HomeClient({
               onSubmit={handleNewsletter}
               className="mt-7 flex max-w-lg flex-col gap-3 sm:flex-row sm:items-center"
             >
-              <div className="flex flex-1 items-center gap-2.5 rounded-full border border-[#210D1D]/15 bg-white px-5 py-3 shadow-xs">
+              <div className="flex flex-1 items-center gap-2.5 rounded-full border border-[#210D1D]/15 bg-white px-5 py-3 shadow-xs transition-all focus-within:border-[#481B35] focus-within:shadow-md">
                 <Mail className="h-4 w-4 text-[#89546F]" strokeWidth={1.6} />
                 <input
                   type="email"
@@ -959,28 +1202,54 @@ export function HomeClient({
                   className="w-full bg-transparent text-sm text-[#210D1D] placeholder:text-[#210D1D]/45 focus:outline-none"
                 />
               </div>
-              <button
+              <motion.button
                 type="submit"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.96 }}
                 disabled={newsletterStatus.type === "loading"}
                 className="btn-luxury-primary shrink-0 px-8"
               >
                 {newsletterStatus.type === "loading" ? "Subscribing..." : "Subscribe"}
-              </button>
+              </motion.button>
             </form>
 
-            {newsletterStatus.type === "success" && (
-              <p className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-[#210D1D]">
-                <CheckCircle2 className="h-4 w-4 text-[#481B35]" />
-                {newsletterStatus.message}
-              </p>
-            )}
-            {newsletterStatus.type === "error" && (
-              <p className="mt-3 text-xs text-red-700">{newsletterStatus.message}</p>
-            )}
-          </div>
+            <AnimatePresence>
+              {newsletterStatus.type === "success" && (
+                <motion.p
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-[#210D1D]"
+                >
+                  <CheckCircle2 className="h-4 w-4 text-[#481B35]" />
+                  {newsletterStatus.message}
+                </motion.p>
+              )}
+              {newsletterStatus.type === "error" && (
+                <motion.p
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="mt-3 text-xs text-red-700"
+                >
+                  {newsletterStatus.message}
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </motion.div>
 
-          <div className="relative flex items-center justify-center lg:col-span-6">
-            <div className="relative h-[300px] w-full max-w-[540px] overflow-hidden rounded-[36px] border border-[#EDE1C9] shadow-xl sm:h-[340px]">
+          <motion.div
+            initial={{ opacity: 0, x: 24, scale: 0.96 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.65 }}
+            className="relative flex items-center justify-center lg:col-span-6"
+          >
+            <motion.div
+              whileHover={{ scale: 1.015 }}
+              transition={{ duration: 0.4 }}
+              className="relative h-[300px] w-full max-w-[540px] overflow-hidden rounded-[36px] border border-[#EDE1C9] shadow-xl sm:h-[340px]"
+            >
               <Image
                 src="/images/hero-silk-flacon.jpg"
                 alt="Luxeauric crystal bottle resting on draped champagne satin silk"
@@ -988,11 +1257,15 @@ export function HomeClient({
                 sizes="(max-width: 1024px) 100vw, 540px"
                 className="object-cover"
               />
-              <div className="absolute bottom-4 left-4 rounded-full bg-[#210D1D]/85 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#EDE1C9] backdrop-blur-md">
+              <motion.div
+                animate={{ y: [0, -4, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute bottom-4 left-4 rounded-full bg-[#210D1D]/85 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#EDE1C9] backdrop-blur-md"
+              >
                 Complimentary Welcome · {formatINR(3150)} Starting Reserve
-              </div>
-            </div>
-          </div>
+              </motion.div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
     </div>

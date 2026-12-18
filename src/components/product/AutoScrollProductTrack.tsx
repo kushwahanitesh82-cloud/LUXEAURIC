@@ -61,7 +61,12 @@ export function AutoScrollProductTrack({
     >
       {looped.map((product, idx) => (
         <div key={`${product.id}-${idx}`} className={`shrink-0 ${cardWidthClass}`}>
-          <ProductCard product={product} index={idx % products.length} variant={variant} />
+          <ProductCard
+            product={product}
+            index={idx % products.length}
+            variant={variant}
+            disableScrollReveal
+          />
         </div>
       ))}
     </div>

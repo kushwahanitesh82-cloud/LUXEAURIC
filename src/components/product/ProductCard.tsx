@@ -12,10 +12,12 @@ import { formatINR, getDiscountPercent, parseProductImages } from "@/lib/pricing
 export function ProductCard({
   product,
   index = 0,
+  disableScrollReveal = false,
 }: {
   product: ProductDTO;
   index?: number;
   variant?: "default" | "arch";
+  disableScrollReveal?: boolean;
 }) {
   const { addToCart, toggleWishlist, isWishlisted, openQuickView } = useStore();
   const [hovered, setHovered] = useState(false);
@@ -50,12 +52,15 @@ export function ProductCard({
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, delay: Math.min(index * 0.03, 0.15) }}
+      initial={disableScrollReveal ? false : { opacity: 0, y: 20, scale: 0.98 }}
+      animate={disableScrollReveal ? { opacity: 1, y: 0, scale: 1 } : undefined}
+      whileInView={disableScrollReveal ? undefined : { opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.08 }}
+      whileHover={{ y: -7 }}
+      transition={{ duration: 0.45, delay: disableScrollReveal ? 0 : Math.min(index * 0.04, 0.2), ease: [0.22, 1, 0.36, 1] }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group flex flex-col overflow-hidden rounded-t-[999px] rounded-b-[28px] border border-[#210D1D]/15 bg-[#F7F2E5] shadow-[0_14px_34px_-16px_rgba(33,13,29,0.16)] transition-all duration-300 hover:border-[#481B35]/35 hover:shadow-[0_20px_42px_-14px_rgba(33,13,29,0.22)]"
+      className="group flex flex-col overflow-hidden rounded-t-[999px] rounded-b-[28px] border border-[#210D1D]/15 bg-[#F7F2E5] shadow-[0_14px_34px_-16px_rgba(33,13,29,0.16)] transition-colors duration-300 hover:border-[#481B35]/40 hover:shadow-[0_24px_48px_-14px_rgba(33,13,29,0.26)]"
     >
       {/* Tall Arched Image Frame */}
       <div className="relative aspect-[4/4.7] w-full overflow-hidden rounded-t-[999px] bg-[#EFE6D4]/55">
@@ -86,35 +91,45 @@ export function ProductCard({
 
         {/* Bottom-Right Circular Wishlist & Quick View Actions */}
         <div className="absolute bottom-3 right-3 flex flex-row gap-2">
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.12 }}
+            whileTap={{ scale: 0.86 }}
             onClick={(e) => {
               e.preventDefault();
               toggleWishlist(product.id);
             }}
             aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
-            className={`flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F2E5]/95 shadow-sm transition-transform hover:scale-105 ${
+            className={`flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F2E5]/95 shadow-sm transition-colors ${
               wishlisted ? "text-[#481B35]" : "text-[#210D1D]"
             }`}
           >
-            <Heart
-              className="h-3.5 w-3.5"
-              strokeWidth={1.7}
-              fill={wishlisted ? "#481B35" : "none"}
-            />
-          </button>
+            <motion.span
+              animate={wishlisted ? { scale: [1, 1.35, 1] } : { scale: 1 }}
+              transition={{ duration: 0.3 }}
+              className="inline-flex"
+            >
+              <Heart
+                className="h-3.5 w-3.5"
+                strokeWidth={1.7}
+                fill={wishlisted ? "#481B35" : "none"}
+              />
+            </motion.span>
+          </motion.button>
 
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.12 }}
+            whileTap={{ scale: 0.86 }}
             onClick={(e) => {
               e.preventDefault();
               openQuickView(product);
             }}
             aria-label={`Quick view ${product.name}`}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F2E5]/95 text-[#210D1D] shadow-sm transition-transform hover:scale-105 hover:text-[#481B35]"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F2E5]/95 text-[#210D1D] shadow-sm transition-colors hover:text-[#481B35]"
           >
             <Eye className="h-3.5 w-3.5" strokeWidth={1.7} />
-          </button>
+          </motion.button>
         </div>
       </div>
 
@@ -169,11 +184,13 @@ export function ProductCard({
           </div>
         </div>
 
-        <button
+        <motion.button
           type="button"
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.96 }}
           onClick={handleAdd}
           disabled={adding || product.stockQuantity <= 0}
-          className="bg-luxe-gradient mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F7F2E5] shadow-sm transition-all duration-300 hover:scale-[1.015] hover:brightness-110 disabled:opacity-45"
+          className="bg-luxe-gradient relative mt-4 inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F7F2E5] shadow-sm transition-[filter] duration-300 hover:brightness-110 disabled:opacity-45"
         >
           <ShoppingBag className="h-3.5 w-3.5" />
           {product.stockQuantity <= 0
@@ -181,7 +198,7 @@ export function ProductCard({
             : adding
             ? "Adding..."
             : "Add to Bag"}
-        </button>
+        </motion.button>
       </div>
     </motion.article>
   );
