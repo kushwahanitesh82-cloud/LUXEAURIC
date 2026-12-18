@@ -59,67 +59,17 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full">
-      {/* Top Deep Burgundy Utility Bar (Exact Reference Rhythm) */}
-      <div className="border-b border-[#EDE1C9]/15 bg-[#210D1D] text-[#EDE1C9]">
-        <div className="luxury-container flex h-9 items-center justify-between text-[10px] font-medium uppercase tracking-[0.18em]">
-          <span className="hidden text-[#EDE1C9]/70 lg:inline">
-            Grasse · Kannauj Atelier
-          </span>
-
-          <p className="mx-auto truncate text-center text-[#EDE1C9] lg:mx-0">
-            Free Shipping on Orders Above ₹1,999 · Cash on Delivery Available
-          </p>
-
-          <div className="hidden items-center gap-5 lg:flex">
-            <button
-              type="button"
-              onClick={() => setSearchOpen((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 uppercase transition-colors hover:text-[#F7F2E5]"
-            >
-              <span>Search</span>
-              <Search className="h-3 w-3" strokeWidth={1.6} />
-            </button>
-
-            <Link
-              href={user?.role === "ADMIN" ? "/admin" : "/account"}
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-[#F7F2E5]"
-              title={user ? `${user.name} (${user.role})` : "Sign In / Register"}
-            >
-              <span>{user ? "Account" : "Account"}</span>
-              <User className="h-3 w-3" strokeWidth={1.6} />
-            </Link>
-
-            <Link
-              href="/wishlist"
-              className="inline-flex items-center gap-1 transition-colors hover:text-[#F7F2E5]"
-            >
-              <Heart className="h-3 w-3" strokeWidth={1.6} />
-              <span>({wishlistIds.length})</span>
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setCartOpen(true)}
-              className="inline-flex items-center gap-1.5 uppercase transition-colors hover:text-[#F7F2E5]"
-            >
-              <span>Cart ({cartCount})</span>
-              <ShoppingBag className="h-3 w-3" strokeWidth={1.6} />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Cream Editorial Navigation */}
+      {/* Main Clean Ivory Navigation Matching Reference Video */}
       <div
         className={`border-b transition-all duration-300 ${
           scrolled
-            ? "border-[#210D1D]/15 bg-[#F7F2E5]/95 shadow-sm backdrop-blur-sm"
+            ? "border-[#210D1D]/15 bg-[#F7F2E5]/95 shadow-sm backdrop-blur-md"
             : "border-[#210D1D]/10 bg-[#F7F2E5]"
         }`}
         onMouseLeave={() => setMegaMenuOpen(false)}
       >
-        <div className="luxury-container flex h-24 items-center justify-between gap-4 py-2">
-          {/* LEFT: Mobile Menu Toggle + Desktop Editorial Nav */}
+        <div className="luxury-container flex h-20 items-center justify-between gap-4 py-2">
+          {/* LEFT: Mobile Menu Toggle + Editorial Nav Links */}
           <div className="flex flex-1 items-center gap-3">
             <button
               type="button"
@@ -130,7 +80,14 @@ export function Header() {
               <Menu className="h-5 w-5" strokeWidth={1.6} />
             </button>
 
-            <nav className="hidden items-center gap-7 text-[11px] font-medium uppercase tracking-[0.2em] text-[#210D1D] lg:flex">
+            <nav className="hidden items-center gap-5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#210D1D] lg:flex xl:gap-6">
+              <Link
+                href="/about"
+                className="shrink-0 whitespace-nowrap transition-colors hover:text-[#89546F]"
+              >
+                About
+              </Link>
+
               <button
                 type="button"
                 aria-expanded={megaMenuOpen}
@@ -138,7 +95,7 @@ export function Header() {
                 onClick={() => setMegaMenuOpen((prev) => !prev)}
                 className="flex shrink-0 items-center gap-1 uppercase whitespace-nowrap transition-colors hover:text-[#89546F]"
               >
-                <span>Shop</span>
+                <span>Collections</span>
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-200 ${
                     megaMenuOpen ? "rotate-180" : ""
@@ -147,18 +104,17 @@ export function Header() {
               </button>
 
               <Link
-                href="/collections/oud-collection"
-                onMouseEnter={() => setMegaMenuOpen(true)}
+                href="/shop?bestSeller=true"
                 className="shrink-0 whitespace-nowrap transition-colors hover:text-[#89546F]"
               >
-                Collections
+                Best Sellers
               </Link>
 
               <Link
-                href="/about"
+                href="/contact"
                 className="shrink-0 whitespace-nowrap transition-colors hover:text-[#89546F]"
               >
-                About
+                Contact
               </Link>
             </nav>
           </div>
@@ -170,51 +126,62 @@ export function Header() {
             </Link>
           </div>
 
-          {/* RIGHT: Journal & Contact (Desktop) + Quick Icons (Mobile) */}
-          <div className="flex flex-1 items-center justify-end gap-4">
-            <nav className="hidden items-center gap-7 text-[11px] font-medium uppercase tracking-[0.2em] text-[#210D1D] lg:flex">
-              <Link
-                href="/blog"
-                className="shrink-0 whitespace-nowrap transition-colors hover:text-[#89546F]"
-              >
-                Journal
-              </Link>
-              <Link
-                href="/contact"
-                className="shrink-0 whitespace-nowrap transition-colors hover:text-[#89546F]"
-              >
-                Contact
-              </Link>
-            </nav>
+          {/* RIGHT: Pill Search Input + Utility Icons + Plum Pill Cart Button */}
+          <div className="flex flex-1 items-center justify-end gap-2.5 sm:gap-3">
+            <form
+              onSubmit={handleSearchSubmit}
+              className="hidden items-center gap-2 rounded-full border border-[#210D1D]/12 bg-white px-4 py-2 shadow-xs xl:flex"
+            >
+              <Search className="h-3.5 w-3.5 text-[#210D1D]/55" strokeWidth={1.6} />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search fragrance"
+                className="w-36 bg-transparent text-xs text-[#210D1D] placeholder:text-[#210D1D]/45 focus:outline-none"
+              />
+            </form>
 
-            <div className="flex items-center gap-3 lg:hidden">
-              <button
-                type="button"
-                onClick={() => setSearchOpen((prev) => !prev)}
-                className="text-[#210D1D]"
-                aria-label="Search fragrances"
-              >
-                <Search className="h-4.5 w-4.5" strokeWidth={1.6} />
-              </button>
-              <Link
-                href={user?.role === "ADMIN" ? "/admin" : "/account"}
-                className="text-[#210D1D]"
-                aria-label="Customer account"
-              >
-                <User className="h-4.5 w-4.5" strokeWidth={1.6} />
-              </Link>
-              <button
-                type="button"
-                onClick={() => setCartOpen(true)}
-                className="relative text-[#210D1D]"
-                aria-label="Open shopping bag"
-              >
-                <ShoppingBag className="h-4.5 w-4.5" strokeWidth={1.6} />
-                <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#210D1D] px-1 text-[9px] font-bold text-[#F7F2E5]">
-                  {cartCount}
+            <button
+              type="button"
+              onClick={() => setSearchOpen((prev) => !prev)}
+              className="text-[#210D1D] xl:hidden"
+              aria-label="Search fragrances"
+            >
+              <Search className="h-4.5 w-4.5" strokeWidth={1.6} />
+            </button>
+
+            <Link
+              href={user?.role === "ADMIN" ? "/admin" : "/account"}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#210D1D]/12 bg-white text-[#210D1D] transition-colors hover:border-[#210D1D]"
+              aria-label="Customer account"
+              title={user ? `${user.name} (${user.role})` : "Sign In / Register"}
+            >
+              <User className="h-4 w-4" strokeWidth={1.6} />
+            </Link>
+
+            <Link
+              href="/wishlist"
+              className="relative hidden h-9 w-9 items-center justify-center rounded-full border border-[#210D1D]/12 bg-white text-[#210D1D] transition-colors hover:border-[#210D1D] sm:inline-flex"
+              aria-label="Wishlist"
+            >
+              <Heart className="h-4 w-4" strokeWidth={1.6} />
+              {wishlistIds.length > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#EDE1C9] px-1 text-[9px] font-bold text-[#210D1D]">
+                  {wishlistIds.length}
                 </span>
-              </button>
-            </div>
+              )}
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              className="bg-luxe-gradient inline-flex shrink-0 items-center gap-1.5 rounded-full px-5 py-2.5 text-[11px] font-semibold tracking-[0.08em] text-[#F7F2E5] shadow-sm transition-transform hover:scale-[1.03]"
+              aria-label="Open shopping bag"
+            >
+              <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.6} />
+              <span>Cart {cartCount}</span>
+            </button>
           </div>
         </div>
 
