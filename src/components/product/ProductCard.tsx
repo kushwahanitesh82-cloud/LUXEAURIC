@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Heart, Eye, ShoppingBag } from "lucide-react";
+import { Heart, Eye, Star } from "lucide-react";
 import type { ProductDTO } from "@/types/store";
 import { useStore } from "@/components/providers/StoreProvider";
 import { formatINR, getDiscountPercent, parseProductImages } from "@/lib/pricing";
@@ -12,7 +12,6 @@ import { formatINR, getDiscountPercent, parseProductImages } from "@/lib/pricing
 export function ProductCard({
   product,
   index = 0,
-  variant = "default",
 }: {
   product: ProductDTO;
   index?: number;
@@ -27,14 +26,9 @@ export function ProductCard({
   const secondaryImg = images[1] || images[0];
   const discount = getDiscountPercent(product.price, product.salePrice);
   const wishlisted = isWishlisted(product.id);
-  const filledHearts = Math.min(5, Math.max(1, Math.round(product.rating)));
-  const noteTags = product.topNotes
-    .split(",")
-    .map((n) => n.trim().toUpperCase())
-    .slice(0, 3)
-    .join(" | ");
-
-  const isArch = variant === "arch";
+  const filledStars = Math.min(5, Math.max(1, Math.round(product.rating)));
+  const familyLabel =
+    product.fragranceFamily.charAt(0) + product.fragranceFamily.slice(1).toLowerCase();
 
   const handleAdd = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -58,16 +52,10 @@ export function ProductCard({
       transition={{ duration: 0.35, delay: Math.min(index * 0.03, 0.15) }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`group flex flex-col overflow-hidden border border-[#F7F2E5]/85 bg-[#F7F2E5]/70 backdrop-blur-md shadow-[0_18px_42px_-16px_rgba(33,13,29,0.16)] transition-all duration-300 hover:border-plum-royal/35 hover:bg-[#F7F2E5]/85 hover:shadow-[0_22px_50px_-14px_rgba(33,13,29,0.24)] ${
-        isArch ? "rounded-t-[999px] rounded-b-[28px]" : "rounded-[28px]"
-      }`}
+      className="group flex flex-col bg-transparent"
     >
-      {/* Image Frame */}
-      <div
-        className={`relative w-full overflow-hidden bg-beige/45 ${
-          isArch ? "aspect-[4/4.8] rounded-t-[999px]" : "aspect-[4/4.5]"
-        }`}
-      >
+      {/* Square Minimal Studio Image Frame */}
+      <div className="relative aspect-square w-full overflow-hidden border border-[#210D1D]/10 bg-[#EFE6D4]/55">
         <Link href={`/product/${product.slug}`} className="block h-full w-full">
           <Image
             src={hovered ? secondaryImg : primaryImg}
@@ -78,30 +66,24 @@ export function ProductCard({
           />
         </Link>
 
-        {/* Badges (bottom-left on arch so top arch curve stays completely clean) */}
-        <div
-          className={`pointer-events-none absolute flex flex-col gap-1.5 ${
-            isArch ? "bottom-3 left-3" : "left-3 top-3"
-          }`}
-        >
-          {product.isNewArrival && (
-            <span className="rounded-full bg-plum-deep px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-champagne shadow-sm">
-              NEW
-            </span>
-          )}
-          {!product.isNewArrival && product.isBestSeller && (
-            <span className="rounded-full bg-champagne px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-plum-deep shadow-sm">
-              BEST SELLER
-            </span>
-          )}
-        </div>
+        {/* Minimal Editorial Badges */}
+        {(product.isNewArrival || discount > 0) && (
+          <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-col gap-1">
+            {product.isNewArrival && (
+              <span className="bg-[#210D1D] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#EDE1C9]">
+                NEW
+              </span>
+            )}
+            {discount > 0 && (
+              <span className="bg-[#EDE1C9] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#210D1D]">
+                -{discount}%
+              </span>
+            )}
+          </div>
+        )}
 
         {/* Wishlist & Quick View Floating Actions */}
-        <div
-          className={`absolute flex gap-2 ${
-            isArch ? "bottom-3 right-3 flex-row" : "right-3 top-3 flex-col"
-          }`}
-        >
+        <div className="absolute right-2.5 top-2.5 flex flex-col gap-1.5 opacity-95 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
           <button
             type="button"
             onClick={(e) => {
@@ -109,14 +91,14 @@ export function ProductCard({
               toggleWishlist(product.id);
             }}
             aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
-            className={`flex h-8 w-8 items-center justify-center rounded-full bg-white/95 shadow-sm backdrop-blur-sm transition-all hover:scale-105 ${
-              wishlisted ? "text-plum-royal" : "text-charcoal"
+            className={`flex h-8 w-8 items-center justify-center border border-[#210D1D]/15 bg-[#F7F2E5]/95 transition-colors hover:bg-[#210D1D] hover:text-[#F7F2E5] ${
+              wishlisted ? "text-[#481B35]" : "text-[#210D1D]"
             }`}
           >
             <Heart
               className="h-3.5 w-3.5"
-              strokeWidth={1.7}
-              fill={wishlisted ? "#EDE1C9" : "none"}
+              strokeWidth={1.6}
+              fill={wishlisted ? "currentColor" : "none"}
             />
           </button>
 
@@ -127,61 +109,54 @@ export function ProductCard({
               openQuickView(product);
             }}
             aria-label={`Quick view ${product.name}`}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-charcoal shadow-sm backdrop-blur-sm transition-all hover:scale-105 hover:text-plum-royal"
+            className="flex h-8 w-8 items-center justify-center border border-[#210D1D]/15 bg-[#F7F2E5]/95 text-[#210D1D] transition-colors hover:bg-[#210D1D] hover:text-[#F7F2E5]"
           >
-            <Eye className="h-3.5 w-3.5" strokeWidth={1.7} />
+            <Eye className="h-3.5 w-3.5" strokeWidth={1.6} />
           </button>
         </div>
       </div>
 
-      {/* Product Metadata */}
-      <div className="flex flex-1 flex-col justify-between p-4 text-center sm:p-5">
-        <div className="flex flex-col items-center">
-          <Link href={`/product/${product.slug}`} className="inline-block max-w-full">
-            <h3 className="bg-luxe-gradient truncate rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-transform duration-300 group-hover:scale-[1.03]">
+      {/* Editorial Product Typography Below Image */}
+      <div className="flex flex-1 flex-col justify-between pt-3.5 text-left">
+        <div>
+          <Link href={`/product/${product.slug}`} className="block">
+            <h3 className="truncate font-serif-display text-lg font-normal text-[#210D1D] transition-colors group-hover:text-[#481B35]">
               {product.name}
             </h3>
           </Link>
 
-          <p className="mt-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-plum-royal">
-            {product.gender === "GIFT_SET" ? "COFFRET SET" : `EXTRAIT · ${product.gender}`} · 50ML
+          <p className="mt-0.5 truncate text-xs text-[#210D1D]/60">
+            {familyLabel} · 50ml Extrait
           </p>
 
-          <p className="mt-1 line-clamp-1 text-[10px] font-medium uppercase tracking-[0.12em] text-plum-mauve">
-            {noteTags || product.fragranceFamily}
-          </p>
+          <div className="mt-2 flex items-center gap-1.5">
+            <div className="flex items-center gap-0.5">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star
+                  key={i}
+                  className={`h-3 w-3 ${
+                    i < filledStars
+                      ? "fill-[#89546F] text-[#89546F]"
+                      : "fill-transparent text-[#210D1D]/20"
+                  }`}
+                  strokeWidth={1.5}
+                />
+              ))}
+            </div>
+            <span className="text-[11px] text-[#210D1D]/60">
+              {product.rating.toFixed(1)} ({product.reviewCount})
+            </span>
+          </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-            <span className="font-serif-display text-base font-semibold italic text-charcoal">
+          <div className="mt-2 flex items-baseline gap-2">
+            <span className="text-sm font-semibold text-[#210D1D]">
               {formatINR(product.salePrice)}
             </span>
             {product.price > product.salePrice && (
-              <span className="text-xs text-charcoal/45 line-through">
+              <span className="text-xs text-[#210D1D]/45 line-through">
                 {formatINR(product.price)}
               </span>
             )}
-            {discount > 0 && (
-              <span className="rounded-full bg-plum-deep px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-champagne">
-                {discount}% OFF
-              </span>
-            )}
-          </div>
-
-          <div className="mt-2.5 flex items-center justify-center gap-1">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Heart
-                key={i}
-                className={`h-3.5 w-3.5 ${
-                  i < filledHearts
-                    ? "fill-plum-royal text-plum-royal"
-                    : "fill-transparent text-charcoal/25"
-                }`}
-                strokeWidth={1.6}
-              />
-            ))}
-            <span className="ml-1 text-[11px] font-medium text-charcoal/70">
-              ({product.reviewCount})
-            </span>
           </div>
         </div>
 
@@ -189,14 +164,13 @@ export function ProductCard({
           type="button"
           onClick={handleAdd}
           disabled={adding || product.stockQuantity <= 0}
-          className="bg-luxe-gradient mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F7F2E5] shadow-sm transition-all duration-300 hover:scale-[1.015] hover:brightness-110 disabled:opacity-45"
+          className="mt-4 w-full border border-[#210D1D]/25 bg-transparent py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#210D1D] transition-all duration-300 hover:border-[#210D1D] hover:bg-[#210D1D] hover:text-[#F7F2E5] disabled:opacity-45"
         >
-          <ShoppingBag className="h-3.5 w-3.5" />
           {product.stockQuantity <= 0
             ? "Sold Out"
             : adding
             ? "Adding..."
-            : "Add to Bag"}
+            : "Add to Cart"}
         </button>
       </div>
     </motion.article>

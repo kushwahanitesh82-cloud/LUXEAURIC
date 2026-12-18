@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
 import { LuxeauricLogo } from "@/components/brand/LuxeauricLogo";
-import { AnnouncementMarquee } from "@/components/layout/AnnouncementMarquee";
 
 const MEGA_MENU_CATEGORIES = [
   { name: "Perfumes for Him", href: "/shop?gender=MEN", image: "/images/cat-him.jpg", desc: "Smoked woods & noble spice" },
@@ -60,131 +59,162 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full">
-      {/* Top Continuous Marquee Announcement Bar */}
-      <AnnouncementMarquee />
+      {/* Top Deep Burgundy Utility Bar (Exact Reference Rhythm) */}
+      <div className="border-b border-[#EDE1C9]/15 bg-[#210D1D] text-[#EDE1C9]">
+        <div className="luxury-container flex h-9 items-center justify-between text-[10px] font-medium uppercase tracking-[0.18em]">
+          <span className="hidden text-[#EDE1C9]/70 lg:inline">
+            Grasse · Kannauj Atelier
+          </span>
 
-      {/* Main Navigation */}
-      <div
-        className={`border-b transition-all duration-300 ${
-          scrolled
-            ? "border-plum-royal/15 bg-ivory/95 shadow-sm backdrop-blur-md"
-            : "border-plum-royal/10 bg-ivory/85 backdrop-blur-md"
-        }`}
-        onMouseLeave={() => setMegaMenuOpen(false)}
-      >
-        <div className="luxury-container flex h-20 items-center justify-between gap-4 py-3">
-          {/* LEFT: Mobile Menu Button + Brand Logo */}
-          <div className="flex shrink-0 items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              className="flex items-center gap-1.5 text-charcoal lg:hidden"
-              aria-label="Open navigation menu"
-            >
-              <Menu className="h-5 w-5" strokeWidth={1.6} />
-            </button>
+          <p className="mx-auto truncate text-center text-[#EDE1C9] lg:mx-0">
+            Free Shipping on Orders Above ₹1,999 · Cash on Delivery Available
+          </p>
 
-            <Link href="/" className="group inline-flex items-center">
-              <LuxeauricLogo variant="dark" size="md" />
-            </Link>
-          </div>
-
-          {/* CENTER: Clean Editorial Navigation Links */}
-          <nav className="hidden items-center gap-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-charcoal lg:flex xl:gap-8">
-            <Link
-              href="/shop?sort=newest"
-              className="shrink-0 whitespace-nowrap transition-colors hover:text-plum-mauve"
-            >
-              New In
-            </Link>
-
-            <button
-              type="button"
-              aria-expanded={megaMenuOpen}
-              onMouseEnter={() => setMegaMenuOpen(true)}
-              onClick={() => setMegaMenuOpen((prev) => !prev)}
-              className="flex shrink-0 items-center gap-1 uppercase whitespace-nowrap transition-colors hover:text-plum-mauve"
-            >
-              <span>Fragrances</span>
-              <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                  megaMenuOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-
-            <Link
-              href="/shop?gender=GIFT_SET"
-              className="shrink-0 whitespace-nowrap transition-colors hover:text-plum-mauve"
-            >
-              Gift Sets
-            </Link>
-
-            <Link
-              href="/collections/oud-collection"
-              onMouseEnter={() => setMegaMenuOpen(true)}
-              className="shrink-0 whitespace-nowrap transition-colors hover:text-plum-mauve"
-            >
-              Collections
-            </Link>
-
-            <Link
-              href="/about"
-              className="shrink-0 whitespace-nowrap transition-colors hover:text-plum-mauve"
-            >
-              About
-            </Link>
-          </nav>
-
-          {/* RIGHT: Utility Icons + Contact Us Pill */}
-          <div className="flex shrink-0 items-center justify-end gap-3 sm:gap-4">
+          <div className="hidden items-center gap-5 lg:flex">
             <button
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}
-              className="text-charcoal transition-colors hover:text-plum-mauve"
-              aria-label="Search fragrances"
+              className="inline-flex items-center gap-1.5 uppercase transition-colors hover:text-[#F7F2E5]"
             >
-              <Search className="h-4.5 w-4.5" strokeWidth={1.6} />
+              <span>Search</span>
+              <Search className="h-3 w-3" strokeWidth={1.6} />
             </button>
 
             <Link
               href={user?.role === "ADMIN" ? "/admin" : "/account"}
-              className="relative flex items-center gap-1.5 text-charcoal transition-colors hover:text-plum-mauve"
-              aria-label="Customer account"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[#F7F2E5]"
               title={user ? `${user.name} (${user.role})` : "Sign In / Register"}
             >
-              <User className="h-4.5 w-4.5" strokeWidth={1.6} />
+              <span>{user ? "Account" : "Account"}</span>
+              <User className="h-3 w-3" strokeWidth={1.6} />
             </Link>
 
             <Link
               href="/wishlist"
-              className="relative hidden text-charcoal transition-colors hover:text-plum-mauve sm:inline-flex"
-              aria-label="Wishlist"
+              className="inline-flex items-center gap-1 transition-colors hover:text-[#F7F2E5]"
             >
-              <Heart className="h-4.5 w-4.5" strokeWidth={1.6} />
-              <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne px-1 text-[9px] font-bold text-plum-deep">
-                {wishlistIds.length}
-              </span>
+              <Heart className="h-3 w-3" strokeWidth={1.6} />
+              <span>({wishlistIds.length})</span>
             </Link>
 
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="relative text-charcoal transition-colors hover:text-plum-mauve"
-              aria-label="Open shopping bag"
+              className="inline-flex items-center gap-1.5 uppercase transition-colors hover:text-[#F7F2E5]"
             >
-              <ShoppingBag className="h-4.5 w-4.5" strokeWidth={1.6} />
-              <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-plum-deep px-1 text-[9px] font-bold text-ivory">
-                {cartCount}
-              </span>
+              <span>Cart ({cartCount})</span>
+              <ShoppingBag className="h-3 w-3" strokeWidth={1.6} />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Cream Editorial Navigation */}
+      <div
+        className={`border-b transition-all duration-300 ${
+          scrolled
+            ? "border-[#210D1D]/15 bg-[#F7F2E5]/95 shadow-sm backdrop-blur-sm"
+            : "border-[#210D1D]/10 bg-[#F7F2E5]"
+        }`}
+        onMouseLeave={() => setMegaMenuOpen(false)}
+      >
+        <div className="luxury-container flex h-24 items-center justify-between gap-4 py-2">
+          {/* LEFT: Mobile Menu Toggle + Desktop Editorial Nav */}
+          <div className="flex flex-1 items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="flex items-center gap-1.5 text-[#210D1D] lg:hidden"
+              aria-label="Open navigation menu"
+            >
+              <Menu className="h-5 w-5" strokeWidth={1.6} />
             </button>
 
-            <Link
-              href="/contact"
-              className="hidden shrink-0 whitespace-nowrap rounded-full border border-plum-royal/20 bg-white px-5 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-charcoal shadow-sm transition-all hover:border-plum-deep hover:bg-plum-deep hover:text-ivory xl:inline-flex"
-            >
-              Contact Us
+            <nav className="hidden items-center gap-7 text-[11px] font-medium uppercase tracking-[0.2em] text-[#210D1D] lg:flex">
+              <button
+                type="button"
+                aria-expanded={megaMenuOpen}
+                onMouseEnter={() => setMegaMenuOpen(true)}
+                onClick={() => setMegaMenuOpen((prev) => !prev)}
+                className="flex shrink-0 items-center gap-1 uppercase whitespace-nowrap transition-colors hover:text-[#89546F]"
+              >
+                <span>Shop</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    megaMenuOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              <Link
+                href="/collections/oud-collection"
+                onMouseEnter={() => setMegaMenuOpen(true)}
+                className="shrink-0 whitespace-nowrap transition-colors hover:text-[#89546F]"
+              >
+                Collections
+              </Link>
+
+              <Link
+                href="/about"
+                className="shrink-0 whitespace-nowrap transition-colors hover:text-[#89546F]"
+              >
+                About
+              </Link>
+            </nav>
+          </div>
+
+          {/* CENTER: Stacked Monogram Crest Logo */}
+          <div className="flex shrink-0 justify-center">
+            <Link href="/" className="group inline-flex items-center">
+              <LuxeauricLogo variant="dark" size="sm" layout="stacked" />
             </Link>
+          </div>
+
+          {/* RIGHT: Journal & Contact (Desktop) + Quick Icons (Mobile) */}
+          <div className="flex flex-1 items-center justify-end gap-4">
+            <nav className="hidden items-center gap-7 text-[11px] font-medium uppercase tracking-[0.2em] text-[#210D1D] lg:flex">
+              <Link
+                href="/blog"
+                className="shrink-0 whitespace-nowrap transition-colors hover:text-[#89546F]"
+              >
+                Journal
+              </Link>
+              <Link
+                href="/contact"
+                className="shrink-0 whitespace-nowrap transition-colors hover:text-[#89546F]"
+              >
+                Contact
+              </Link>
+            </nav>
+
+            <div className="flex items-center gap-3 lg:hidden">
+              <button
+                type="button"
+                onClick={() => setSearchOpen((prev) => !prev)}
+                className="text-[#210D1D]"
+                aria-label="Search fragrances"
+              >
+                <Search className="h-4.5 w-4.5" strokeWidth={1.6} />
+              </button>
+              <Link
+                href={user?.role === "ADMIN" ? "/admin" : "/account"}
+                className="text-[#210D1D]"
+                aria-label="Customer account"
+              >
+                <User className="h-4.5 w-4.5" strokeWidth={1.6} />
+              </Link>
+              <button
+                type="button"
+                onClick={() => setCartOpen(true)}
+                className="relative text-[#210D1D]"
+                aria-label="Open shopping bag"
+              >
+                <ShoppingBag className="h-4.5 w-4.5" strokeWidth={1.6} />
+                <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#210D1D] px-1 text-[9px] font-bold text-[#F7F2E5]">
+                  {cartCount}
+                </span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -196,7 +226,7 @@ export function Header() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
-              className="absolute left-0 right-0 top-full z-[60] hidden border-b border-plum-royal/20 bg-ivory shadow-2xl lg:block"
+              className="absolute left-0 right-0 top-full z-[60] hidden border-b border-[#210D1D]/15 bg-[#F7F2E5] shadow-xl lg:block"
             >
               <div className="luxury-container grid grid-cols-12 gap-8 py-8">
                 {/* Categories Column */}
@@ -210,9 +240,9 @@ export function Header() {
                         key={cat.name}
                         href={cat.href}
                         onClick={() => setMegaMenuOpen(false)}
-                        className="group flex items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-beige/70"
+                        className="group flex items-center gap-3 p-1.5 transition-colors hover:bg-[#EFE6D4]"
                       >
-                        <div className="relative h-14 w-12 shrink-0 overflow-hidden rounded-lg bg-beige">
+                        <div className="relative h-14 w-12 shrink-0 overflow-hidden bg-beige">
                           <Image
                             src={cat.image}
                             alt={cat.name}
@@ -243,9 +273,9 @@ export function Header() {
                         key={col.name}
                         href={col.href}
                         onClick={() => setMegaMenuOpen(false)}
-                        className="group flex items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-beige/70"
+                        className="group flex items-center gap-3 p-1.5 transition-colors hover:bg-[#EFE6D4]"
                       >
-                        <div className="relative h-12 w-10 shrink-0 overflow-hidden rounded-lg bg-beige">
+                        <div className="relative h-12 w-10 shrink-0 overflow-hidden bg-beige">
                           <Image
                             src={col.image}
                             alt={col.name}
