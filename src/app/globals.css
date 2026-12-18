@@ -64,27 +64,28 @@
 }
 
 .editorial-card {
-  @apply border border-[#210D1D]/15 bg-[#F7F2E5];
+  @apply rounded-3xl border border-[#210D1D]/15 bg-[#F7F2E5];
 }
 
 .glass-atelier {
-  @apply border border-[#210D1D]/15 bg-[#F7F2E5];
+  @apply rounded-3xl border border-[#210D1D]/15 bg-[#F7F2E5];
 }
 
 .glass-hero-card {
-  @apply border border-[#210D1D]/15 bg-[#F7F2E5];
+  @apply rounded-3xl border border-[#210D1D]/15 bg-[#F7F2E5];
 }
 
 .btn-luxury-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-none bg-[#210D1D] px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F7F2E5] transition-all duration-300 hover:bg-[#481B35] disabled:cursor-not-allowed disabled:opacity-50;
+  background: linear-gradient(135deg, #210D1D 0%, #481B35 55%, #89546F 100%);
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F7F2E5] shadow-sm transition-all duration-300 hover:scale-[1.015] hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .btn-luxury-outline {
-  @apply inline-flex items-center justify-center gap-2 rounded-none border border-[#210D1D]/25 bg-transparent px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#210D1D] transition-all duration-300 hover:border-[#210D1D] hover:bg-[#210D1D] hover:text-[#F7F2E5];
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#210D1D]/25 bg-transparent px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#210D1D] transition-all duration-300 hover:border-[#210D1D] hover:bg-[#210D1D] hover:text-[#F7F2E5];
 }
 
 .btn-luxury-gold {
-  @apply inline-flex items-center justify-center gap-2 rounded-none bg-[#EDE1C9] px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#210D1D] transition-all duration-300 hover:bg-[#F7F2E5] hover:text-[#210D1D];
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#EDE1C9] px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#210D1D] shadow-sm transition-all duration-300 hover:bg-[#F7F2E5] hover:text-[#210D1D];
 }
 
 @keyframes luxe-marquee {

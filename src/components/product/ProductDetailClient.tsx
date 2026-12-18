@@ -181,7 +181,7 @@ export function ProductDetailClient({
                     key={i}
                     type="button"
                     onClick={() => setActiveImageIdx(i)}
-                    className={`relative aspect-square w-16 overflow-hidden border transition-all sm:w-full ${
+                    className={`relative aspect-square w-16 overflow-hidden rounded-2xl border transition-all sm:w-full ${
                       activeImageIdx === i
                         ? "border-[#210D1D] ring-1 ring-[#210D1D]"
                         : "border-[#210D1D]/15 opacity-75 hover:opacity-100"
@@ -200,7 +200,7 @@ export function ProductDetailClient({
 
               {/* Primary Zoomable Image */}
               <div
-                className="relative aspect-square flex-1 cursor-zoom-in overflow-hidden border border-[#210D1D]/15 bg-[#EFE6D4]/50"
+                className="relative aspect-square flex-1 cursor-zoom-in overflow-hidden rounded-3xl border border-[#210D1D]/15 bg-[#EFE6D4]/50"
                 onMouseMove={(e) => {
                   const rect = e.currentTarget.getBoundingClientRect();
                   const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -233,7 +233,7 @@ export function ProductDetailClient({
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="border border-[#210D1D]/15 bg-[#EFE6D4]/25 p-6 sm:p-8"
+              className="rounded-3xl border border-[#210D1D]/15 bg-[#EFE6D4]/25 p-6 sm:p-8"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.22em] text-plum-mauve">
                 <span>
@@ -316,7 +316,7 @@ export function ProductDetailClient({
                         key={v.id}
                         type="button"
                         onClick={() => setSelectedSize(v.sizeMl)}
-                        className={`flex flex-col items-center border py-3 transition-all ${
+                        className={`flex flex-col items-center rounded-2xl border py-3 transition-all ${
                           active
                             ? "border-[#210D1D] bg-[#210D1D] text-[#F7F2E5]"
                             : "border-[#210D1D]/20 bg-[#F7F2E5] text-[#210D1D] hover:border-[#210D1D]"
@@ -339,7 +339,7 @@ export function ProductDetailClient({
               {/* Quantity & Action Buttons */}
               <div className="mt-7 space-y-3">
                 <div className="flex flex-wrap gap-3">
-                  <div className="flex items-center border border-charcoal/25 bg-white">
+                  <div className="flex items-center rounded-full border border-charcoal/25 bg-white px-1">
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -373,7 +373,7 @@ export function ProductDetailClient({
                     type="button"
                     onClick={() => toggleWishlist(product.id)}
                     aria-label="Save to wishlist"
-                    className="flex w-12 items-center justify-center border border-charcoal/25 bg-white text-charcoal hover:border-charcoal"
+                    className="flex w-12 items-center justify-center rounded-full border border-charcoal/25 bg-white text-charcoal hover:border-charcoal"
                   >
                     <Heart
                       className="h-4.5 w-4.5"

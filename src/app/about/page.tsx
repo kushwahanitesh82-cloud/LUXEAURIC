@@ -27,8 +27,8 @@ export default function AboutPage() {
       </section>
 
       <section className="luxury-container py-16 lg:py-20">
-        <div className="grid grid-cols-1 items-center gap-12 border border-[#210D1D]/15 bg-[#EFE6D4]/25 p-6 sm:p-10 lg:grid-cols-12 lg:p-14">
-          <div className="relative aspect-[16/11] overflow-hidden border border-[#210D1D]/15 bg-[#EFE6D4] lg:col-span-6">
+        <div className="grid grid-cols-1 items-center gap-12 rounded-3xl border border-[#210D1D]/15 bg-[#EFE6D4]/25 p-6 sm:p-10 lg:grid-cols-12 lg:p-14">
+          <div className="relative aspect-[16/11] overflow-hidden rounded-3xl border border-[#210D1D]/15 bg-[#EFE6D4] lg:col-span-6">
             <Image
               src="/images/story-atelier.jpg"
               alt="Luxeauric Atelier"
@@ -75,7 +75,7 @@ export default function AboutPage() {
               desc: "Heavy French glass bottles crowned with weighted brushed-brass caps and recyclable linen coffrets.",
             },
           ].map((item) => (
-            <div key={item.title} className="border border-[#EDE1C9]/20 p-8">
+            <div key={item.title} className="rounded-3xl border border-[#EDE1C9]/20 p-8">
               <h3 className="font-serif-display text-2xl italic text-[#EDE1C9]">{item.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-[#F7F2E5]/80">{item.desc}</p>
             </div>

@@ -312,7 +312,7 @@ export function HomeClient({
               type="button"
               onClick={() => setBestSellerPage((p) => (p === 0 ? 1 : 0))}
               aria-label="Previous best sellers"
-              className="flex h-8 w-8 items-center justify-center border border-[#210D1D]/20 text-[#210D1D] transition-colors hover:bg-[#210D1D] hover:text-[#F7F2E5]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#210D1D]/20 text-[#210D1D] transition-colors hover:bg-[#210D1D] hover:text-[#F7F2E5]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -320,7 +320,7 @@ export function HomeClient({
               type="button"
               onClick={() => setBestSellerPage((p) => (p === 1 ? 0 : 1))}
               aria-label="Next best sellers"
-              className="flex h-8 w-8 items-center justify-center border border-[#210D1D]/20 text-[#210D1D] transition-colors hover:bg-[#210D1D] hover:text-[#F7F2E5]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#210D1D]/20 text-[#210D1D] transition-colors hover:bg-[#210D1D] hover:text-[#F7F2E5]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -337,20 +337,20 @@ export function HomeClient({
             className="mt-7 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4"
           >
             {bestSellerSlides[bestSellerPage].map((product, idx) => (
-              <ProductCard key={product.id} product={product} index={idx} />
+              <ProductCard key={product.id} product={product} index={idx} variant="arch" />
             ))}
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-10 flex items-center justify-center gap-4">
+        <div className="mt-10 flex items-center justify-center gap-3">
           {[0, 1].map((dot) => (
             <button
               key={dot}
               type="button"
               onClick={() => setBestSellerPage(dot)}
               aria-label={`Best sellers page ${dot + 1}`}
-              className={`h-1.5 transition-all ${
-                bestSellerPage === dot ? "w-8 bg-[#210D1D]" : "w-3 bg-[#210D1D]/25"
+              className={`h-2 rounded-full transition-all ${
+                bestSellerPage === dot ? "w-8 bg-[#210D1D]" : "w-2.5 bg-[#210D1D]/25"
               }`}
             />
           ))}
@@ -420,7 +420,7 @@ export function HomeClient({
             <Link
               key={cat.id}
               href={`/shop?category=${cat.slug}`}
-              className="group relative block aspect-[4/5] overflow-hidden border border-[#210D1D]/10 bg-[#210D1D]"
+              className="group relative block aspect-[4/5] overflow-hidden rounded-3xl border border-[#210D1D]/10 bg-[#210D1D]"
             >
               <Image
                 src={cat.image}
@@ -450,7 +450,7 @@ export function HomeClient({
             <Link
               key={col.id}
               href={`/collections/${col.slug}`}
-              className="group relative block aspect-[4/4.2] overflow-hidden border border-[#210D1D]/10 bg-[#210D1D]"
+              className="group relative block aspect-[4/4.2] overflow-hidden rounded-3xl border border-[#210D1D]/10 bg-[#210D1D]"
             >
               <Image
                 src={col.bannerImage}
@@ -476,7 +476,7 @@ export function HomeClient({
         <div className="luxury-container">
           <SectionHeading title="DISCOVER BY NOTES" eyebrow="Interactive Scent Finder" />
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
             {NOTE_FAMILIES.map((fam) => {
               const active = activeFamily === fam.key;
               return (
@@ -484,7 +484,7 @@ export function HomeClient({
                   key={fam.key}
                   type="button"
                   onClick={() => setActiveFamily(fam.key)}
-                  className={`border px-5 py-2 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors ${
+                  className={`rounded-full border px-5 py-2 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors ${
                     active
                       ? "border-[#210D1D] bg-[#210D1D] text-[#F7F2E5]"
                       : "border-[#210D1D]/20 bg-[#F7F2E5] text-[#210D1D] hover:border-[#210D1D]"
@@ -496,7 +496,7 @@ export function HomeClient({
             })}
           </div>
 
-          <div className="mt-6 flex flex-col items-center justify-between gap-4 border border-[#210D1D]/12 bg-[#F7F2E5] px-6 py-5 sm:flex-row">
+          <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-3xl border border-[#210D1D]/12 bg-[#F7F2E5] px-6 py-5 sm:flex-row">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#89546F]">
                 {activeNoteMeta.label} Accord Profile
@@ -554,7 +554,7 @@ export function HomeClient({
           {reviews.slice(0, 3).map((rev) => (
             <div
               key={rev.id}
-              className="flex flex-col justify-between border border-[#210D1D]/15 bg-[#EFE6D4]/25 p-7"
+              className="flex flex-col justify-between rounded-3xl border border-[#210D1D]/15 bg-[#EFE6D4]/25 p-7"
             >
               <div>
                 <div className="flex items-center gap-0.5">
@@ -618,12 +618,12 @@ export function HomeClient({
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
                 placeholder="Your email address"
-                className="flex-1 border border-[#210D1D]/15 bg-[#F7F2E5] px-5 py-3.5 text-sm text-[#210D1D] placeholder:text-[#210D1D]/45 focus:border-[#210D1D] focus:outline-none"
+                className="flex-1 rounded-full border border-[#210D1D]/15 bg-[#F7F2E5] px-6 py-3.5 text-sm text-[#210D1D] placeholder:text-[#210D1D]/45 focus:border-[#210D1D] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={newsletterStatus.type === "loading"}
-                className="shrink-0 bg-[#89546F] px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F7F2E5] transition-colors hover:bg-[#481B35] disabled:opacity-50"
+                className="shrink-0 rounded-full bg-[#89546F] px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F7F2E5] transition-colors hover:bg-[#481B35] disabled:opacity-50"
               >
                 {newsletterStatus.type === "loading" ? "SUBSCRIBING..." : "SUBSCRIBE"}
               </button>

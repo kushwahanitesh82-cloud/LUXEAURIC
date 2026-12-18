@@ -165,7 +165,7 @@ export function ShopCatalogClient({
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Name, note, accord..."
-            className="w-full border border-[#210D1D]/20 bg-[#F7F2E5] py-2.5 pl-9 pr-4 text-xs focus:border-[#210D1D] focus:outline-none"
+            className="w-full rounded-full border border-[#210D1D]/20 bg-[#F7F2E5] py-2.5 pl-9 pr-4 text-xs focus:border-[#210D1D] focus:outline-none"
           />
         </div>
       </div>
@@ -204,7 +204,7 @@ export function ShopCatalogClient({
               key={fam}
               type="button"
               onClick={() => setFamily(fam)}
-              className={`border px-3 py-1 text-[10px] uppercase tracking-[0.14em] transition-colors ${
+              className={`rounded-full border px-3 py-1 text-[10px] uppercase tracking-[0.14em] transition-colors ${
                 family === fam
                   ? "border-[#210D1D] bg-[#210D1D] text-[#F7F2E5]"
                   : "border-[#210D1D]/20 bg-[#F7F2E5] text-[#210D1D] hover:border-[#210D1D]"
@@ -256,7 +256,7 @@ export function ShopCatalogClient({
               key={s || "all"}
               type="button"
               onClick={() => setSize(s)}
-              className={`border py-1.5 text-[10px] uppercase tracking-[0.12em] ${
+              className={`rounded-full border py-1.5 text-[10px] uppercase tracking-[0.12em] ${
                 size === s
                   ? "border-[#210D1D] bg-[#210D1D] text-[#F7F2E5]"
                   : "border-[#210D1D]/20 bg-[#F7F2E5] text-[#210D1D] hover:border-[#210D1D]"
@@ -276,7 +276,7 @@ export function ShopCatalogClient({
         <select
           value={occasion}
           onChange={(e) => setOccasion(e.target.value)}
-          className="w-full border border-[#210D1D]/20 bg-[#F7F2E5] px-4 py-2 text-xs text-[#210D1D] focus:border-[#210D1D] focus:outline-none"
+          className="w-full rounded-full border border-[#210D1D]/20 bg-[#F7F2E5] px-4 py-2 text-xs text-[#210D1D] focus:border-[#210D1D] focus:outline-none"
         >
           {OCCASIONS.map((occ) => (
             <option key={occ.value} value={occ.value}>
@@ -289,7 +289,7 @@ export function ShopCatalogClient({
       <button
         type="button"
         onClick={clearAllFilters}
-        className="w-full border border-[#210D1D]/25 py-2.5 text-[10px] uppercase tracking-[0.18em] text-[#210D1D] transition-colors hover:bg-[#210D1D] hover:text-[#F7F2E5]"
+        className="w-full rounded-full border border-[#210D1D]/25 py-2.5 text-[10px] uppercase tracking-[0.18em] text-[#210D1D] transition-colors hover:bg-[#210D1D] hover:text-[#F7F2E5]"
       >
         Reset All Filters
       </button>
@@ -315,12 +315,12 @@ export function ShopCatalogClient({
 
       <div className="luxury-container py-12 lg:py-16">
         {/* Toolbar */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border border-[#210D1D]/15 bg-[#EFE6D4]/40 px-6 py-3.5">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-full border border-[#210D1D]/15 bg-[#EFE6D4]/40 px-6 py-3.5">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(true)}
-              className="inline-flex items-center gap-2 border border-[#210D1D]/25 bg-[#F7F2E5] px-4 py-2 text-xs uppercase tracking-[0.16em] lg:hidden"
+              className="inline-flex items-center gap-2 rounded-full border border-[#210D1D]/25 bg-[#F7F2E5] px-4 py-2 text-xs uppercase tracking-[0.16em] lg:hidden"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" /> Filters
             </button>
@@ -338,7 +338,7 @@ export function ShopCatalogClient({
                 id="sort-select"
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="appearance-none border border-[#210D1D]/20 bg-[#F7F2E5] py-2 pl-4 pr-9 text-xs uppercase tracking-[0.12em] text-[#210D1D] focus:border-[#210D1D] focus:outline-none"
+                className="appearance-none rounded-full border border-[#210D1D]/20 bg-[#F7F2E5] py-2 pl-4 pr-9 text-xs uppercase tracking-[0.12em] text-[#210D1D] focus:border-[#210D1D] focus:outline-none"
               >
                 <option value="popular">Popularity</option>
                 <option value="newest">Newest Arrivals</option>
@@ -354,7 +354,7 @@ export function ShopCatalogClient({
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Desktop Sidebar */}
           <aside className="hidden lg:col-span-3 lg:block">
-            <div className="sticky top-32 border border-[#210D1D]/15 bg-[#EFE6D4]/30 p-6">
+            <div className="sticky top-32 rounded-3xl border border-[#210D1D]/15 bg-[#EFE6D4]/30 p-6">
               <FilterPanel />
             </div>
           </aside>
@@ -364,11 +364,11 @@ export function ShopCatalogClient({
             {loading && products.length === 0 ? (
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="aspect-square animate-pulse bg-[#EFE6D4]/60" />
+                  <div key={i} className="aspect-[4/5] animate-pulse rounded-t-[999px] rounded-b-[28px] bg-[#EFE6D4]/60" />
                 ))}
               </div>
             ) : products.length === 0 ? (
-              <div className="border border-[#210D1D]/15 bg-[#EFE6D4]/30 px-6 py-16 text-center">
+              <div className="rounded-3xl border border-[#210D1D]/15 bg-[#EFE6D4]/30 px-6 py-16 text-center">
                 <p className="font-serif-display text-2xl text-charcoal">
                   No fragrances match these criteria
                 </p>

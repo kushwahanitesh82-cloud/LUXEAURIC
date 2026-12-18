@@ -226,7 +226,7 @@ export function Header() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
-              className="absolute left-0 right-0 top-full z-[60] hidden border-b border-[#210D1D]/15 bg-[#F7F2E5] shadow-xl lg:block"
+              className="absolute left-0 right-0 top-full z-[60] hidden rounded-b-3xl border-b border-[#210D1D]/15 bg-[#F7F2E5] shadow-xl lg:block"
             >
               <div className="luxury-container grid grid-cols-12 gap-8 py-8">
                 {/* Categories Column */}
@@ -240,9 +240,9 @@ export function Header() {
                         key={cat.name}
                         href={cat.href}
                         onClick={() => setMegaMenuOpen(false)}
-                        className="group flex items-center gap-3 p-1.5 transition-colors hover:bg-[#EFE6D4]"
+                        className="group flex items-center gap-3 rounded-2xl p-1.5 transition-colors hover:bg-[#EFE6D4]"
                       >
-                        <div className="relative h-14 w-12 shrink-0 overflow-hidden bg-beige">
+                        <div className="relative h-14 w-12 shrink-0 overflow-hidden rounded-xl bg-beige">
                           <Image
                             src={cat.image}
                             alt={cat.name}
@@ -273,9 +273,9 @@ export function Header() {
                         key={col.name}
                         href={col.href}
                         onClick={() => setMegaMenuOpen(false)}
-                        className="group flex items-center gap-3 p-1.5 transition-colors hover:bg-[#EFE6D4]"
+                        className="group flex items-center gap-3 rounded-2xl p-1.5 transition-colors hover:bg-[#EFE6D4]"
                       >
-                        <div className="relative h-12 w-10 shrink-0 overflow-hidden bg-beige">
+                        <div className="relative h-12 w-10 shrink-0 overflow-hidden rounded-xl bg-beige">
                           <Image
                             src={col.image}
                             alt={col.name}
@@ -351,7 +351,7 @@ export function Header() {
                 />
                 <button
                   type="submit"
-                  className="rounded-lg bg-plum-deep px-5 py-2 text-[10px] uppercase tracking-[0.18em] text-ivory transition-colors hover:bg-plum-royal"
+                  className="rounded-full bg-plum-deep px-6 py-2 text-[10px] uppercase tracking-[0.18em] text-ivory transition-colors hover:bg-plum-royal"
                 >
                   Search
                 </button>
