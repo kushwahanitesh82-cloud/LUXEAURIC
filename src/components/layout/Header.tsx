@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import {
   Search,
@@ -36,6 +36,8 @@ const MEGA_MENU_COLLECTIONS = [
 
 export function Header() {
   const router = useRouter();
+  const pathname = usePathname();
+  const isHomeHero = pathname === "/";
   const { user, cartCount, wishlistIds, setCartOpen } = useStore();
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -63,30 +65,36 @@ export function Header() {
     router.push(`/search?q=${encodeURIComponent(trimmed)}`);
   };
 
+  const isTransparent = isHomeHero && !scrolled && !megaMenuOpen;
+
   return (
-    <header className="sticky top-0 z-50 w-full">
+    <header className={isHomeHero ? "fixed left-0 right-0 top-0 z-50 w-full" : "sticky top-0 z-50 w-full"}>
       {/* Continuous Atelier Scroll Progress Hairline */}
       <motion.div
         style={{ scaleX: progressScaleX }}
         className="bg-luxe-gradient pointer-events-none fixed left-0 right-0 top-0 z-[70] h-[2.5px] origin-left"
       />
-      {/* Main Clean Ivory Navigation Matching Reference Video */}
+      {/* Main Luxury Navigation (Transparent Over 3D Hero -> Frosted Ivory on Scroll) */}
       <div
         className={`border-b transition-all duration-300 ${
-          scrolled
-            ? "border-[#210D1D]/15 bg-[#F7F2E5]/95 shadow-sm backdrop-blur-md"
-            : "border-[#210D1D]/10 bg-[#F7F2E5]"
+          isTransparent
+            ? "border-[#EDE1C9]/15 bg-[#210D1D]/25 text-[#F7F2E5] backdrop-blur-xs"
+            : scrolled
+            ? "border-[#210D1D]/15 bg-[#F7F2E5]/95 text-[#210D1D] shadow-sm backdrop-blur-md"
+            : "border-[#210D1D]/10 bg-[#F7F2E5] text-[#210D1D]"
         }`}
         onMouseLeave={() => setMegaMenuOpen(false)}
       >
-        <div className="luxury-container flex min-h-[92px] items-center justify-between gap-4 py-2.5">
+        <div className="luxury-container flex min-h-[88px] items-center justify-between gap-4 py-2">
           {/* LEFT: Mobile Menu Toggle + Editorial Nav Links */}
           <div className="flex flex-1 items-center gap-3">
             <motion.button
               type="button"
               whileTap={{ scale: 0.92 }}
               onClick={() => setMobileMenuOpen(true)}
-              className="flex items-center gap-1.5 text-[#210D1D] lg:hidden"
+              className={`flex items-center gap-1.5 lg:hidden ${
+                isTransparent ? "text-[#F7F2E5]" : "text-[#210D1D]"
+              }`}
               aria-label="Open navigation menu"
             >
               <Menu className="h-5 w-5" strokeWidth={1.6} />
@@ -96,14 +104,28 @@ export function Header() {
               initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="hidden items-center gap-5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#210D1D] lg:flex xl:gap-6"
+              className={`hidden items-center gap-4 text-[11px] font-medium uppercase tracking-[0.16em] lg:flex xl:gap-5 ${
+                isTransparent ? "text-[#F7F2E5]" : "text-[#210D1D]"
+              }`}
             >
               <Link
+                href="/"
+                className={`group relative shrink-0 whitespace-nowrap py-1 transition-colors ${
+                  isTransparent ? "hover:text-[#EDE1C9]" : "hover:text-[#89546F]"
+                }`}
+              >
+                <span>Home</span>
+                <span className={`absolute bottom-0 left-0 h-[1px] w-0 transition-all duration-300 group-hover:w-full ${isTransparent ? "bg-[#EDE1C9]" : "bg-[#481B35]"}`} />
+              </Link>
+
+              <Link
                 href="/about"
-                className="group relative shrink-0 whitespace-nowrap py-1 transition-colors hover:text-[#89546F]"
+                className={`group relative shrink-0 whitespace-nowrap py-1 transition-colors ${
+                  isTransparent ? "hover:text-[#EDE1C9]" : "hover:text-[#89546F]"
+                }`}
               >
                 <span>About</span>
-                <span className="absolute bottom-0 left-0 h-[1px] w-0 bg-[#481B35] transition-all duration-300 group-hover:w-full" />
+                <span className={`absolute bottom-0 left-0 h-[1px] w-0 transition-all duration-300 group-hover:w-full ${isTransparent ? "bg-[#EDE1C9]" : "bg-[#481B35]"}`} />
               </Link>
 
               <button
@@ -111,7 +133,9 @@ export function Header() {
                 aria-expanded={megaMenuOpen}
                 onMouseEnter={() => setMegaMenuOpen(true)}
                 onClick={() => setMegaMenuOpen((prev) => !prev)}
-                className="group relative flex shrink-0 items-center gap-1 uppercase whitespace-nowrap py-1 transition-colors hover:text-[#89546F]"
+                className={`group relative flex shrink-0 items-center gap-1 uppercase whitespace-nowrap py-1 transition-colors ${
+                  isTransparent ? "hover:text-[#EDE1C9]" : "hover:text-[#89546F]"
+                }`}
               >
                 <span>Collections</span>
                 <ChevronDown
@@ -119,23 +143,27 @@ export function Header() {
                     megaMenuOpen ? "rotate-180" : ""
                   }`}
                 />
-                <span className="absolute bottom-0 left-0 h-[1px] w-0 bg-[#481B35] transition-all duration-300 group-hover:w-full" />
+                <span className={`absolute bottom-0 left-0 h-[1px] w-0 transition-all duration-300 group-hover:w-full ${isTransparent ? "bg-[#EDE1C9]" : "bg-[#481B35]"}`} />
               </button>
 
               <Link
-                href="/shop?bestSeller=true"
-                className="group relative shrink-0 whitespace-nowrap py-1 transition-colors hover:text-[#89546F]"
+                href="/shop"
+                className={`group relative shrink-0 whitespace-nowrap py-1 transition-colors ${
+                  isTransparent ? "hover:text-[#EDE1C9]" : "hover:text-[#89546F]"
+                }`}
               >
-                <span>Best Sellers</span>
-                <span className="absolute bottom-0 left-0 h-[1px] w-0 bg-[#481B35] transition-all duration-300 group-hover:w-full" />
+                <span>Shop</span>
+                <span className={`absolute bottom-0 left-0 h-[1px] w-0 transition-all duration-300 group-hover:w-full ${isTransparent ? "bg-[#EDE1C9]" : "bg-[#481B35]"}`} />
               </Link>
 
               <Link
                 href="/contact"
-                className="group relative shrink-0 whitespace-nowrap py-1 transition-colors hover:text-[#89546F]"
+                className={`group relative shrink-0 whitespace-nowrap py-1 transition-colors ${
+                  isTransparent ? "hover:text-[#EDE1C9]" : "hover:text-[#89546F]"
+                }`}
               >
                 <span>Contact</span>
-                <span className="absolute bottom-0 left-0 h-[1px] w-0 bg-[#481B35] transition-all duration-300 group-hover:w-full" />
+                <span className={`absolute bottom-0 left-0 h-[1px] w-0 transition-all duration-300 group-hover:w-full ${isTransparent ? "bg-[#EDE1C9]" : "bg-[#481B35]"}`} />
               </Link>
             </motion.nav>
           </div>
@@ -150,7 +178,7 @@ export function Header() {
             className="flex shrink-0 justify-center"
           >
             <Link href="/" className="group inline-flex items-center">
-              <LuxeauricLogo variant="dark" size="sm" layout="stacked" />
+              <LuxeauricLogo variant={isTransparent ? "light" : "dark"} size="sm" layout="stacked" />
             </Link>
           </motion.div>
 
@@ -161,15 +189,26 @@ export function Header() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.45, delay: 0.08 }}
               onSubmit={handleSearchSubmit}
-              className="hidden items-center gap-2 rounded-full border border-[#210D1D]/15 bg-white px-4 py-2 shadow-xs transition-all duration-300 focus-within:border-[#481B35] focus-within:shadow-md xl:flex"
+              className={`hidden items-center gap-2 rounded-full border px-4 py-2 shadow-xs transition-all duration-300 xl:flex ${
+                isTransparent
+                  ? "border-[#EDE1C9]/30 bg-[#210D1D]/55 text-[#F7F2E5] focus-within:border-[#EDE1C9]"
+                  : "border-[#210D1D]/15 bg-white text-[#210D1D] focus-within:border-[#481B35] focus-within:shadow-md"
+              }`}
             >
-              <Search className="h-3.5 w-3.5 text-[#210D1D]/55" strokeWidth={1.6} />
+              <Search
+                className={`h-3.5 w-3.5 ${isTransparent ? "text-[#EDE1C9]/75" : "text-[#210D1D]/55"}`}
+                strokeWidth={1.6}
+              />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search fragrance"
-                className="w-36 bg-transparent text-xs text-[#210D1D] placeholder:text-[#210D1D]/45 transition-all duration-300 focus:w-44 focus:outline-none"
+                className={`w-36 bg-transparent text-xs transition-all duration-300 focus:w-44 focus:outline-none ${
+                  isTransparent
+                    ? "text-[#F7F2E5] placeholder:text-[#EDE1C9]/65"
+                    : "text-[#210D1D] placeholder:text-[#210D1D]/45"
+                }`}
               />
             </motion.form>
 
@@ -177,7 +216,7 @@ export function Header() {
               type="button"
               whileTap={{ scale: 0.9 }}
               onClick={() => setSearchOpen((prev) => !prev)}
-              className="text-[#210D1D] xl:hidden"
+              className={`xl:hidden ${isTransparent ? "text-[#F7F2E5]" : "text-[#210D1D]"}`}
               aria-label="Search fragrances"
             >
               <Search className="h-4.5 w-4.5" strokeWidth={1.6} />
@@ -186,7 +225,11 @@ export function Header() {
             <motion.div whileHover={{ scale: 1.07 }} whileTap={{ scale: 0.93 }}>
               <Link
                 href={user?.role === "ADMIN" ? "/admin" : "/account"}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#210D1D]/15 bg-white text-[#210D1D] transition-colors hover:border-[#210D1D]"
+                className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+                  isTransparent
+                    ? "border-[#EDE1C9]/35 bg-[#210D1D]/55 text-[#F7F2E5] hover:border-[#EDE1C9]"
+                    : "border-[#210D1D]/15 bg-white text-[#210D1D] hover:border-[#210D1D]"
+                }`}
                 aria-label="Customer account"
                 title={user ? `${user.name} (${user.role})` : "Sign In / Register"}
               >
@@ -197,7 +240,11 @@ export function Header() {
             <motion.div whileHover={{ scale: 1.07 }} whileTap={{ scale: 0.93 }} className="hidden sm:block">
               <Link
                 href="/wishlist"
-                className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#210D1D]/15 bg-white text-[#210D1D] transition-colors hover:border-[#210D1D]"
+                className={`relative inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+                  isTransparent
+                    ? "border-[#EDE1C9]/35 bg-[#210D1D]/55 text-[#F7F2E5] hover:border-[#EDE1C9]"
+                    : "border-[#210D1D]/15 bg-white text-[#210D1D] hover:border-[#210D1D]"
+                }`}
                 aria-label="Wishlist"
               >
                 <Heart className="h-4 w-4" strokeWidth={1.6} />

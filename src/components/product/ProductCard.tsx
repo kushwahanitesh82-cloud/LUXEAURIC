@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -22,6 +22,8 @@ export function ProductCard({
   const { addToCart, toggleWishlist, isWishlisted, openQuickView } = useStore();
   const [hovered, setHovered] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, shineX: 50, shineY: 50 });
+  const cardRef = useRef<HTMLElement>(null);
 
   const images = parseProductImages(product.images);
   const primaryImg = images[0];
@@ -50,18 +52,49 @@ export function ProductCard({
     setAdding(false);
   };
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - py) * 9,
+      ry: (px - 0.5) * 11,
+      shineX: px * 100,
+      shineY: py * 100,
+    });
+  };
+
   return (
     <motion.article
+      ref={cardRef}
       initial={disableScrollReveal ? false : { opacity: 0, y: 20, scale: 0.98 }}
       animate={disableScrollReveal ? { opacity: 1, y: 0, scale: 1 } : undefined}
       whileInView={disableScrollReveal ? undefined : { opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.08 }}
-      whileHover={{ y: -7 }}
       transition={{ duration: 0.45, delay: disableScrollReveal ? 0 : Math.min(index * 0.04, 0.2), ease: [0.22, 1, 0.36, 1] }}
       onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="group flex flex-col overflow-hidden rounded-t-[999px] rounded-b-[28px] border border-[#210D1D]/15 bg-[#F7F2E5] shadow-[0_14px_34px_-16px_rgba(33,13,29,0.16)] transition-colors duration-300 hover:border-[#481B35]/40 hover:shadow-[0_24px_48px_-14px_rgba(33,13,29,0.26)]"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => {
+        setHovered(false);
+        setTilt({ rx: 0, ry: 0, shineX: 50, shineY: 50 });
+      }}
+      style={{
+        transform: `perspective(950px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(${hovered ? -6 : 0}px)`,
+        transformStyle: "preserve-3d",
+      }}
+      className="group relative flex flex-col overflow-hidden rounded-t-[999px] rounded-b-[28px] border border-[#210D1D]/15 bg-[#F7F2E5] shadow-[0_14px_34px_-16px_rgba(33,13,29,0.16)] transition-[transform,border-color,box-shadow] duration-200 ease-out hover:border-[#481B35]/45 hover:shadow-[0_26px_50px_-14px_rgba(33,13,29,0.28)]"
     >
+      {/* Glass Specular Light Reflection Overlay Following Cursor */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
+        style={{
+          opacity: hovered ? 0.55 : 0,
+          background: `radial-gradient(circle at ${tilt.shineX}% ${tilt.shineY}%, rgba(255,248,235,0.48) 0%, rgba(237,225,201,0.1) 38%, transparent 72%)`,
+        }}
+      />
       {/* Tall Arched Image Frame */}
       <div className="relative aspect-[4/4.7] w-full overflow-hidden rounded-t-[999px] bg-[#EFE6D4]/55">
         <Link href={`/product/${product.slug}`} className="block h-full w-full">

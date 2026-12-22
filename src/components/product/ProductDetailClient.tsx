@@ -17,11 +17,15 @@ import {
   Check,
   ChevronRight,
   ZoomIn,
+  Box,
+  ImageIcon,
 } from "lucide-react";
 import type { ProductDTO } from "@/types/store";
 import { useStore } from "@/components/providers/StoreProvider";
 import { ProductCard } from "@/components/product/ProductCard";
 import { formatINR, getDiscountPercent, parseProductImages } from "@/lib/pricing";
+import { PerfumeViewerCanvas } from "@/components/3d/PerfumeViewerCanvas";
+import { getFragrance3DTheme } from "@/components/3d/fragrance3DThemes";
 
 const RECENTLY_VIEWED_KEY = "luxeauric_recently_viewed";
 
@@ -38,7 +42,9 @@ export function ProductDetailClient({
   const { addToCart, toggleWishlist, isWishlisted, user, showToast } = useStore();
 
   const images = parseProductImages(product.images);
+  const theme3D = getFragrance3DTheme(product.fragranceFamily);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [viewerMode, setViewerMode] = useState<"gallery" | "3d">("3d");
   const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50, active: false });
 
   const defaultVariant =
@@ -171,18 +177,33 @@ export function ProductDetailClient({
       {/* Main Product Section */}
       <div className="luxury-container pt-10 lg:pt-14">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* LEFT: Gallery + Zoom */}
+          {/* LEFT: Gallery + Interactive 3D Flacon Viewer */}
           <div className="lg:col-span-6">
             <div className="flex flex-col-reverse gap-4 sm:flex-row">
-              {/* Thumbnails */}
+              {/* Thumbnails + 3D Stage Selector */}
               <div className="flex gap-3 sm:w-20 sm:flex-col">
+                <button
+                  type="button"
+                  onClick={() => setViewerMode("3d")}
+                  className={`flex aspect-square w-16 flex-col items-center justify-center gap-1 rounded-2xl border text-[10px] font-semibold uppercase tracking-[0.12em] transition-all sm:w-full ${
+                    viewerMode === "3d"
+                      ? "border-[#210D1D] bg-[#210D1D] text-[#EDE1C9] ring-1 ring-[#210D1D]"
+                      : "border-[#210D1D]/20 bg-[#EFE6D4]/50 text-[#210D1D] hover:border-[#210D1D]"
+                  }`}
+                >
+                  <Box className="h-4 w-4" />
+                  <span>3D View</span>
+                </button>
                 {images.map((img, i) => (
                   <button
                     key={i}
                     type="button"
-                    onClick={() => setActiveImageIdx(i)}
+                    onClick={() => {
+                      setActiveImageIdx(i);
+                      setViewerMode("gallery");
+                    }}
                     className={`relative aspect-square w-16 overflow-hidden rounded-2xl border transition-all sm:w-full ${
-                      activeImageIdx === i
+                      viewerMode === "gallery" && activeImageIdx === i
                         ? "border-[#210D1D] ring-1 ring-[#210D1D]"
                         : "border-[#210D1D]/15 opacity-75 hover:opacity-100"
                     }`}
@@ -198,10 +219,13 @@ export function ProductDetailClient({
                 ))}
               </div>
 
-              {/* Primary Zoomable Image with Animated Gallery Crossfade */}
+              {/* Primary Stage: Interactive 3D Flacon OR Zoomable Photography */}
               <div
-                className="relative aspect-square flex-1 cursor-zoom-in overflow-hidden rounded-3xl border border-[#210D1D]/15 bg-[#EFE6D4]/50"
+                className={`relative aspect-square flex-1 overflow-hidden rounded-3xl border border-[#210D1D]/15 ${
+                  viewerMode === "3d" ? "bg-[#210D1D]" : "cursor-zoom-in bg-[#EFE6D4]/50"
+                }`}
                 onMouseMove={(e) => {
+                  if (viewerMode !== "gallery") return;
                   const rect = e.currentTarget.getBoundingClientRect();
                   const x = ((e.clientX - rect.left) / rect.width) * 100;
                   const y = ((e.clientY - rect.top) / rect.height) * 100;
@@ -209,32 +233,90 @@ export function ProductDetailClient({
                 }}
                 onMouseLeave={() => setZoomOrigin((prev) => ({ ...prev, active: false }))}
               >
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={images[activeImageIdx]}
-                    initial={{ opacity: 0, scale: 1.03 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="relative h-full w-full"
+                {viewerMode === "3d" ? (
+                  <div
+                    className="h-full w-full"
+                    style={{ background: theme3D.bgGradient }}
                   >
-                    <Image
-                      src={images[activeImageIdx]}
-                      alt={`${product.name} — ${product.subtitle || product.fragranceFamily}`}
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 45vw"
-                      className="object-cover transition-transform duration-300"
-                      style={{
-                        transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
-                        transform: zoomOrigin.active ? "scale(1.65)" : "scale(1)",
-                      }}
+                    <PerfumeViewerCanvas
+                      labelTitle={product.name}
+                      labelSubtitle={`${selectedSize}ML · ${product.concentration}`}
+                      liquidColor={theme3D.liquidColor}
+                      attenuationColor={theme3D.attenuationColor}
+                      rimLightColor={theme3D.rimLightColor}
+                      particleColor={theme3D.particleColor}
+                      bottleScale={
+                        selectedSize <= 30
+                          ? 0.9
+                          : selectedSize >= 100
+                          ? 1.12
+                          : selectedSize >= 75
+                          ? 1.05
+                          : 0.98
+                      }
+                      interactiveOrbit
+                      showParticles
                     />
-                  </motion.div>
-                </AnimatePresence>
-                <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-charcoal backdrop-blur-xs">
-                  <ZoomIn className="h-3 w-3" /> Hover to Zoom
-                </span>
+                    <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-[#EDE1C9]/25 bg-[#210D1D]/80 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.16em] text-[#EDE1C9] backdrop-blur-md">
+                      <Box className="h-3 w-3" /> Drag to Rotate · Scroll to Zoom
+                    </span>
+                  </div>
+                ) : (
+                  <>
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={images[activeImageIdx]}
+                        initial={{ opacity: 0, scale: 1.03 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="relative h-full w-full"
+                      >
+                        <Image
+                          src={images[activeImageIdx]}
+                          alt={`${product.name} — ${product.subtitle || product.fragranceFamily}`}
+                          fill
+                          priority
+                          sizes="(max-width: 1024px) 100vw, 45vw"
+                          className="object-cover transition-transform duration-300"
+                          style={{
+                            transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
+                            transform: zoomOrigin.active ? "scale(1.65)" : "scale(1)",
+                          }}
+                        />
+                      </motion.div>
+                    </AnimatePresence>
+                    <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-charcoal backdrop-blur-xs">
+                      <ZoomIn className="h-3 w-3" /> Hover to Zoom
+                    </span>
+                  </>
+                )}
+
+                {/* Quick Mode Switch Pill */}
+                <div className="absolute left-3 top-3 z-10 inline-flex rounded-full border border-[#210D1D]/20 bg-[#F7F2E5]/90 p-1 shadow-sm backdrop-blur-sm">
+                  <button
+                    type="button"
+                    onClick={() => setViewerMode("3d")}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                      viewerMode === "3d"
+                        ? "bg-[#210D1D] text-[#EDE1C9]"
+                        : "text-[#210D1D]"
+                    }`}
+                  >
+                    <Box className="h-3 w-3" /> 3D Flacon
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewerMode("gallery")}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                      viewerMode === "gallery"
+                        ? "bg-[#210D1D] text-[#EDE1C9]"
+                        : "text-[#210D1D]"
+                    }`}
+                  >
+                    <ImageIcon className="h-3 w-3" /> Photos
+                  </button>
+                </div>
               </div>
             </div>
           </div>

@@ -4,9 +4,11 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, Star, Heart, ArrowRight } from "lucide-react";
+import { X, Star, Heart, ArrowRight, Box, ImageIcon } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
 import { formatINR, getDiscountPercent, parseProductImages } from "@/lib/pricing";
+import { PerfumeViewerCanvas } from "@/components/3d/PerfumeViewerCanvas";
+import { getFragrance3DTheme } from "@/components/3d/fragrance3DThemes";
 
 export function QuickViewModal() {
   const {
@@ -19,17 +21,20 @@ export function QuickViewModal() {
 
   const [selectedSize, setSelectedSize] = useState(50);
   const [submitting, setSubmitting] = useState(false);
+  const [viewMode, setViewMode] = useState<"3d" | "photo">("photo");
 
   useEffect(() => {
     if (quickViewProduct) {
       const has50 = quickViewProduct.variants?.some((v) => v.sizeMl === 50);
       setSelectedSize(has50 ? 50 : quickViewProduct.variants?.[0]?.sizeMl ?? 50);
+      setViewMode("photo");
     }
   }, [quickViewProduct]);
 
   if (!quickViewProduct) return null;
 
   const images = parseProductImages(quickViewProduct.images);
+  const theme3D = getFragrance3DTheme(quickViewProduct.fragranceFamily);
   const activeVariant = quickViewProduct.variants?.find(
     (v) => v.sizeMl === selectedSize
   );
@@ -77,15 +82,58 @@ export function QuickViewModal() {
             <X className="h-4 w-4" />
           </button>
 
-          {/* Left Image */}
+          {/* Left Image / Interactive 3D Flacon Switch */}
           <div className="relative aspect-[4/5] bg-beige">
-            <Image
-              src={images[0]}
-              alt={quickViewProduct.name}
-              fill
-              sizes="(max-width: 768px) 100vw, 400px"
-              className="object-cover"
-            />
+            {viewMode === "3d" ? (
+              <div
+                className="h-full w-full"
+                style={{ background: theme3D.bgGradient }}
+              >
+                <PerfumeViewerCanvas
+                  labelTitle={quickViewProduct.name}
+                  labelSubtitle={`${selectedSize}ML · ${quickViewProduct.fragranceFamily}`}
+                  liquidColor={theme3D.liquidColor}
+                  attenuationColor={theme3D.attenuationColor}
+                  rimLightColor={theme3D.rimLightColor}
+                  particleColor={theme3D.particleColor}
+                  bottleScale={0.96}
+                  interactiveOrbit
+                />
+              </div>
+            ) : (
+              <Image
+                src={images[0]}
+                alt={quickViewProduct.name}
+                fill
+                sizes="(max-width: 768px) 100vw, 400px"
+                className="object-cover"
+              />
+            )}
+
+            <div className="absolute bottom-3 left-3 z-10 inline-flex rounded-full border border-[#210D1D]/20 bg-[#F7F2E5]/90 p-1 shadow-md backdrop-blur-sm">
+              <button
+                type="button"
+                onClick={() => setViewMode("photo")}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                  viewMode === "photo"
+                    ? "bg-[#210D1D] text-[#F7F2E5]"
+                    : "text-[#210D1D]"
+                }`}
+              >
+                <ImageIcon className="h-3 w-3" /> Photo
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("3d")}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                  viewMode === "3d"
+                    ? "bg-[#210D1D] text-[#F7F2E5]"
+                    : "text-[#210D1D]"
+                }`}
+              >
+                <Box className="h-3 w-3" /> 3D View
+              </button>
+            </div>
           </div>
 
           {/* Right Info */}
